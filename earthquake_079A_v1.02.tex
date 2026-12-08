@@ -1,0 +1,1429 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs,array,tabularx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[top=0.96in,bottom=0.96in,left=1.02in,right=1.02in]{geometry}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,pdftitle={Thurston's earthquake metric on Teichmuller space is geodesically convex},pdfauthor={Dave Goel},pdfsubject={MSC 2020: Primary 30F60, 32G15; Secondary 53C60, 57K20},pdfkeywords={Teichmuller space, earthquake metric, geodesic convexity, convergence-symmetry, Weil-Petersson completion, Thurston metric, Wolpert symplectic form}]{hyperref}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.50}
+\emergencystretch=1.5em
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\ML}{\mathcal{ML}}
+\newcommand{\PML}{\mathcal{PML}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Tw}{\operatorname{Tw}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\arcosh}{\operatorname{arccosh}}
+\newcommand{\arsinh}{\operatorname{arcsinh}}
+\newcommand{\artanh}{\operatorname{arctanh}}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\Heff}{H_{\mathrm{eff}}}
+\newcommand{\Htilde}{\widetilde{H}_{\mathrm{eff}}}
+\newcommand{\wpform}{\omega_{\mathrm{WP}}}
+\newcommand{\dwp}{d_{\mathrm{WP}}}
+\newcommand{\dth}{d_{\mathrm{Th}}}
+\newcommand{\dteich}{d_{\mathrm{Teich}}}
+\newcommand{\Th}{\mathrm{Th}}
+\newcommand{\WP}{\mathrm{WP}}
+\newcommand{\Int}{\mathrm{int}}
+\newcommand{\Len}{\mathrm{L}}
+
+\title[Geodesic convexity of Thurston's earthquake metric]{Thurston's earthquake metric on Teichm\"uller space is geodesically convex}
+
+\author{Dave Goel}
+
+\date{First version: December 8, 2026. This version: December 8, 2026.}
+
+\subjclass[2020]{Primary 30F60, 32G15; Secondary 53C60, 57K20.}
+\keywords{Teichm\"uller space, earthquake metric, geodesic convexity, convergence-symmetry, Weil--Petersson completion, Thurston metric, Wolpert symplectic form.}
+
+\begin{document}
+
+\begin{abstract}
+Thurston's earthquake metric on the Teichm\"uller space of a hyperbolic surface is an incomplete, asymmetric Finsler metric whose completion is the Weil--Petersson augmented Teichm\"uller space. We prove that the earthquake metric is geodesically convex on every finite-type Teichm\"uller space: any two marked hyperbolic structures on a non-rigid finite-type hyperbolic surface are joined by a minimizing earthquake-metric geodesic that stays inside Teichm\"uller space and avoids every boundary stratum. This resolves the geodesic-convexity problem of Huang, Ohshika, Pan, and Papadopoulos in full. We also prove that the earthquake metric and its extension to augmented Teichm\"uller space are convergence-symmetric, resolving a problem of Sa\u{g}lam, Ohshika, Papadopoulos, and Eyido\u{g}an.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+In his foundational preprint on minimal stretch maps~\cite{Thurston1998}, William Thurston introduced an asymmetric Finsler norm on the tangent space to the Teichm\"uller space $\T(S)$ of a finite-type hyperbolic surface $S = S_{g,n}$ ($6g - 6 + 2n \ge 2$). By a theorem of Kerckhoff~\cite{Kerckhoff1985}, every tangent vector $v \in T_x\T(S)$ is uniquely realized as the velocity $\mathbf{v}_x(\lambda)$ of a left earthquake along a measured geodesic lamination $\lambda \in \ML(S)$; Thurston showed~\cite[Theorem~5.2]{Thurston1998} that the vectors $\mathbf{v}_x(\lambda)$ with $\ell_\lambda(x) = 1$ (the hyperbolic length of $\lambda$ at $x$) bound a compact convex body containing the origin in its interior, defining the \emph{earthquake norm} $\|\mathbf{v}_x(\lambda)\|_{e,x} := \ell_\lambda(x)$, the induced path length $\Len_e(\gamma) := \int \|\gamma'(t)\|_{e,\gamma(t)}\,dt$, and the path metric $d_e$, the \emph{earthquake metric}. Under Wolpert's Weil--Petersson symplectic form $\wpform$, the earthquake norm is the exact polar dual of Thurston's asymmetric infinitesimal Lipschitz norm $\|\cdot\|_{\Th,x}$~\cite{BarbotFillastre2020,HOPP2024}, linking $d_e$ simultaneously to Thurston's stretch geometry and to the Weil--Petersson metric.
+
+\begin{figure}[!p]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  >=Latex,
+  font=\footnotesize,
+  openpt/.style={circle, draw=black!55, fill=black!12, minimum size=12pt, inner sep=0pt, font=\scriptsize\bfseries, text=black!70},
+  provedpt/.style={circle, draw=emerald!75!black, fill=emerald!80!black, minimum size=12pt, inner sep=0pt, font=\scriptsize\bfseries, text=white},
+  na/.style={circle, draw=black!28, fill=white, minimum size=6.5pt, inner sep=0pt},
+  bigarrow/.style={->, line width=1.8pt, draw=emerald!65!black}
+]
+\definecolor{emerald}{RGB}{16,138,76}
+\definecolor{failred}{RGB}{185,42,42}
+\definecolor{opengray}{RGB}{125,132,140}
+
+\node[font=\small\bfseries] at (0.0, 7.15) {(a) Geodesic convexity of Thurston's earthquake metric $d_e$ across all $S_{g,n}$};
+
+\begin{scope}[shift={(-5.75, 2.25)}]
+  \node[font=\small\bfseries, text=black!75] at (1.55, 4.30) {BEFORE \normalfont\footnotesize(prior work, 2024)};
+  \fill[black!5, rounded corners=2pt] (-0.34,-0.34) rectangle (0.37,2.24);
+  \fill[black!5, rounded corners=2pt] (0.37,-0.34) rectangle (1.13,0.34);
+  \draw[->, thick, black!65] (-0.42,-0.42) -- (3.65,-0.42) node[right, font=\scriptsize] {genus $g$};
+  \draw[->, thick, black!65] (-0.42,-0.42) -- (-0.42,3.62) node[above, font=\scriptsize] {punctures $n$};
+  \foreach \g in {0,1,2,3,4} {
+    \node[font=\scriptsize, text=black!70] at (\g*0.76, -0.66) {$\g$};
+  }
+  \foreach \n in {0,1,2,3,4,5} {
+    \node[font=\scriptsize, text=black!70] at (-0.66, \n*0.64) {$\n$};
+  }
+  \draw[dashed, black!45, line width=0.7pt] (-0.34, 2.24) -- (0.37, 2.24) -- (0.37, 0.34) -- (1.13, 0.34) -- (1.13, -0.34);
+  \foreach \g in {0,1,2,3,4} {
+    \foreach \n in {0,1,2,3,4,5} {
+      \pgfmathtruncatemacro{\dimval}{3*\g - 3 + \n}
+      \ifnum\dimval<1
+        \node[na] at (\g*0.76, \n*0.64) {};
+      \else
+        \node[openpt] at (\g*0.76, \n*0.64) {?};
+      \fi
+    }
+  }
+  \node[font=\scriptsize, text=black!45] at (3.42, 1.60) {$\cdots$};
+  \node[font=\scriptsize, text=black!45] at (1.52, 3.55) {$\vdots$};
+  \node[font=\scriptsize, text=black!75, align=center] at (1.55, -1.16) {Open for \emph{every} $S_{g,n}$ with $3g-3+n\ge 1$};
+\end{scope}
+
+\draw[bigarrow] (-0.85, 3.95) -- (0.65, 3.95) node[midway, above=3pt, font=\scriptsize\bfseries, text=emerald!75!black] {Thm.~1.1};
+
+\begin{scope}[shift={(2.05, 2.25)}]
+  \node[font=\small\bfseries, text=emerald!75!black] at (1.55, 4.30) {AFTER \normalfont\footnotesize(this paper)};
+  \fill[black!5, rounded corners=2pt] (-0.34,-0.34) rectangle (0.37,2.24);
+  \fill[black!5, rounded corners=2pt] (0.37,-0.34) rectangle (1.13,0.34);
+  \draw[->, thick, black!65] (-0.42,-0.42) -- (3.65,-0.42) node[right, font=\scriptsize] {genus $g$};
+  \draw[->, thick, black!65] (-0.42,-0.42) -- (-0.42,3.62) node[above, font=\scriptsize] {punctures $n$};
+  \foreach \g in {0,1,2,3,4} {
+    \node[font=\scriptsize, text=black!70] at (\g*0.76, -0.66) {$\g$};
+  }
+  \foreach \n in {0,1,2,3,4,5} {
+    \node[font=\scriptsize, text=black!70] at (-0.66, \n*0.64) {$\n$};
+  }
+  \draw[dashed, black!45, line width=0.7pt] (-0.34, 2.24) -- (0.37, 2.24) -- (0.37, 0.34) -- (1.13, 0.34) -- (1.13, -0.34);
+  \foreach \g in {0,1,2,3,4} {
+    \foreach \n in {0,1,2,3,4,5} {
+      \pgfmathtruncatemacro{\dimval}{3*\g - 3 + \n}
+      \ifnum\dimval<1
+        \node[na] at (\g*0.76, \n*0.64) {};
+      \else
+        \node[provedpt] at (\g*0.76, \n*0.64) {\checkmark};
+      \fi
+    }
+  }
+  \node[font=\scriptsize, text=emerald!75!black] at (3.42, 1.60) {$\cdots$};
+  \node[font=\scriptsize, text=emerald!75!black] at (1.52, 3.55) {$\vdots$};
+  \node[font=\scriptsize\bfseries, text=emerald!75!black, align=center] at (1.55, -1.16) {Geodesically convex for \emph{all} $S_{g,n}$ ($3g-3+n\ge 1$)};
+\end{scope}
+
+\draw[black!18, line width=0.6pt] (-7.00, 0.58) -- (6.95, 0.58);
+
+\node[font=\small\bfseries] at (0.0, 0.12) {(b) Minimizing geodesics and boundary avoidance in $\overline{\mathcal{T}(S)}$};
+
+\begin{scope}[shift={(-7.00, -4.65)}]
+  \node[font=\small\bfseries, text=black!75] at (2.85, 4.25) {BEFORE \normalfont\footnotesize(prior work, 2024)};
+  \fill[black!3] (0, 0.72) rectangle (5.70, 3.85);
+  \fill[black!10] (0, 0.0) rectangle (5.70, 0.72);
+  \draw[black!55, line width=1.0pt] (0, 0.72) -- (5.70, 0.72);
+  \draw[black!35, rounded corners=3pt] (0, 0.0) rectangle (5.70, 3.85);
+  \node[anchor=north west, font=\scriptsize, text=black!65] at (0.16, 3.74) {$\mathcal{T}(S)$ (interior)};
+  \node[anchor=center, font=\scriptsize, text=black!75] at (2.85, 0.36) {nodal boundary $\partial\overline{\mathcal{T}(S)}$};
+
+  \fill[black!80] (0.85, 2.40) circle (2.4pt) node[left=3pt, font=\scriptsize\bfseries] {$x$};
+  \fill[black!80] (4.85, 2.40) circle (2.4pt) node[right=3pt, font=\scriptsize\bfseries] {$y$};
+
+  \draw[opengray, dashed, line width=1.2pt]
+    (0.85, 2.40) .. controls (2.05, 2.86) and (3.65, 2.86) .. (4.85, 2.40);
+  \draw[opengray, dashed, line width=1.2pt]
+    (0.85, 2.40) .. controls (1.14, 1.25) and (1.45, 0.78) .. (1.90, 0.72)
+    -- (3.80, 0.72)
+    .. controls (4.25, 0.78) and (4.56, 1.25) .. (4.85, 2.40);
+  \fill[opengray] (1.90, 0.72) circle (1.8pt);
+  \fill[opengray] (3.80, 0.72) circle (1.8pt);
+
+  \node[openpt, minimum size=13pt] at (2.85, 1.80) {?};
+  \node[font=\scriptsize, text=black!75, align=center] at (2.85, -0.44) {Existence in $\overline{\mathcal{T}(S)}$ and boundary avoidance: open};
+\end{scope}
+
+\draw[bigarrow] (-0.90, -2.75) -- (0.90, -2.75) node[midway, above=4pt, font=\scriptsize\bfseries, text=emerald!75!black] {Thms.~1.3--1.4};
+
+\begin{scope}[shift={(1.25, -4.65)}]
+  \node[font=\small\bfseries, text=emerald!75!black] at (2.85, 4.25) {AFTER \normalfont\footnotesize(this paper)};
+  \fill[emerald!6] (0, 0.72) rectangle (5.70, 3.85);
+  \fill[black!10] (0, 0.0) rectangle (5.70, 0.72);
+  \draw[black!55, line width=1.0pt] (0, 0.72) -- (5.70, 0.72);
+  \draw[emerald!75!black, line width=0.95pt, rounded corners=3pt] (0, 0.0) rectangle (5.70, 3.85);
+  \node[anchor=north west, font=\scriptsize, text=emerald!75!black] at (0.16, 3.74) {$\mathcal{T}(S)$ (interior)};
+  \node[anchor=center, font=\scriptsize, text=black!75] at (2.85, 0.36) {nodal boundary $\partial\overline{\mathcal{T}(S)}$ (strictly avoided)};
+
+  \draw[failred, dashed, line width=1.2pt]
+    (0.85, 2.40) .. controls (1.14, 1.25) and (1.45, 0.78) .. (1.90, 0.72)
+    -- (3.80, 0.72)
+    .. controls (4.25, 0.78) and (4.56, 1.25) .. (4.85, 2.40);
+  \fill[failred] (1.90, 0.72) circle (1.8pt);
+  \fill[failred] (3.80, 0.72) circle (1.8pt);
+  \node[font=\scriptsize, text=failred, align=center] at (2.85, 1.26) {boundary-touching\\path (longer)};
+
+  \draw[emerald!80!black, line width=2.0pt, ->]
+    (0.85, 2.40) .. controls (2.05, 2.86) and (3.65, 2.86) .. (4.80, 2.42);
+  \fill[black!85] (0.85, 2.40) circle (2.4pt) node[left=3pt, font=\scriptsize\bfseries] {$x$};
+  \fill[black!85] (4.85, 2.40) circle (2.4pt) node[right=3pt, font=\scriptsize\bfseries] {$y$};
+  \node[font=\scriptsize\bfseries, text=emerald!75!black] at (2.85, 3.04) {minimizing $d_e$-geodesic $\gamma \subset \mathcal{T}(S)$};
+  \node[provedpt, minimum size=12pt] at (2.85, 2.08) {\checkmark};
+
+  \node[font=\scriptsize\bfseries, text=emerald!75!black, align=center] at (2.85, -0.44) {Minimizing geodesic exists and stays inside $\mathcal{T}(S)$};
+\end{scope}
+
+\begin{scope}[shift={(0.0, -5.84)}]
+  \node[na] at (-6.90, 0) {};
+  \node[anchor=west, font=\scriptsize, text=black!65] at (-6.66, 0) {$3g-3+n\le 0$ (non-hyperbolic / rigid)};
+  \node[openpt, minimum size=10pt] at (-0.82, 0) {?};
+  \node[anchor=west, font=\scriptsize] at (-0.54, 0) {Previously open};
+  \draw[failred, dashed, line width=1.2pt] (2.02, 0) -- (2.58, 0);
+  \node[anchor=west, font=\scriptsize, text=failred] at (2.68, 0) {Strictly longer};
+  \node[provedpt, minimum size=10pt] at (5.28, 0) {\checkmark};
+  \node[anchor=west, font=\scriptsize\bfseries, text=emerald!75!black] at (5.56, 0) {Proved (new)};
+\end{scope}
+\end{tikzpicture}%
+}
+\caption{Overview of our geodesic-convexity theorem compared with prior work~\cite{HOPP2024}. \textbf{(a)}~Geodesic convexity of Thurston's earthquake metric $d_e$ on $\mathcal{T}(S_{g,n})$ (\cite[Question~1.16]{HOPP2024}) was previously open for every finite-type hyperbolic surface with $3g-3+n\ge 1$; Theorem~\ref{thm:convexity} establishes it for all $(g,n)$. \textbf{(b)}~In the Weil--Petersson augmented Teichm\"uller space $\overline{\mathcal{T}(S)}$, every pair of points is joined by a minimizing geodesic for the extended earthquake metric (Theorem~\ref{thm:existence}), and for interior endpoints $x, y \in \mathcal{T}(S)$ every minimizing geodesic strictly avoids the nodal boundary $\partial\overline{\mathcal{T}(S)}$ because any boundary-touching competitor is strictly shortened by an interior arch (Theorem~\ref{thm:repulsion}).}
+\label{fig:before-after}
+\end{figure}
+
+For nearly three decades almost nothing was known about the global distance geometry of $d_e$ (see~\cite[p.~650]{BarbotFillastre2020}). Recently, Huang, Ohshika, Pan, and Papadopoulos~\cite{HOPP2024} carried out the first systematic global investigation of $(\T(S), d_e)$. They established Thurston's magnitude-minimization interpretation, proved that $d_e$ is incomplete and quasi-isometric to the Weil--Petersson metric $\dwp$, and showed that its asymmetric completion (the forward finite-distance completion of~\cite{HOPP2024}) coincides with the Weil--Petersson augmented Teichm\"uller space $\overline{\T(S)}$, yielding the Deligne--Mumford compactification $\overline{\M(S)}$ on moduli space. Yet basic structural questions about geodesics and convergence remained open. In~\cite[Question~1.16]{HOPP2024}, Huang, Ohshika, Pan, and Papadopoulos asked whether $(\T(S), d_e)$ is \emph{geodesically convex}---that is, whether any two points in $\T(S)$ can be joined by a minimizing $d_e$-geodesic. They also observed in the remark following~\cite[Question~1.36]{HOPP2024} that bi-Lipschitz equivalence between $d_e$ and its reverse (right earthquake) metric $d_e^\#(x,y) := d_e(y,x)$ would imply geodesic convexity, while expecting that bi-Lipschitz equivalence fails. Separately, in their general study of asymmetric metric completions~\cite{SOPE2026}, Sa\u{g}lam, Ohshika, Papadopoulos, and Eyido\u{g}an introduced \emph{convergence-symmetry}---the moving-basepoint condition $d(p_n, q_n) \to 0 \iff d(q_n, p_n) \to 0$---and asked in~\cite[Question~8.15]{SOPE2026} whether the earthquake metric enjoys this property.
+
+In this paper we resolve both problems affirmatively for every finite-type orientable hyperbolic surface $S = S_{g,n}$ with $N := 3g - 3 + n \ge 1$ (equivalently $\dim_{\mathbb{R}} \T(S) = 6g - 6 + 2n \ge 2$); see Figure~\ref{fig:before-after} and Table~\ref{tab:before-after}.
+
+\begin{theorem}[Geodesic convexity]\label{thm:convexity}
+For every finite-type orientable hyperbolic surface $S = S_{g,n}$ with $6g - 6 + 2n \ge 2$, the earthquake metric space $(\T(S), d_e)$ is geodesically convex: for every pair of points $x, y \in \T(S)$, there exists a Lipschitz (almost everywhere differentiable) minimizing geodesic $\gamma : [0, d_e(x,y)] \to \T(S)$ joining $x$ to $y$ with $\|\gamma'(t)\|_{e,\gamma(t)} = 1$ almost everywhere and $\Len_e(\gamma) = d_e(x,y)$.
+\end{theorem}
+
+Theorem~\ref{thm:convexity} is the earthquake-metric counterpart of Wolpert's Weil--Petersson geodesic convexity theorem~\cite{Wolpert1987,Wolpert2003}---which yields existence, uniqueness, and $C^\infty$ smoothness for the negatively curved Riemannian metric $\dwp$---established here for an asymmetric, non-Riemannian Finsler metric lacking curvature bounds and whose completion boundary $\partial\overline{\T(S)}$ is not locally compact (combined with~\cite[Proposition~8.7]{HOPP2024}, the minimizing geodesics of Theorem~\ref{thm:convexity} are automatically $C^1$ on $S_{1,1}$ and $S_{0,4}$, while uniqueness remains open; see Section~\ref{sec:discussion}). Moreover, as shown in our companion paper~\cite[Theorem~1.1]{Goel2026B}, the left and right earthquake metrics $d_e$ and $d_e^\#$ are indeed \emph{not} bi-Lipschitz equivalent on any $\T(S_{g,n})$: the bi-Lipschitz route to geodesic existence fails quantitatively, yet geodesic convexity holds for every $S_{g,n}$ nonetheless.
+
+Our second main theorem resolves~\cite[Question~8.15]{SOPE2026} in the strongest uniform moving-basepoint form on both $\T(S)$ and $\overline{\T(S)}$, strengthening the fixed-basepoint topological equivalence established on $\T(S)$ and $\overline{\T(S)}$ in~\cite[Proposition~1.4 and Theorems~1.25, 10.19, 10.21]{HOPP2024} (and on general Finsler manifolds in~\cite[Proposition~4.4]{SOP2025}). Here $\bar{d}_e$ and $\bar{d}_{\WP}$ denote the unique continuous extensions of $d_e$ and $\dwp$ to $\overline{\T(S)}$ (Section~\ref{sec:prelim}); while convergence-symmetry on $\T(S)$ automatically extends to $\overline{\T(S)}$ by~\cite[Theorem~4.6]{SOPE2026} and~\cite[Theorem~10.27]{HOPP2024}, Theorem~\ref{thm:conv-sym} upgrades this to global uniform small-scale equivalence with $\bar{d}_{\WP}$ throughout $\overline{\T(S)}$.
+
+\begin{theorem}[Convergence-symmetry and uniform small-scale equivalence]\label{thm:conv-sym}
+For every finite-type orientable hyperbolic surface $S = S_{g,n}$ with $6g - 6 + 2n \ge 2$ and all sequences $(p_n), (q_n) \subset \overline{\T(S)}$ (with both basepoints moving), the following are equivalent:
+\[
+  \textnormal{(i)}\;\; \bar{d}_e(p_n, q_n) \to 0, \qquad
+  \textnormal{(ii)}\;\; \bar{d}_{\WP}(p_n, q_n) \to 0, \qquad
+  \textnormal{(iii)}\;\; \bar{d}_e(q_n, p_n) \to 0.
+\]
+In particular, both $(\T(S), d_e)$ and $(\overline{\T(S)}, \bar{d}_e)$ are convergence-symmetric asymmetric metric spaces.
+\end{theorem}
+
+Theorem~\ref{thm:conv-sym} is not merely an independent result: it supplies the uniform small-scale modulus (Lemma~\ref{lem:modulus}) that unlocks the first half of the proof of Theorem~\ref{thm:convexity}. We establish Theorem~\ref{thm:convexity} in two major steps, stated here as Theorems~\ref{thm:existence} and~\ref{thm:repulsion}.
+
+\begin{theorem}[Existence of geodesics in augmented Teichm\"uller space]\label{thm:existence}
+For every finite-type hyperbolic surface $S = S_{g,n}$ ($6g - 6 + 2n \ge 2$) and every $x, y \in \overline{\T(S)}$, there exists a continuous curve $\gamma : [0, L] \to \overline{\T(S)}$ with $L = \bar{d}_e(x,y)$, $\gamma(0) = x$, $\gamma(L) = y$, and $\bar{d}_e(\gamma(s), \gamma(t)) = t - s$ for all $0 \le s \le t \le L$.
+\end{theorem}
+
+\begin{theorem}[Universal boundary repulsion]\label{thm:repulsion}
+For every finite-type hyperbolic surface $S = S_{g,n}$ ($6g - 6 + 2n \ge 2$) and every pair of interior points $x, y \in \T(S)$, no $\bar{d}_e$-minimizing geodesic $\gamma : [0, L] \to \overline{\T(S)}$ from $x$ to $y$ intersects $\partial\overline{\T(S)}$.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of prior knowledge with the results proved in this paper for finite-type hyperbolic surfaces $S = S_{g,n}$ ($6g - 6 + 2n \ge 2$).}
+\label{tab:before-after}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Question / Property} & \textbf{Before (prior work)} & \textbf{After (this paper)} \\
+\midrule
+Geodesic convexity of $(\T(S_{g,n}), d_e)$ (\cite[Question~1.16]{HOPP2024})
+  & Open for every finite-type $S_{g,n}$ ($3g-3+n \ge 1$).
+  & \textbf{Yes, for all finite-type $S_{g,n}$} (Theorem~\ref{thm:convexity}). \\
+Geodesics in augmented space $(\overline{\T(S)}, \bar{d}_e)$
+  & Completion $\overline{\T(S)}$ and extension $\bar{d}_e$ established~\cite{HOPP2024}; geodesic existence open (non-locally-compact boundary).
+  & \textbf{Every pair in $\overline{\T(S)}$ is joined by a $\bar{d}_e$-geodesic} (Theorem~\ref{thm:existence}), and minimizing geodesics between interior points avoid $\partial\overline{\T(S)}$ (Theorem~\ref{thm:repulsion}). \\
+Convergence-symmetry of $d_e$ and $\bar{d}_e$ (\cite[Question~8.15]{SOPE2026})
+  & Fixed-basepoint equivalence (\mbox{$\bar{d}_e(p_n, x) \to 0$} $\iff$ \mbox{$\bar{d}_e(x, p_n) \to 0$}) known on $\T(S)$~\cite{HOPP2024,SOP2025} and $\overline{\T(S)}$~\cite{HOPP2024}; moving-basepoint convergence-symmetry open.
+  & \textbf{Yes, with both basepoints moving} on $\T(S)$ and $\overline{\T(S)}$, uniformly equivalent to $\bar{d}_{\WP}$ (Theorem~\ref{thm:conv-sym}). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{Overview of the proof and organization of the paper}
+Because $\partial\overline{\T(S)}$ is not locally compact, standard Arzel\`a--Ascoli compactness cannot be applied directly to near-minimizing sequences in $\overline{\T(S)}$. Instead, in Section~\ref{sec:existence} we combine Theorem~\ref{thm:conv-sym} with a hysteresis bound on Margulis-collar crossings (Lemma~\ref{lem:hysteresis}) to partition any minimizing sequence into a uniformly bounded number of subintervals, pass on each subinterval to the quotient of $\overline{\T(S)}$ by the Dehn-twist group of its pinching multicurve where local slices are sequentially compact (Lemma~\ref{lem:quotient-compact}), and glue the resulting lifts at a single sufficiently large index along the sequence via orbit discreteness (Lemma~\ref{lem:slice}) to prove Theorem~\ref{thm:existence}.
+
+The heart of the paper is Theorem~\ref{thm:repulsion}: showing that no $\bar{d}_e$-geodesic between interior points can touch any boundary stratum $\mathcal{S}_\sigma$ of arbitrary complex codimension $k = |\sigma| \ge 1$ (real codimension $2k$). Two obstacles must be overcome simultaneously: (1) near the pinching stratum of a curve $\alpha \in \sigma$, other disjoint curves $\alpha_2, \dots, \alpha_k$ may also be arbitrarily short, so estimates cannot depend on any lower injectivity-radius bound in $S \setminus \alpha$; and (2) the earthquake norm is strongly asymmetric in the collar twist coordinate along $\alpha$, so a shortcut cannot simply undo twist in the wrong direction.
+
+Our proof overcomes both obstacles via three new ingredients:
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+  \item \textbf{A constant-free simple-arc derivative inequality (Lemma~\ref{lem:simple-arc}, Section~\ref{sec:prelim}):} Working inside the immersed pair of pants determined by any essential simple orthogeodesic arc between boundary cuffs, elementary hyperbolic trigonometry bounds the variation of the arc's orthogeodesic length directly by the bordered Thurston norm times its collar-renormalized length, identically across all cuff lengths and all codimension-$k$ degenerations, eliminating Lipschitz map-gluing errors altogether.
+  \item \textbf{Bers-adapted charts and pointwise symplectic Fenchel duality (Section~\ref{sec:duality}):} Normalizing complementary Dehn twists in a Bers pants decomposition containing $\alpha$ yields uniform pants-comparison bounds (Proposition~\ref{prop:bers-pants}) and collar crossing estimates (Lemma~\ref{lem:collar-geom}) independent of how short complementary cuffs become. Applying Fenchel--Rockafellar duality (Theorem~\ref{thm:fenchel}) separates the radial collar cost cleanly from the complementary effective cost and produces an angle- and radial-speed-constrained primal realization for building interior competitors.
+  \item \textbf{The hyperbolic-cosine arch (Section~\ref{sec:repulsion}):} Given a boundary-touching competitor entering small cuff height $\ell_*$, we replace its pinch excursion by an interior arch keeping $\ell_\alpha$ bounded below by a positive floor $\ell_{\min} \ll \ell_*$ with a hyperbolic-cosine crossing-angle profile, lifting the middle excursion at constant height $\ell_{\min}$ (Lemma~\ref{lem:lift}). The arch's negative twist shifts on the descending and ascending legs force the residual twist at height $\ell_{\min}$ to be a positive (left) twist of negligible $o(\ell_*)$ cost, achieving a uniform first-order shortening of at least $7.92\,\ell_* - o(\ell_*) > 0$ across every codimension $k \ge 1$.
+\end{enumerate}
+
+To keep the main exposition clean and focused on the geometric ideas, we place the more mechanical hyperbolic-trigonometry and sub-collar counting verifications (the detailed proof of Proposition~\ref{prop:bers-pants}, the quadrilateral inversion and visual-angle damping of Lemma~\ref{lem:collar-geom}, and the finite-boundary footpoint counting of Lemma~\ref{lem:lift}) in Appendices~\ref{app:pants} and~\ref{app:footpoint}. Section~\ref{sec:discussion} discusses remaining open questions on uniqueness and regularity of $d_e$-geodesics.
+
+In our companion paper~\cite{Goel2026B}, we settle several further open questions from~\cite{HOPP2024} and refine two structural results there: quantitative non-reversibility of $d_e$ versus $d_e^\#$ on all $\T(S_{g,n})$ (\cite[Theorem~1.1]{Goel2026B}), explicit short earthquake geodesics on every $\T(S_{g,n})$ and reversed-geodesic obstructions (\cite[Theorem~1.2 and Proposition~4.3]{Goel2026B}), the exact inner path metric on every boundary stratum together with local ambient geodesicity of short stratum earthquakes on the separating stratum of $S_{1,2}$ (\cite[Theorems~1.3 and~1.4]{Goel2026B}), the exact isometry and anti-isometry group of $(\T(S), d_e)$ (\cite[Theorem~1.5]{Goel2026B}), and the complete classification of symmetric points of $\|\cdot\|_e$ and $\|\cdot\|_{\Th}$ (\cite[Theorem~1.6]{Goel2026B}).
+
+\section{Preliminaries and the universal simple-arc derivative inequality}\label{sec:prelim}
+
+\subsection{Standing conventions and background}
+Throughout, $S = S_{g,n}$ is a connected orientable hyperbolic surface of finite topological type ($g \ge 0$ handles, $n \ge 0$ punctures) with $N := 3g - 3 + n \ge 1$ (equivalently $\dim_{\mathbb{R}} \T(S) = 2N = 6g - 6 + 2n \ge 2$). We denote by $\mathcal{S}(S)$ the set of isotopy classes of essential, non-peripheral simple closed curves on $S$, by $\ML(S)$ the space of compactly supported measured geodesic laminations on $S$, by $\PML(S)$ its projectivization, and by $\Mod^+(S)$ the orientation-preserving mapping class group (allowing puncture permutations).
+
+\begin{enumerate}[leftmargin=2em,itemsep=4pt]
+  \item \emph{Fenchel--Nielsen coordinates and left earthquakes.} Given a pants decomposition $\mathcal{P} = \{\gamma_1, \dots, \gamma_N\}$ of $S$, we use \emph{left} Fenchel--Nielsen coordinates $(\ell_1, \tau_1, \dots, \ell_N, \tau_N) \in (\mathbb{R}_{>0} \times \mathbb{R})^N$, where the unit-speed left earthquake along $\gamma_j$ has tangent vector $\mathbf{v}_x(\gamma_j) = +\partial/\partial\tau_j$, so $E_{t\gamma_j}(\ell_j, \tau_j) = (\ell_j, \tau_j + t)$ and the left Dehn twist acts by $D_{\gamma_j}(\ell_j, \tau_j) = (\ell_j, \tau_j + \ell_j)$. When focusing on a distinguished curve $\alpha \in \mathcal{P}$, we write $(\ell_\alpha, \tau_\alpha; X)$ with $X \in \T(S \setminus \alpha)$ (identifying $X$ with the cusped structure obtained by setting $\ell_\alpha = 0$ while keeping $(\ell_j, \tau_j)_{j \neq \alpha}$ fixed) and normalized twist coordinate $\theta_\alpha := \tau_\alpha / \ell_\alpha$, so $D_\alpha$ shifts $\theta_\alpha \mapsto \theta_\alpha + 1$, and
+  \[
+    \partial_{\tau_\alpha}\big|_{\ell_\alpha} = \ell_\alpha^{-1}\partial_{\theta_\alpha}\big|_{\ell_\alpha},
+    \qquad
+    \partial_{\ell_\alpha}\big|_{\tau_\alpha} = \partial_{\ell_\alpha}\big|_{\theta_\alpha} - \frac{\theta_\alpha}{\ell_\alpha}\partial_{\theta_\alpha}\big|_{\ell_\alpha}.
+  \]
+
+  \item \emph{Wolpert's symplectic form and Kerckhoff's cosine formula.} By Wolpert~\cite{Wolpert1982}, the Weil--Petersson symplectic form is
+  \[
+    \wpform^S \;=\; \sum_{j=1}^N d\ell_j \wedge d\tau_j \;=\; \ell_\alpha\, d\ell_\alpha \wedge d\theta_\alpha + \wpform^{S \setminus \alpha}.
+  \]
+  For every $\lambda \in \ML(S)$ and $w \in T_x\T(S)$ (\cite[Lemma~3.1]{HOPP2024}), $\wpform^S(w, \mathbf{v}_x(\lambda)) = d\ell_\lambda(w)$, so $\mathbf{v}_x(\beta) = \sum_{j=1}^N \big(-\frac{\partial\ell_\beta}{\partial\tau_j}\,\partial_{\ell_j} + \frac{\partial\ell_\beta}{\partial\ell_j}\,\partial_{\tau_j}\big)$. For simple closed geodesics $\alpha, \beta$ intersecting at angles $\theta_1, \dots, \theta_q \in (0, \pi)$ measured counterclockwise from $\beta$ to $\alpha$ (equivalently, turning left from $\beta$ onto $\alpha$ at each crossing, with $q = i(\alpha, \beta)$), Kerckhoff's cosine formula~\cite{Kerckhoff1983} gives
+  \[
+    \mathbf{v}_x(\alpha)(\ell_\beta) \;=\; \frac{\partial\ell_\beta}{\partial\tau_\alpha} \;=\; \sum_{j=1}^q \cos\theta_j \;=\; -\mathbf{v}_x(\beta)(\ell_\alpha).
+  \]
+
+  \item \emph{Wolpert--Thurston infinitesimal duality.} By~\cite[Definition~1.1, Theorem~1.8, Lemma~3.1, Theorem~3.3]{HOPP2024}, the weak (i.e., asymmetric) Finsler earthquake norm $\|\cdot\|_{e,x}$ (with unit ball $B_e(x) = \operatorname{conv}\{\mathbf{v}_x(\lambda)/\ell_\lambda(x) : \lambda \in \ML(S) \setminus \{0\}\}$ and $\|\mathbf{v}_x(\lambda)\|_{e,x} = \ell_\lambda(x)$) and Thurston's infinitesimal asymmetric Lipschitz norm $\|w\|_{\Th,x} := \sup_{\gamma \in \mathcal{S}(S)} d\log\ell_\gamma(w)$ (unit ball $B_{\Th}(x)$) are exact symplectic polars:
+  \[
+    \|v\|_{e,x} \;=\; \sup_{\|w\|_{\Th,x} \le 1} \wpform^S(w, v),
+    \qquad
+    \|w\|_{\Th,x} \;=\; \sup_{\|v\|_{e,x} \le 1} \wpform^S(w, v).
+  \]
+  The left earthquake distance $d_e(x,y)$ is the path metric of $\|\cdot\|_e$ (\cite[Definition~1.2]{HOPP2024}; magnitude minimization is proved in~\cite[Theorem~1.7]{HOPP2024}), and the right earthquake metric is $d_e^\#(x,y) := d_e(y,x)$.
+
+  \item \emph{Collar functions, metric comparisons, and augmented Teichm\"uller space.} For $\ell > 0$, the standard Collar Lemma half-width (whose equidistant boundary has circumference $\ell\cosh w(\ell) = \ell\coth(\ell/2) = 2 + O(\ell^2)$) is
+  \[
+    w(\ell) \;:=\; \arsinh\!\big(\csch(\ell/2)\big) \;=\; \log\coth(\ell/4) \;=\; \log(4/\ell) + O(\ell^2),
+  \]
+  which is positive and integrable on $(0, \infty)$ (in particular, $\int_M^\infty w(\ell)\,d\ell \in (0, \infty)$ for every $M > 0$). By~\cite[Corollaries~1.18--1.19, Theorem~1.21, Theorem~1.25, Theorem~1.31, Lemma~9.4, Theorems~10.19 and~10.21]{HOPP2024}, $d_e$ extends uniquely to a continuous asymmetric metric $\bar{d}_e$ on the Weil--Petersson completion $\overline{\T(S)}$ (the augmented Teichm\"uller space~\cite{Abikoff1977,Masur1976}, homeomorphic to $(\overline{\T(S)}, \bar{d}_e)$ by~\cite[Theorem~10.21]{HOPP2024}), with $\ell_\gamma : \overline{\T(S)} \to [0, \infty]$ continuous, satisfying for topological constants $C_1(S), C_2(S), D_1(S), D_2(S) > 0$:
+  \begin{align}
+    \|v\|_e \le C_1(S)\|v\|_{\WP} \le C_2(S)\|v\|_{\Th} &\quad\text{on } T\T(S), \label{eq:norm-comp}\\
+    D_1(S)\,\bar{d}_{\WP}(p,q) - D_2(S) \le \bar{d}_e(p,q) \le C_1(S)\,\bar{d}_{\WP}(p,q) &\quad\text{on } \overline{\T(S)}, \label{eq:coarse-comp}\\
+    \bar{d}_e(p,q) \ge 2 \int_{\min(\ell_\gamma(p),\,\ell_\gamma(q))}^{\max(\ell_\gamma(p),\,\ell_\gamma(q))} w(\ell)\,d\ell &\quad\text{for all } \gamma \in \mathcal{S}(S). \label{eq:collar-lower}
+  \end{align}
+\end{enumerate}
+
+\subsection{Exact constant-free simple-arc derivative inequality}
+The following hyperbolic-trigonometry lemma removes all Lipschitz map-gluing arguments and additive error constants throughout Sections~\ref{sec:duality} and~\ref{sec:repulsion}, holding uniformly across all cuff lengths and codimension-$k$ degenerations.
+
+\begin{lemma}[Exact universal simple-arc derivative inequality]\label{lem:simple-arc}
+Let $\sigma = \{\alpha_1, \dots, \alpha_k\}$ be any disjoint multicurve on $S$, let $z \in \T(S)$ have cuff lengths $\ell_\alpha := \ell_\alpha(z) > 0$ ($\alpha \in \sigma$), and let $z^\circ := z \setminus \sigma$ be the resulting bordered hyperbolic surface. Let $w_0 \in T_{z^\circ}\T(z^\circ)$ be any tangent vector holding every boundary cuff length $\ell_\alpha$ ($\alpha \in \sigma$) fixed, and define its closed-curve Thurston norm by
+\[
+  \|w_0\|_{\Th, z^\circ} \;:=\; \sup_{\gamma \subset z^\circ} d\log\ell_\gamma(w_0)
+\]
+over all essential non-peripheral simple closed curves $\gamma \subset z^\circ$, with the convention $\|w_0\|_{\Th, z^\circ} := 0$ whenever $z^\circ$ is a disjoint union of pairs of pants (where $\dim\T(z^\circ) = 0$ and $w_0 = 0$). Then for every essential simple orthogeodesic arc $\rho \subset z^\circ$ joining boundary cuffs $\alpha_a, \alpha_b \in \sigma$ (with orthogeodesic length $d_\perp(\rho)$), defining the sinh-renormalized length
+\[
+  \widetilde{h}_z(\rho) \;:=\; d_\perp(\rho) - \log\frac{1}{\sinh(\ell_a/2)} - \log\frac{1}{\sinh(\ell_b/2)},
+\]
+we have $\widetilde{h}_z(\rho) > 0$ and the exact, constant-free inequality
+\begin{equation}\label{eq:simple-arc-bound}
+  d\big(d_\perp(\rho)\big)(w_0) \;\le\; \|w_0\|_{\Th, z^\circ} \cdot \widetilde{h}_z(\rho)
+  \qquad\big(\text{strict whenever } \|w_0\|_{\Th, z^\circ} > 0\big),
+\end{equation}
+valid identically for all $\ell_a, \ell_b > 0$ and all complementary moduli (uniformly even as disjoint curves $\alpha_2, \dots, \alpha_k \to 0$ or $\infty$).
+
+In the nodal limit $\ell_\alpha \to 0^+$ on any cusped hyperbolic surface $(\Sigma, X)$ with intrinsic Thurston norm $\|w_0\|_{\Th, X}^{\Int} := \sup_{\gamma \subset \Sigma} d\log\ell_\gamma(w_0)$ (again setting $\|w_0\|_{\Th, X}^{\Int} := 0$ if $\Sigma$ is a union of pairs of pants), $\widetilde{h}_z(\rho)$ converges to the length-$1$ horocycle-truncated length $h_X(\rho)$---namely $h_X(\rho) = 2\log(2\cosh(L/4))$ for distinct cusps $c_a \neq c_b$ and $h_X(\rho) = 2\log(2\cosh(L_1/2) + 2\cosh(L_2/2))$ for $c_a = c_b$, where $L \ge 0$ (respectively $L_1, L_2 \ge 0$) are the remaining cuff lengths of the immersed pair of pants $P_\rho = N(\rho \cup c_a \cup c_b)$---yielding the exact cusp inequality
+\begin{equation}\label{eq:simple-arc-cusp}
+  d_X h(\rho)(w_0) \;\le\; \|w_0\|_{\Th, X}^{\Int} \cdot h_X(\rho)
+  \qquad\big(\text{strict whenever } \|w_0\|_{\Th, X}^{\Int} > 0\big).
+\end{equation}
+\end{lemma}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[>=Latex, font=\footnotesize]
+\definecolor{emerald}{RGB}{16,138,76}
+\definecolor{collarblue}{RGB}{45,105,175}
+\definecolor{seamred}{RGB}{180,50,45}
+
+\begin{scope}[shift={(-3.75, 0)}]
+  \node[font=\small\bfseries] at (0, 2.72) {(a) Case A: distinct cuffs $\alpha_a \neq \alpha_b$};
+  \begin{scope}
+    \clip
+      (-2.2, 1.35) to[out=-16, in=170] (-0.52, 0.85)
+      to[out=78, in=-95] (-0.55, 1.72)
+      -- (0.55, 1.72)
+      to[out=-85, in=102] (0.52, 0.85)
+      to[out=10, in=196] (2.2, 1.35)
+      -- (2.2, 0.55)
+      to[out=198, in=0] (0.0, -0.32)
+      to[out=180, in=-18] (-2.2, 0.55) -- cycle;
+    \fill[collarblue!12] (-2.30, -0.40) -- (-1.24, -0.05) .. controls (-1.12, 0.45) and (-1.12, 0.80) .. (-1.18, 1.40) -- (-2.30, 1.45) -- cycle;
+    \fill[collarblue!12] (2.30, -0.40) -- (1.24, -0.05) .. controls (1.12, 0.45) and (1.12, 0.80) .. (1.18, 1.40) -- (2.30, 1.45) -- cycle;
+    \draw[collarblue!85, line width=0.85pt, dash pattern=on 2.2pt off 1.3pt] (-1.24, -0.05) .. controls (-1.12, 0.45) and (-1.12, 0.80) .. (-1.18, 1.40);
+    \draw[collarblue!85, line width=0.85pt, dash pattern=on 2.2pt off 1.3pt] (1.24, -0.05) .. controls (1.12, 0.45) and (1.12, 0.80) .. (1.18, 1.40);
+  \end{scope}
+  \draw[thick, black!75]
+    (-2.2, 1.35) to[out=-16, in=170] (-0.52, 0.85)
+    (-2.2, 0.55) to[out=-18, in=180] (0.0, -0.32) to[out=0, in=198] (2.2, 0.55)
+    (2.2, 1.35) to[out=196, in=10] (0.52, 0.85);
+  \draw[thick, black!75] (-0.52, 0.85) to[out=78, in=-95] (-0.55, 1.72);
+  \draw[thick, black!75] (0.52, 0.85) to[out=102, in=-85] (0.55, 1.72);
+  \draw[thick, black!80, fill=black!5] (0, 1.72) ellipse (0.55 and 0.15);
+  \node[above] at (0, 1.90) {$\gamma$ (length $L \ge 0$)};
+
+  \draw[thick, collarblue, fill=collarblue!16] (-2.2, 0.95) ellipse (0.14 and 0.40);
+  \node[left, collarblue] at (-2.38, 0.95) {$\alpha_a\,(\ell_a)$};
+  \draw[thick, collarblue, fill=collarblue!16] (2.2, 0.95) ellipse (0.14 and 0.40);
+  \node[right, collarblue] at (2.38, 0.95) {$\alpha_b\,(\ell_b)$};
+
+  \draw[line width=1.25pt, collarblue!90!black] (-2.062, 0.88) .. controls (-1.10, 0.26) and (1.10, 0.26) .. (2.062, 0.88);
+  \draw[line width=2.4pt, emerald!85!black] (-1.1471, 0.5312) .. controls (-0.4339, 0.3763) and (0.4339, 0.3763) .. (1.1471, 0.5312);
+  \fill[collarblue!90!black] (-1.1471, 0.5312) circle (1.5pt);
+  \fill[collarblue!90!black] (1.1471, 0.5312) circle (1.5pt);
+  \draw[black!75, line width=0.6pt] (-1.970, 0.820) -- (-1.910, 0.913) -- (-2.002, 0.972);
+  \draw[black!75, line width=0.6pt] (1.970, 0.820) -- (1.910, 0.913) -- (2.002, 0.972);
+
+  \draw[->, collarblue!85, line width=0.65pt] (-1.78, -0.22) -- (-1.62, 0.56);
+  \draw[->, collarblue!85, line width=0.65pt] (1.78, -0.22) -- (1.62, 0.56);
+
+  \node[font=\scriptsize, text=collarblue] at (-1.78, -0.56) {$\log\frac{1}{\sinh(\ell_a/2)}$};
+  \node[font=\scriptsize, text=collarblue] at (1.78, -0.56) {$\log\frac{1}{\sinh(\ell_b/2)}$};
+  \node[emerald!80!black, font=\scriptsize\bfseries] at (0, -1.22) {$\rho$ (orthogeodesic, length $d_\perp(\rho)$)};
+  \node[font=\scriptsize, text=emerald!75!black] at (0, -1.78) {Renormalized core $\widetilde{h}_z(\rho) > L/2 \ge 0$};
+\end{scope}
+
+\begin{scope}[shift={(3.75, 0)}]
+  \node[font=\small\bfseries] at (0, 2.72) {(b) Case B: same cuff $\alpha_a = \alpha_b = \alpha$};
+  \draw[thick, black!75]
+    (-0.46, -0.72) to[out=85, in=-45] (-1.95, 1.08)
+    (0.46, -0.72) to[out=95, in=225] (1.95, 1.08);
+  \draw[line width=1.3pt, seamred, dashed]
+    (-1.40, 1.68) to[out=-35, in=180] (0.0, 0.88) to[out=0, in=215] (1.40, 1.68);
+  \draw[thick, black!80, fill=black!5, rotate around={-42.5:(-1.675,1.38)}] (-1.675, 1.38) ellipse (0.14 and 0.407);
+  \node[left] at (-1.98, 1.68) {$L_1$};
+  \draw[thick, black!80, fill=black!5, rotate around={42.5:(1.675,1.38)}] (1.675, 1.38) ellipse (0.14 and 0.407);
+  \node[right] at (1.98, 1.68) {$L_2$};
+  \draw[thick, collarblue, fill=collarblue!12] (0, -0.72) ellipse (0.46 and 0.13);
+  \node[below, collarblue] at (0, -0.92) {$\alpha$ (length $\ell$)};
+
+  \node[seamred, font=\scriptsize\bfseries] at (0, 1.88) {opposite seam $a'$};
+
+  \draw[line width=1.6pt, emerald!85!black] (0, -0.59) -- (0, 0.88);
+  \draw[black!75, line width=0.6pt] (0, -0.44) -- (0.14, -0.44) -- (0.14, -0.59);
+  \draw[black!75, line width=0.6pt] (0, 0.74) -- (0.14, 0.74) -- (0.14, 0.88);
+  \draw[->, emerald!80!black, line width=0.75pt] (1.42, -0.18) -- (0.12, 0.10);
+  \node[emerald!80!black, font=\scriptsize\bfseries, anchor=west] at (1.46, -0.22) {$d = \tfrac{1}{2}d_\perp(\rho)$};
+
+  \node[font=\scriptsize, text=emerald!75!black] at (0, -1.78) {Renormalized core $\widetilde{h}_z(\rho) > \max(L_1, L_2) \ge 0$};
+\end{scope}
+\end{tikzpicture}%
+}
+\caption{The immersed pair of pants $P_\rho = N(\rho \cup \alpha_a \cup \alpha_b) \subset z^\circ$ used in Lemma~\ref{lem:simple-arc}. Subtracting the collar terms $\log(1/\sinh(\ell_a/2)) + \log(1/\sinh(\ell_b/2))$ from the orthogeodesic length $d_\perp(\rho)$ leaves the strictly positive sinh-renormalized length $\widetilde{h}_z(\rho)$, which dominates $d(d_\perp(\rho))(w_0)/\|w_0\|_{\mathrm{Th}, z^\circ}$ uniformly with zero additive constant across all cuff lengths $\ell_a, \ell_b > 0$ and in the nodal limit $\ell_a, \ell_b \to 0^+$.}
+\label{fig:pants-arc}
+\end{figure}
+
+\begin{proof}
+Let $P_\rho := N(\rho \cup \alpha_a \cup \alpha_b) \subset z^\circ$ be the immersed (embedded on its interior) hyperbolic pair of pants obtained by tightening the boundary of a regular neighborhood of $\rho \cup \alpha_a \cup \alpha_b$ to geodesic or peripheral cusp representatives (Figure~\ref{fig:pants-arc}); two boundary components of $P_\rho$ may map to the same interior simple closed geodesic of $z^\circ$ without affecting the intrinsic hexagon geometry of $P_\rho$. For any boundary component $\gamma$ of $P_\rho$ other than $\alpha_a, \alpha_b$ of length $L \ge 0$: if $\gamma$ is a puncture of $S$ ($L = 0$) or another boundary cuff in $\sigma$, then $dL(w_0) = 0 \le \|w_0\|_{\Th, z^\circ}\,L$; otherwise $\gamma$ is an essential non-peripheral simple closed curve in $z^\circ$, so $dL(w_0) \le \|w_0\|_{\Th, z^\circ}\,L$. In particular, if $d(d_\perp(\rho))(w_0) \le 0$ there is nothing to prove once $\widetilde{h}_z(\rho) > 0$.
+
+\smallskip\noindent\emph{Case A ($\alpha_a \neq \alpha_b$):} Here $P_\rho$ has cuff lengths $(\ell_a, \ell_b, L)$ with $L \ge 0$. By the right-angled hyperbolic hexagon identity~\cite[Theorem~2.4.1]{Buser2010},
+\[
+  \cosh d_\perp(\rho) \;=\; \frac{\cosh(L/2) + \cosh(\ell_a/2)\cosh(\ell_b/2)}{\sinh(\ell_a/2)\sinh(\ell_b/2)}.
+\]
+Since $\cosh^2(\ell_a/2)\cosh^2(\ell_b/2) - \sinh^2(\ell_a/2)\sinh^2(\ell_b/2) = \cosh^2(\ell_b/2) + \sinh^2(\ell_a/2) \ge 1 > 0$, we obtain $\sinh d_\perp(\rho) > \frac{\cosh(L/2)}{\sinh(\ell_a/2)\sinh(\ell_b/2)}$, hence
+\[
+  e^{d_\perp(\rho)}\sinh(\ell_a/2)\sinh(\ell_b/2) \;>\; 2\cosh(L/2) + 1 \;>\; e^{L/2},
+  \qquad\text{so}\quad \widetilde{h}_z(\rho) \;>\; \frac{L}{2} \;\ge\; 0.
+\]
+Differentiating along $w_0$ (with $d\ell_a(w_0) = d\ell_b(w_0) = 0$) and using $dL(w_0) \le \|w_0\|_{\Th, z^\circ}\,L$ gives
+\begin{align*}
+  d\big(d_\perp(\rho)\big)(w_0)
+  &\;=\; \frac{\frac{1}{2}\sinh(L/2)\,dL(w_0)}{\sinh(\ell_a/2)\sinh(\ell_b/2)\sinh d_\perp(\rho)} \\
+  &\;\le\; \frac{1}{2}\tanh(L/2)\,\|w_0\|_{\Th, z^\circ}\,L
+  \;\le\; \|w_0\|_{\Th, z^\circ}\,\frac{L}{2}
+  \;\le\; \|w_0\|_{\Th, z^\circ}\,\widetilde{h}_z(\rho),
+\end{align*}
+strict whenever $\|w_0\|_{\Th, z^\circ} > 0$. As $\ell_a, \ell_b \to 0^+$, $e^{\widetilde{h}_z(\rho)} \to 4\cosh^2(L/4)$, giving $h_X(\rho) = 2\log(2\cosh(L/4)) > L/2$ and~\eqref{eq:simple-arc-cusp}.
+
+\smallskip\noindent\emph{Case B ($\alpha_a = \alpha_b = \alpha$):} Write $\ell := \ell_\alpha$, so $P_\rho$ has cuff lengths $(\ell, L_1, L_2)$ with $L_1, L_2 \ge 0$. Cutting $P_\rho$ along its three orthogeodesic seams into two congruent right-angled hexagons with alternating sides $(a, b, c) = (\ell/2, L_1/2, L_2/2)$, $\rho$ is the double of the common perpendicular of length $d := d_\perp(\rho)/2$ between side $a$ and its opposite seam $a'$. In the Minkowski model $\mathbb{R}^{2,1}$ with unit spacelike seam normals $e_{a'}, e_{b'}, e_{c'}$ ($\langle e_{b'}, e_{c'} \rangle = -\cosh a$, $\langle e_{c'}, e_{a'} \rangle = -\cosh b$, $\langle e_{a'}, e_{b'} \rangle = -\cosh c$, and $e_a \perp e_{b'}, e_{c'}$), the Gram determinant identity $\cosh^2 d = \det G(e_{a'}, e_{b'}, e_{c'}) / \det G(e_{b'}, e_{c'})$ yields
+\[
+  \cosh d_\perp(\rho) \;=\; 2\cosh^2 d - 1 \;=\; 1 + \frac{2Q}{\sinh^2(\ell/2)},
+\]
+where $Q := \cosh^2(L_1/2) + \cosh^2(L_2/2) + 2\cosh(L_1/2)\cosh(L_2/2)\cosh(\ell/2)$. Since $\sinh^2 d_\perp(\rho) > 4Q^2 / \sinh^4(\ell/2)$, we have $\sinh d_\perp(\rho) > 2Q / \sinh^2(\ell/2)$ and
+\[
+  e^{d_\perp(\rho)}\sinh^2(\ell/2) \;>\; 4Q \;>\; 4\cosh^2\!\big(\tfrac{1}{2}\max(L_1, L_2)\big) \;>\; e^{\max(L_1, L_2)},
+\]
+so $\widetilde{h}_z(\rho) > \max(L_1, L_2) \ge 0$.
+Differentiating along $w_0$ ($d\ell(w_0) = 0$) gives
+\[
+  d(d_\perp(\rho))(w_0) \;=\; \tanh\!\left(\frac{d_\perp(\rho)}{2}\right)\frac{dQ(w_0)}{Q}.
+\]
+Combining $0 \le \sinh(L_i/2) < \cosh(L_i/2)$ with $dL_i(w_0) \le \|w_0\|_{\Th, z^\circ}\max(L_1, L_2)$ yields
+\begin{align*}
+  dQ(w_0)
+  &= \left(\cosh\tfrac{L_1}{2} + \cosh\tfrac{L_2}{2}\cosh\tfrac{\ell}{2}\right)\sinh\tfrac{L_1}{2}\,dL_1(w_0) \\
+  &\quad + \left(\cosh\tfrac{L_2}{2} + \cosh\tfrac{L_1}{2}\cosh\tfrac{\ell}{2}\right)\sinh\tfrac{L_2}{2}\,dL_2(w_0)
+  \;\le\; \|w_0\|_{\Th, z^\circ}\max(L_1, L_2)\,Q.
+\end{align*}
+Thus $d(d_\perp(\rho))(w_0) \le \|w_0\|_{\Th, z^\circ}\max(L_1, L_2) \le \|w_0\|_{\Th, z^\circ}\,\widetilde{h}_z(\rho)$ (strict whenever $\|w_0\|_{\Th, z^\circ} > 0$). As $\ell \to 0^+$, $4Q \to (2\cosh(L_1/2) + 2\cosh(L_2/2))^2$, giving $h_X(\rho) = 2\log(2\cosh(L_1/2) + 2\cosh(L_2/2)) > \max(L_1, L_2)$ and~\eqref{eq:simple-arc-cusp}.
+\end{proof}
+
+\begin{remark}\label{rmk:horocycle-lower}
+For any $\ell_a, \ell_b \le \varepsilon_{\mathrm{Margulis}}(S)$, $\log(1/\sinh(\ell/2)) = \log(2/\ell) - \frac{\ell^2}{24} + O(\ell^4)$, so $\widetilde{h}_z(\rho) = d_\perp(\rho) - 2\log(2/\sqrt{\ell_a\ell_b}) + O(\ell_a^2 + \ell_b^2)$. On any cusped surface $(\Sigma, X)$, Lemma~\ref{lem:simple-arc} yields the universal lower bound $h_X(\rho) \ge 2\log 2 > 0$ for every essential simple arc $\rho$ (attained at $L = 0$ in Case~A, and $4\log 2$ at $L_1 = L_2 = 0$ in Case~B).
+\end{remark}
+
+\section{Convergence-symmetry and geodesics in augmented Teichm\"uller space}\label{sec:existence}
+
+\subsection{Proof of Theorem~\ref{thm:conv-sym}}
+\begin{proof}[Proof of Theorem~\ref{thm:conv-sym}]
+By~\eqref{eq:coarse-comp}, $\bar{d}_e(\xi, \eta) \le C_1(S)\,\bar{d}_{\WP}(\xi, \eta)$ for all $\xi, \eta \in \overline{\T(S)}$, yielding $\textnormal{(ii)} \Rightarrow \textnormal{(i)}$ and $\textnormal{(ii)} \Rightarrow \textnormal{(iii)}$.
+
+For $\textnormal{(i)} \Rightarrow \textnormal{(ii)}$ (the proof of $\textnormal{(iii)} \Rightarrow \textnormal{(ii)}$ is identical because~\eqref{eq:collar-lower} is symmetric in $p, q$), suppose for contradiction that $\bar{d}_e(p_n, q_n) \to 0$ while $\bar{d}_{\WP}(p_n, q_n) \ge \varepsilon_0 > 0$ along a subsequence. Let $\pi : \overline{\T(S)} \to \overline{\M(S)} = \overline{\T(S)}/\Mod^+(S)$ be the quotient onto the compact Deligne--Mumford compactification (\cite[Corollary~1.22]{HOPP2024}). Passing to a subsequence, $\pi(p_n) \to \bar{x}_0 \in \overline{\M(S)}$. Fix a lift $\tilde{x}_0 \in \overline{\T(S)}$ of $\bar{x}_0$. Because $\Mod^+(S)$ acts by $\bar{d}_{\WP}$-isometries, $\pi$ is an open map and $\{\pi(B_{\WP}(\tilde{x}_0, 1/k))\}_{k \ge 1}$ is a neighborhood basis of $\bar{x}_0$; hence there exist $g_n \in \Mod^+(S)$ such that $p'_n := g_n(p_n)$ satisfies $\bar{d}_{\WP}(p'_n, \tilde{x}_0) \to 0$.
+
+Put $q'_n := g_n(q_n)$. Since $\Mod^+(S)$ acts by isometries of both $\bar{d}_e$ and $\bar{d}_{\WP}$, we have $\bar{d}_e(p'_n, q'_n) \to 0$ and $\bar{d}_{\WP}(p'_n, q'_n) \ge \varepsilon_0 > 0$. By~\eqref{eq:coarse-comp} and the triangle inequality,
+\[
+  \bar{d}_e(\tilde{x}_0, q'_n) \;\le\; C_1(S)\,\bar{d}_{\WP}(\tilde{x}_0, p'_n) + \bar{d}_e(p'_n, q'_n) \;\longrightarrow\; 0.
+\]
+By~\eqref{eq:collar-lower}, for every $\gamma \in \mathcal{S}(S)$,
+\[
+  \bar{d}_e(\tilde{x}_0, q'_n) \;\ge\; 2\int_{\min(\ell_\gamma(\tilde{x}_0),\,\ell_\gamma(q'_n))}^{\max(\ell_\gamma(\tilde{x}_0),\,\ell_\gamma(q'_n))} w(\ell)\,d\ell.
+\]
+Since $w(\ell) > 0$ on $(0, \infty)$, $\bar{d}_e(\tilde{x}_0, q'_n) \to 0$ forces $\ell_\gamma(q'_n) \to \ell_\gamma(\tilde{x}_0) \in [0, \infty]$ for every $\gamma \in \mathcal{S}(S)$. By Mondello's convergence criterion in augmented Teichm\"uller space~\cite{Mondello2009}, $\bar{d}_{\WP}(q'_n, \tilde{x}_0) \to 0$, so $\bar{d}_{\WP}(p'_n, q'_n) \le \bar{d}_{\WP}(p'_n, \tilde{x}_0) + \bar{d}_{\WP}(\tilde{x}_0, q'_n) \to 0$, contradicting $\bar{d}_{\WP}(p'_n, q'_n) \ge \varepsilon_0$.
+\end{proof}
+
+\subsection{Existence of \texorpdfstring{$\bar{d}_e$}{d\_e}-minimizing geodesics in \texorpdfstring{$\overline{\T(S)}$}{augmented Teichmuller space}}
+We now develop the compactness and gluing machinery needed to prove Theorem~\ref{thm:existence}.
+
+\begin{lemma}[Uniform small-scale modulus]\label{lem:modulus}
+There exists a nondecreasing function $\omega : [0, \infty) \to [0, \infty)$ with $\lim_{\delta \to 0^+} \omega(\delta) = 0$ such that $\bar{d}_{\WP}(p, q) \le \omega(\bar{d}_e(p, q))$ for all $p, q \in \overline{\T(S)}$.
+\end{lemma}
+
+\begin{proof}
+Define $\omega(\delta) := \sup\{\bar{d}_{\WP}(p, q) : p, q \in \overline{\T(S)},\; \bar{d}_e(p, q) \le \delta\}$. By~\eqref{eq:coarse-comp}, $\omega(\delta) \le (\delta + D_2(S))/D_1(S) < \infty$, and $\omega$ is nondecreasing. If $\lim_{\delta \to 0^+} \omega(\delta) > 0$, choosing sequences with $\bar{d}_e(p_n, q_n) \le 1/n$ and $\bar{d}_{\WP}(p_n, q_n) \ge \varepsilon_0 > 0$ would contradict Theorem~\ref{thm:conv-sym}.
+\end{proof}
+
+\begin{lemma}[Orbit discreteness and slice balls on $\overline{\T(S)}$]\label{lem:slice}
+For every $\tilde{w} \in \overline{\T(S)}$ with pinched multicurve $\sigma(\tilde{w}) := \{\alpha \in \mathcal{S}(S) : \ell_\alpha(\tilde{w}) = 0\}$:
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=2em]
+  \item If $g_k \in \Mod^+(S)$ and $g_k(q) \to y$ in $(\overline{\T(S)}, \bar{d}_{\WP})$, then $g_k(q) = y$ for all sufficiently large $k$.
+  \item There exists $r(\tilde{w}) > 0$ such that $B(\tilde{w}, r(\tilde{w})) := \{z \in \overline{\T(S)} : \bar{d}_{\WP}(z, \tilde{w}) < r(\tilde{w})\}$ satisfies
+  \[
+    g\big(B(\tilde{w}, r(\tilde{w}))\big) \cap B(\tilde{w}, r(\tilde{w})) \neq \emptyset
+    \;\implies\; g \in \Stab_{\Mod^+(S)}(\tilde{w}),
+  \]
+  where $\Stab_{\Mod^+(S)}(\tilde{w})$ fits into the finite-index exact sequence
+  \[
+    1 \longrightarrow \Tw(\sigma(\tilde{w})) \longrightarrow \Stab_{\Mod^+(S)}(\tilde{w}) \longrightarrow F_{\tilde{w}} \longrightarrow 1,
+  \]
+  with $\Tw(\sigma(\tilde{w})) = \langle D_\alpha : \alpha \in \sigma(\tilde{w}) \rangle \cong \mathbb{Z}^{|\sigma(\tilde{w})|}$ fixing the stratum $\mathcal{S}_{\sigma(\tilde{w})}$ pointwise and $F_{\tilde{w}}$ finite.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $g_k(\tilde{w}) \to \tilde{w}$, setting $\delta_0 := \min\{\ell_\beta(\tilde{w}) : \beta \notin \sigma(\tilde{w})\} > 0$ forces $g_k(\sigma(\tilde{w})) = \sigma(\tilde{w})$ for large $k$; proper discontinuity of $\Stab_{\Mod^+(S)}(\mathcal{S}_{\sigma(\tilde{w})})/\Tw(\sigma(\tilde{w}))$ on $\T(S \setminus \sigma(\tilde{w}))$ yields $g_k(\tilde{w}) = \tilde{w}$ for all large $k$. For general $g_k(q) \to y$, Hausdorffness of $\overline{\M(S)}$ gives $y = g_*(q)$ for some $g_* \in \Mod^+(S)$, reducing to $g_k g_*^{-1}(y) \to y$.
+
+(2) If no $r(\tilde{w}) > 0$ existed, $g_k \notin \Stab_{\Mod^+(S)}(\tilde{w})$ and $u_k, v_k \in B(\tilde{w}, 1/k)$ with $g_k(u_k) = v_k$ would satisfy $\bar{d}_{\WP}(g_k(\tilde{w}), \tilde{w}) < 2/k \to 0$, contradicting (1). Every $g \in \Stab_{\Mod^+(S)}(\tilde{w})$ induces a conformal automorphism of the nodal hyperbolic surface $\tilde{w}$ (a finite group $F_{\tilde{w}}$), with kernel $\Tw(\sigma(\tilde{w}))$.
+\end{proof}
+
+\begin{lemma}[Hysteresis crossing bound]\label{lem:hysteresis}
+Fix $\varepsilon_0 := \frac{1}{2}\varepsilon_{\mathrm{Margulis}}(S) > 0$ and put $c_0 := 2\int_{\varepsilon_0/2}^{\varepsilon_0} w(\ell)\,d\ell > 0$. For every piecewise-$C^1$ curve $\gamma : [0,1] \to \T(S)$ with $\Len_e(\gamma) \le L + 1$, there exists a partition $0 = t_0 < t_1 < \dots < t_R = 1$ with
+\[
+  R \;\le\; R_{\max} \;:=\; 1 + N + \left\lfloor \frac{2N(L+1)}{c_0} \right\rfloor
+\]
+and for each $r \in \{0, \dots, R-1\}$ a disjoint multicurve $\sigma_r$ ($|\sigma_r| \le N$) such that on $I_r := [t_r, t_{r+1}]$,
+\[
+  \ell_\alpha(\gamma(t)) \le \varepsilon_0 \quad\text{for all } \alpha \in \sigma_r,
+  \qquad\text{and}\qquad
+  \ell_\beta(\gamma(t)) \ge \varepsilon_0/2 \quad\text{for all } \beta \notin \sigma_r.
+\]
+\end{lemma}
+
+\begin{proof}
+Initialize $\sigma(0) := \{\alpha \in \mathcal{S}(S) : \ell_\alpha(\gamma(0)) < \varepsilon_0\}$ ($|\sigma(0)| \le N$ by the Collar Lemma). Add $\alpha \notin \sigma$ whenever $\ell_\alpha(\gamma(t))$ drops to $\varepsilon_0/2$, and remove $\alpha \in \sigma$ whenever $\ell_\alpha(\gamma(t))$ rises to $\varepsilon_0$. Each addition (and each removal beyond the at most $N$ initial curves) is preceded by a crossing of $[\varepsilon_0/2, \varepsilon_0]$ costing at least $c_0$ by~\eqref{eq:collar-lower}, and by the Collar Lemma at most $N$ curves simultaneously have $\ell_\alpha \le \varepsilon_0$ at any $t \in [0,1]$. Integrating the $e$-speed gives $c_0(\#\text{additions}) \le N(L+1)$ and $c_0(\#\text{removals} - N) \le N(L+1)$, whence $R \le R_{\max}$.
+\end{proof}
+
+\begin{lemma}[Abelian-twist quotient compactness and componentwise lift]\label{lem:quotient-compact}
+Let $\gamma_n : [0,1] \to \T(S)$ be piecewise-$C^1$ curves of constant $e$-speed $L_n \to L$ with $\gamma_n(0) \to x \in \overline{\T(S)}$, $\gamma_n(1) \to y \in \overline{\T(S)}$, and $\bar{\gamma}_n = \pi \circ \gamma_n \to \bar{\gamma}$ uniformly in $\overline{\M(S)}$. Apply Lemma~\ref{lem:hysteresis} to each $\gamma_n$ and pass to a subsequence so that $R \le R_{\max}$ is constant, $t_r^{(n)} \to t_r \in [0,1]$, and on each $I_r^{(n)} = [t_r^{(n)}, t_{r+1}^{(n)}]$ the multicurve $\sigma_{n,r}$ splits into a pinching subset $\sigma_{n,r}^*$ ($\min_{I_r^{(n)}} \ell_\alpha \to 0$) and a non-pinching subset ($\ell_\beta \ge \delta_* > 0$ on $I_r^{(n)}$ for all $\beta \notin \sigma_{n,r}^*$).
+
+Then after passing to a further subsequence, for each $r \in \{0, \dots, R-1\}$ there exist a fixed disjoint multicurve $\sigma_r^*$ ($|\sigma_r^*| \le N$), mapping classes $g_{n,r}^- \in \Mod^+(S)$ sending $\sigma_{n,r}^* \mapsto \sigma_r^*$, commuting Dehn-twist products $h_{n,r} = \prod_{\alpha \in \sigma_r^*} D_\alpha^{m_{n,r,\alpha}} \in \Tw(\sigma_r^*)$ (setting $g_{n,r}^+ := h_{n,r}^{-1} g_{n,r}^-$), and a continuous curve $\eta_r : [t_r, t_{r+1}] \to \overline{\T(S)}$ (a single point if $t_r = t_{r+1}$) such that:
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=2em]
+  \item $g_{n,r}^-(\gamma_n(t_r^{(n)})) \to \eta_r(t_r)$ and $g_{n,r}^+(\gamma_n(t_{r+1}^{(n)})) \to \eta_r(t_{r+1})$ in $(\overline{\T(S)}, \bar{d}_{\WP})$.
+  \item For every $\alpha \in \sigma_r^*$, the pinching locus $Z_{r,\alpha} := \{t \in [t_r, t_{r+1}] : \ell_\alpha(\eta_r(t)) = 0\}$ is nonempty.
+  \item If $t_r < t_{r+1}$, letting $\phi_{n,r} : [t_r, t_{r+1}] \to I_r^{(n)}$ be the unique increasing affine bijection, then for every $t \in [t_r, t_{r+1}]$ there exists $h_0(t) > 0$ such that for all $t' \in [t_r, t_{r+1}]$ with $|t' - t| \le h_0(t)$, there exist $T_n \in \Tw(\sigma_r^*)$ with $T_n g_{n,r}^-(\gamma_n(\phi_{n,r}(t))) \to \eta_r(t)$ and $T_n g_{n,r}^-(\gamma_n(\phi_{n,r}(t'))) \to \eta_r(t')$ simultaneously.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix $r \in \{0, \dots, R-1\}$. Extend $\sigma_{n,r}^*$ to a Bers pants decomposition $\mathcal{P}_{n,r}$ at $\gamma_n(t_r^{(n)})$; passing to a subsequence, pick $g_{n,r}^- \in \Mod^+(S)$ sending $(\mathcal{P}_{n,r}, \sigma_{n,r}^*) \mapsto (\mathcal{P}_r, \sigma_r^*)$ with all twists of $g_{n,r}^-(\gamma_n(t_r^{(n)}))$ in $[0, \ell_\gamma)$ ($\gamma \in \mathcal{P}_r$). Along a further subsequence, $g_{n,r}^-(\gamma_n(t_r^{(n)})) \to u_r \in \overline{\T(S)}$.
+
+\smallskip\noindent\emph{Collapsed case ($t_r = t_{r+1}$):} By Lemma~\ref{lem:modulus},
+\[
+  \sup_{s \in I_r^{(n)}} \bar{d}_{\WP}\!\big(g_{n,r}^-(\gamma_n(s)),\, g_{n,r}^-(\gamma_n(t_r^{(n)}))\big)
+  \;\le\; \omega\!\big(L_n(t_{r+1}^{(n)} - t_r^{(n)})\big) \;\longrightarrow\; 0,
+\]
+so $g_{n,r}^-(\gamma_n(s)) \to u_r$ uniformly over $s \in I_r^{(n)}$. Set $\eta_r(t_r) := u_r$ and $h_{n,r} := \mathrm{id}$ ($g_{n,r}^+ = g_{n,r}^-$). Then (1) holds, (3) is vacuous, and continuity of $\ell_\alpha$ yields $\ell_\alpha(u_r) = \lim_n \min_{s \in I_r^{(n)}} \ell_\alpha(g_{n,r}^-\gamma_n(s)) = 0$ for every $\alpha \in \sigma_r^*$, giving $Z_{r,\alpha} = \{t_r\} \neq \emptyset$.
+
+\smallskip\noindent\emph{Nondegenerate case ($t_r < t_{r+1}$):} Let $\phi_{n,r} : [t_r, t_{r+1}] \to I_r^{(n)}$ be the increasing affine bijection (slope $\lambda_{n,r} := (t_{r+1}^{(n)} - t_r^{(n)})/(t_{r+1} - t_r) \to 1$), and set $z_n(t) := g_{n,r}^-(\gamma_n(\phi_{n,r}(t)))$, which has constant $e$-speed $L_n\lambda_{n,r} \to L$ and $z_n(t_r) \to u_r$.
+
+\smallskip\noindent\emph{Step 1 (Metric quotient).} On $Q_r := \overline{\T(S)}/\Tw(\sigma_r^*)$, define $d_{Q_r}([u], [v]) := \inf_{h \in \Tw(\sigma_r^*)} \bar{d}_{\WP}(u, h(v))$. By Lemma~\ref{lem:slice}(1), $(Q_r, d_{Q_r})$ is a metric space and the projection $q_r : \overline{\T(S)} \to Q_r$ is $1$-Lipschitz.
+
+\smallskip\noindent\emph{Step 2 (Precompactness of $q_r \circ z_n$).} For each $s \in [t_r, t_{r+1}]$, choose a lift $\tilde{w}(s) \in \pi^{-1}(\bar{\gamma}(s))$ and an open interval $U_s \ni s$ with $\bar{\gamma}(U_s \cap [t_r, t_{r+1}]) \subset \pi(B(\tilde{w}(s), r(\tilde{w}(s))/4))$ (Lemma~\ref{lem:slice}(2)); by Cousin's lemma, pick a tagged partition $t_r = \tau_0 < \dots < \tau_P = t_{r+1}$ with tags $s_p \in [\tau_p, \tau_{p+1}] \subset U_{s_p}$, and write $\tilde{w}_p := \tilde{w}(s_p)$ and $r_p := r(\tilde{w}_p)$. For large $n$, connectedness gives $z_n([\tau_p, \tau_{p+1}]) \subset h_{n,p} B(\tilde{w}_p, r_p/3)$ for some $h_{n,p} \in \Mod^+(S)$. Observe first that for any $\tilde{w}' \in \overline{\T(S)}$ with $\sigma(\tilde{w}') \subseteq \sigma_r^*$ and $r' < r(\tilde{w}')/2$, $q_r(\overline{B(\tilde{w}', r')})$ is sequentially compact in $(Q_r, d_{Q_r})$: given $x_k \in \overline{B(\tilde{w}', r')}$, open-quotient lifting gives $g_k(x_k) \to \tilde{y}$; for large $k, m$, $g_m^{-1}g_k(x_k) \in B(\tilde{w}', 2r') \implies g_m^{-1}g_k \in \Stab(\tilde{w}')$, and passing to a constant finite coset $f \in F_{\tilde{w}'}$ gives $t_k \in \Tw(\sigma(\tilde{w}')) \subseteq \Tw(\sigma_r^*)$ with $t_k(x_k) \to (g_m f)^{-1}(\tilde{y})$.
+
+We now show by induction on $p = 0, \dots, P-1$ that, after passing to a subsequence, $q_r(z_n([\tau_p, \tau_{p+1}]))$ lies inside a single sequentially compact set $q_r(\overline{B(\tilde{w}'_p, r'_p)})$ with $\sigma(\tilde{w}'_p) \subseteq \sigma_r^*$. At $p = 0$, $z_n(\tau_0) \to u_r$; for $p \ge 1$, the induction hypothesis gives a subsequence and twists $T_n \in \Tw(\sigma_r^*)$ with $T_n z_n(\tau_p) \to y_p \in \overline{\T(S)}$ (with $T_n = \mathrm{id}$ at $p = 0$). Since $T_n z_n(\tau_p) \in T_n h_{n,p} B(\tilde{w}_p, r_p/3)$ converges to $y_p$, open-quotient lifting gives a subsequence and fixed $h_p \in \Mod^+(S)$ with $T_n h_{n,p} \in h_p \Stab(\tilde{w}_p)$ for all large $n$, hence $T_n z_n([\tau_p, \tau_{p+1}]) \subset B(\tilde{w}'_p, r'_p)$ where $\tilde{w}'_p := h_p(\tilde{w}_p)$ and $r'_p := r_p/3 < r(\tilde{w}'_p)/2$. Moreover, because $T_n z_n(s_p) \in B(\tilde{w}'_p, r'_p)$ projects to $\pi(z_n(s_p)) \to \pi(\tilde{w}_p) = \pi(\tilde{w}'_p)$ and $\Stab(\tilde{w}'_p)$ fixes $\tilde{w}'_p$ isometrically, slice-ball disjointness (Lemma~\ref{lem:slice}(2)) forces $T_n z_n(s_p) \to \tilde{w}'_p$; since every $\beta \notin \sigma_r^*$ obeys $\ell_\beta(T_n z_n(s_p)) = \ell_{T_n^{-1}(\beta)}(z_n(s_p)) \ge \delta_* > 0$ (as $T_n \in \Tw(\sigma_r^*)$ fixes $\sigma_r^*$ setwise), no curve outside $\sigma_r^*$ can be pinched at $\tilde{w}'_p$, forcing $\sigma(\tilde{w}'_p) = h_p(\sigma(\tilde{w}_p)) \subseteq \sigma_r^*$. Thus $q_r \circ z_n$ is pointwise precompact in $Q_r$ and equicontinuous by Lemma~\ref{lem:modulus}, so Arzel\`a--Ascoli gives uniform convergence $q_r \circ z_n \to \bar{\eta}_r$ in $(Q_r, d_{Q_r})$.
+
+\smallskip\noindent\emph{Step 3 (Componentwise lifting).} Uniform convergence $q_r \circ z_n \to \bar{\eta}_r$ implies uniform convergence $\ell_\gamma(z_n) \to \ell_\gamma(\bar{\eta}_r)$ ($\forall \gamma \in \mathcal{P}_r$), $\tau_\beta(z_n) \to \tau_\beta(\bar{\eta}_r)$ ($\forall \beta \in \mathcal{P}_r \setminus \sigma_r^*$), nonemptiness of $Z_{r,\alpha} := \{t \in [t_r, t_{r+1}] : \ell_\alpha(\bar{\eta}_r(t)) = 0\}$, and for every compact subset $K \subset [t_r, t_{r+1}] \setminus Z_{r,\alpha}$, uniform convergence $\theta_\alpha(z_n(t)) \bmod 1 \to \bar\theta_\alpha(t) \in \mathbb{R}/\mathbb{Z}$.
+
+For each $\alpha \in \sigma_r^*$ and each connected component $J$ of $[t_r, t_{r+1}] \setminus Z_{r,\alpha}$, pick a basepoint $c_J \in J$ and continuous lift $\tilde\theta_{\alpha, J} : J \to \mathbb{R}$ of $\bar\theta_\alpha|_J$: if $t_r \in J$ (component $J_L$), set $c_{J_L} := t_r$ with $\tilde\theta_{\alpha, J_L}(t_r) = \theta_\alpha(u_r) \in [0, 1]$; if $t_{r+1} \in J$ (component $J_R \neq J_L$ since $Z_{r,\alpha} \neq \emptyset$), set $c_{J_R} := t_{r+1}$ with $\tilde\theta_{\alpha, J_R}(t_{r+1}) \in [0, 1)$; otherwise pick any $c_J \in J$ and lift $\tilde\theta_{\alpha, J}$. For large $n$, let $k_{n, J, \alpha} \in \mathbb{Z}$ be the unique integer with $\theta_\alpha(z_n(c_J)) - k_{n, J, \alpha} \in [\tilde\theta_{\alpha, J}(c_J) - \frac{1}{2}, \tilde\theta_{\alpha, J}(c_J) + \frac{1}{2})$ (forcing $k_{n, J_L, \alpha} = 0$ identically on $J_L$ for large $n$). By uniqueness of continuous lifting on any compact interval $K \subset J$ containing $c_J$, $\sup_{t \in K} |\theta_\alpha(D_\alpha^{-k_{n, J, \alpha}} z_n(t)) - \tilde\theta_{\alpha, J}(t)| \to 0$ with no further subsequence needed, so $\tau_\alpha(D_\alpha^{-k_{n, J, \alpha}} z_n) \to \ell_\alpha(\bar{\eta}_r)\tilde\theta_{\alpha, J}$ uniformly on every compact $K \subset J$. Define $\eta_r(t)$ via these Fenchel--Nielsen coordinates, and set $m_{n,r,\alpha} := k_{n, J_R, \alpha}$ if $t_{r+1} \notin Z_{r,\alpha}$ (and $0$ otherwise), $h_{n,r} := \prod_{\alpha \in \sigma_r^*} D_\alpha^{m_{n,r,\alpha}}$.
+
+\smallskip\noindent\emph{Step 4 (Verification).} At $t_r$ ($k_{n, J_L, \alpha} = 0$ when $t_r \notin Z_{r,\alpha}$, and $\ell_\alpha(z_n(t_r)) \to 0$ when $t_r \in Z_{r,\alpha}$) and at $t_{r+1}$ ($h_{n,r}^{-1} = \prod D_\alpha^{-m_{n,r,\alpha}}$ matches $J_R$ when $t_{r+1} \notin Z_{r,\alpha}$), Mondello's criterion~\cite{Mondello2009} gives (1). Property (2) holds by Step~3. For (3), split $\sigma_r^* = \sigma_0(t) \sqcup \sigma_+(t)$ by $\ell_\alpha(\eta_r(t)) = 0$ versus $> 0$, choose $h_0(t) > 0$ so $[t - h_0(t), t + h_0(t)] \cap [t_r, t_{r+1}] \subset J_\alpha(t)$ for every $\alpha \in \sigma_+(t)$, and put $T_n := \prod_{\alpha \in \sigma_r^*} D_\alpha^{-c_{n,\alpha}}$ with $c_{n,\alpha} = k_{n, J_\alpha(t), \alpha}$ on $\sigma_+(t)$ and $c_{n,\beta} = k_{n, J_\beta(t'), \beta}$ (or $0$ if $t' \in Z_{r,\beta}$) on $\sigma_0(t)$. Then $T_n z_n(t) \to \eta_r(t)$ and $T_n z_n(t') \to \eta_r(t')$ simultaneously in $\bar{d}_{\WP}$, whence continuity follows from Lemma~\ref{lem:modulus}: $\bar{d}_{\WP}(\eta_r(t), \eta_r(t')) = \lim_n \bar{d}_{\WP}(z_n(t), z_n(t')) \le \omega(L|t' - t|) \to 0$.
+\end{proof}
+
+\begin{lemma}[One-sided metric derivative integration]\label{lem:onesided}
+For each $r$ with $t_r < t_{r+1}$, $\bar{d}_e(\eta_r(s), \eta_r(t)) \le L(t - s)$ for all $t_r \le s \le t \le t_{r+1}$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:quotient-compact}(3),~\eqref{eq:coarse-comp}, and $\Mod^+(S)$-invariance of $\bar{d}_e$,
+\[
+  \bar{d}_e(\eta_r(t), \eta_r(t+h)) \;=\; \lim_n \bar{d}_e\big(\gamma_n(\phi_{n,r}(t)), \gamma_n(\phi_{n,r}(t+h))\big) \;\le\; \lim_n L_n\lambda_{n,r} h \;=\; Lh
+\]
+for $0 < h \le \min(h_0(t), t_{r+1} - t)$. For fixed $s$ and $\varepsilon > 0$, the closed set $E := \{u \in [s, t_{r+1}] : \bar{d}_e(\eta_r(s), \eta_r(u)) \le (L+\varepsilon)(u - s)\}$ contains $s$ and has maximum $t_{r+1}$ (else $u^* + h \in E$ by the triangle inequality); letting $\varepsilon \to 0^+$ yields the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:existence}]
+Assume $L = \bar{d}_e(x,y) > 0$. Choose interior points $x_n, y_n \in \T(S)$ converging to $x, y$ in $\bar{d}_{\WP}$ and constant-$e$-speed piecewise-$C^1$ paths $\gamma_n : [0,1] \to \T(S)$ from $x_n$ to $y_n$ of speed $L_n \to L$. By Lemma~\ref{lem:modulus} and Arzel\`a--Ascoli on compact $\overline{\M(S)}$, $\bar{\gamma}_n = \pi \circ \gamma_n \to \bar{\gamma}$ uniformly along a subsequence. Apply Lemmas~\ref{lem:hysteresis}--\ref{lem:onesided}. Applying Lemma~\ref{lem:slice}(1) to the sequences $(g_{n,0}^-)^{-1}(\eta_0(0)) \to x$, $(g_{n,R-1}^+)^{-1}(\eta_{R-1}(1)) \to y$, and $k_{n,r}(\eta_r(t_{r+1})) \to \eta_{r+1}(t_{r+1})$ where $k_{n,r} := g_{n,r+1}^-(g_{n,r}^+)^{-1} \in \Mod^+(S)$ ($0 \le r \le R-2$), there exists a \emph{single} index $n_0$ large enough that all $R + 1$ exact equalities hold simultaneously:
+\[
+  (g_{n_0,0}^-)^{-1}(\eta_0(0)) = x, \qquad
+  (g_{n_0,r}^+)^{-1}(\eta_r(t_{r+1})) = (g_{n_0,r+1}^-)^{-1}(\eta_{r+1}(t_{r+1})) \;\;(0 \le r \le R-2),
+\]
+and $(g_{n_0,R-1}^+)^{-1}(\eta_{R-1}(1)) = y$.
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item On every collapsed index $r$ ($t_r = t_{r+1}$), $h_{n_0,r} = \mathrm{id}$, giving an exact point bridge.
+  \item On every nondegenerate interval $[t_r, t_{r+1}]$, choose $s_{r,\alpha} \in Z_{r,\alpha}$ for each $\alpha \in \sigma_r^*$ (Lemma~\ref{lem:quotient-compact}(2)), and define $\widetilde{\eta}_r$ by applying $D_\alpha^{+m_{n_0,r,\alpha}}$ on $[s_{r,\alpha}, t_{r+1}]$ and $\mathrm{id}$ on $[t_r, s_{r,\alpha})$. Since $\Tw(\sigma_r^*)$ is abelian and each $D_\alpha$ fixes every point of $Z_{r,\alpha}$, $\widetilde{\eta}_r$ is continuous, satisfies $\bar{d}_e(\widetilde{\eta}_r(s), \widetilde{\eta}_r(t)) \le L(t - s)$ (Lemma~\ref{lem:onesided} and the triangle inequality across the at most $N + 1$ subintervals), and has endpoints $\widetilde{\eta}_r(t_r) = \eta_r(t_r)$ and $\widetilde{\eta}_r(t_{r+1}) = h_{n_0,r}(\eta_r(t_{r+1}))$.
+\end{itemize}
+Define $\gamma|_{[t_r, t_{r+1}]} := (g_{n_0,r}^-)^{-1} \circ \widetilde{\eta}_r$ on every nondegenerate interval. Because $(g_{n_0,r}^-)^{-1} h_{n_0,r} = (g_{n_0,r}^+)^{-1}$, all endpoints and junctions agree identically, yielding a continuous curve $\gamma : [0,1] \to \overline{\T(S)}$ with $\bar{d}_e(\gamma(s), \gamma(t)) \le L(t - s)$, hence $= L(t - s)$ by the triangle inequality. Rescaling $[0,1] \to [0,L]$ completes the proof.
+\end{proof}
+
+\begin{corollary}[Interior Finsler geodesic reduction]\label{cor:interior-reduction}
+If a $\bar{d}_e$-geodesic $\gamma : [0,L] \to \overline{\T(S)}$ between $x, y \in \T(S)$ stays inside $\T(S)$, then $\gamma$ is Lipschitz (almost everywhere differentiable) in $\T(S)$ with $\|\gamma'(t)\|_{e,\gamma(t)} = 1$ almost everywhere and $\Len_e(\gamma) = \int_0^L \|\gamma'(t)\|_{e,\gamma(t)}\,dt = d_e(x,y)$.
+\end{corollary}
+
+\begin{proof}
+On the compact subset $\gamma([0,L]) \subset \T(S)$, $\|\cdot\|_e$ is uniformly bi-Lipschitz to a Riemannian metric (\cite[\S12]{HOPP2024}), so Rademacher's theorem and continuity of $\|\cdot\|_e$ (\cite[\S4]{HOPP2024}) give $\|\gamma'(t)\|_{e,\gamma(t)} = \lim_{h \to 0^+} d_e(\gamma(t), \gamma(t+h))/h = 1$ almost everywhere.
+\end{proof}
+
+\section{Bers-adapted charts, collar splitting, and symplectic Fenchel duality}\label{sec:duality}
+
+Fix an essential simple closed curve $\alpha \in \mathcal{S}(S)$, let $B(S) > 0$ be Bers's constant~\cite{Bers1985} for $S$, and set $B_1(S) := 2B(S) + 2$, $w_1(S) := w(B_1(S)) > 0$. For any pants decomposition $\mathcal{P}' \ni \alpha$ and $\ell_0 \in (0, \frac{1}{4}\varepsilon_{\mathrm{Margulis}}(S)]$, define the \emph{Bers-adapted chart}
+\[
+  \mathcal{U}_{\mathcal{P}'}(\ell_0)
+  \;:=\; \Big\{ z = (\ell, \theta; X) \in \T(S) \;:\; 0 < \ell \le \ell_0,\quad \ell_\gamma(X) \le B_1(S)\;\;\forall\,\gamma \in \mathcal{P}' \setminus \{\alpha\} \Big\},
+\]
+where $(\ell, \theta; X)$ are the Fenchel--Nielsen coordinates of $\mathcal{P}'$ ($\ell = \ell_\alpha(z)$, $\theta = \tau_\alpha(z)/\ell$, and $X \in \T(S \setminus \alpha)$ sets $\ell_\alpha = 0$ while keeping $(\ell_\gamma, \tau_\gamma)$ fixed for $\gamma \in \mathcal{P}' \setminus \{\alpha\}$). By the Collar Lemma, on $\mathcal{U}_{\mathcal{P}'}(\ell_0)$ every essential simple closed curve $a \subset S \setminus \alpha$ with $\ell_a(X) < 2w_1(S)$ belongs to $\mathcal{P}' \setminus \{\alpha\}$.
+
+\subsection{Uniform pants comparison and collar crossing geometry}
+We state the two analytic chart estimates here and give their full proofs in Appendix~\ref{app:pants}.
+
+\begin{proposition}[Uniform Bers-adapted pants comparison]\label{prop:bers-pants}
+There exist constants $\ell_0(S) \in (0, 1/10]$ and $C_3(S), C_3'(S), C_3''(S) > 0$ depending only on $S$ (setting $C_3^*(S) := 2(C_3(S) + C_3''(S))$, with $C_3^*(S)\ell_0(S)^2 \le \frac{1}{4}$) such that for every pants decomposition $\mathcal{P}' \ni \alpha$, every $z = (\ell, \theta; X) \in \mathcal{U}_{\mathcal{P}'}(\ell_0(S))$ (uniformly even as cuffs in $\mathcal{P}' \setminus \{\alpha\}$ pinch to $0$), every essential simple closed curve $\beta \subset S \setminus \alpha$ ($\beta \neq \alpha$), and every $w_0 \in T_X\T(S \setminus \alpha)$ with $\mathcal{P}'$-lift $\widehat{w}_0 := (0, 0; w_0)$:
+\begin{enumerate}[label=\textnormal{(E\arabic*)},leftmargin=2.8em]
+  \item $|\log(\ell_\beta(z)/\ell_\beta(X))| \le C_3(S)\,\ell^2$;
+  \item $|d\log\ell_\beta(\ell\partial_\ell|_{\theta, X})| \le C_3'(S)\,\ell^2$;
+  \item $|d\ell_\beta(z)(\widehat{w}_0) - d\ell_\beta(X)(w_0)| \le C_3''(S)\,\ell^2\,\ell_\beta(X)\,\|w_0\|_{\Th, X}^{\Int}$, and consequently the one-sided closed-curve Thurston norms satisfy
+  \[
+    \|w_0\|_{\Th, z^\circ} \;\le\; \big(1 + C_3^*(S)\,\ell^2\big)\,\|w_0\|_{\Th, X}^{\Int}
+    \qquad\text{and}\qquad
+    \|w_0\|_{\Th, X}^{\Int} \;\le\; \big(1 + 2C_3^*(S)\,\ell^2\big)\,\|w_0\|_{\Th, z^\circ}.
+  \]
+\end{enumerate}
+\end{proposition}
+
+Let $z = (\ell, \theta; X) \in \mathcal{U}_{\mathcal{P}'}(\ell_0(S))$, and let $\beta \in \mathcal{S}(S)$ have $q = i(\alpha, \beta) \ge 1$ crossings $p_1, \dots, p_q \in \beta \cap \alpha$ with counterclockwise crossing angles $\theta_1, \dots, \theta_q \in (0, \pi)$. Write the exact crossing-angle shears as $g_k := 2\artanh(\cos\theta_k) \in \mathbb{R}$ and $u_k := |g_k| \ge 0$ (so $\cos\theta_k = \tanh(g_k/2)$ and $\sin\theta_k = \sech(u_k/2)$), and let $\rho_1, \dots, \rho_q \subset z^\circ$ be the orthogeodesic representatives of the arcs of $\beta \setminus \alpha$, with $\widetilde{h}_z(\rho_j) := d_\perp(\rho_j) - 2\log(1/\sinh(\ell/2))$. Define the \emph{exact arclength collar shear} at crossing $p_k$ (Figure~\ref{fig:collar-shear}) by
+\begin{equation}\label{eq:exact-shear}
+  t_k(\beta) \;:=\; \dist_{\tilde\alpha}^{\mathrm{signed}}\big(F_k^-,\; F_k^+\big)
+  \;=\; \ell\Big(\theta_\alpha + m_k + \phi_z(\rho_{\mathrm{out}(k)}^-) - \phi_z(\rho_{\mathrm{in}(k)}^+)\Big) \in \mathbb{R},
+\end{equation}
+where $F_k^-, F_k^+ \in \tilde\alpha$ are the feet of the lifted incoming and outgoing orthogeodesics $\tilde\rho_{\mathrm{in}(k)}, \tilde\rho_{\mathrm{out}(k)}$ across a lift $\tilde\alpha$, $m_k \in \mathbb{Z}$ is topological, and $\phi_z(\rho_j^-), \phi_z(\rho_j^+) \in \mathbb{R}/\mathbb{Z}$ are the normalized coordinates of the initial and terminal footpoints of the oriented arc $\rho_j$ along $\alpha_\pm$ measured from the $\mathcal{P}'$-seam basepoints $O_\pm$.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[>=Latex, font=\footnotesize]
+\definecolor{emerald}{RGB}{16,138,76}
+\definecolor{collarblue}{RGB}{45,105,175}
+\definecolor{archorange}{RGB}{200,90,20}
+
+\fill[collarblue!7] (-5.3, -1.65) rectangle (5.3, 1.65);
+\draw[collarblue!65, dashed, line width=0.8pt] (-5.3, 1.65) -- (5.3, 1.65);
+\draw[collarblue!65, dashed, line width=0.8pt] (-5.3, -1.65) -- (5.3, -1.65);
+\node[anchor=east, font=\scriptsize, text=collarblue] at (5.2, 1.90) {$\partial C_*(\tilde\alpha)_+$ (distance $+w_*(\ell)$)};
+\node[anchor=west, font=\scriptsize, text=collarblue] at (-5.2, -1.90) {$\partial C_*(\tilde\alpha)_-$ (distance $-w_*(\ell)$)};
+
+\draw[line width=1.4pt, collarblue!85!black] (-5.3, 0) -- (5.3, 0) node[right, font=\small\bfseries, collarblue!85!black] {$\tilde\alpha$};
+
+\draw[line width=1.1pt, black!75] (2.6, -2.35) -- (2.6, 0);
+\draw[black!75, line width=0.55pt] (2.6, -0.18) -- (2.42, -0.18) -- (2.42, 0);
+\fill[black!85] (2.6, 0) circle (2.0pt);
+\node[above right, font=\scriptsize] at (2.6, 0.06) {$F_k^-$};
+\node[right, font=\scriptsize] at (2.68, -1.10) {$\tilde\rho_{\mathrm{in}(k)}$};
+
+\draw[line width=1.1pt, black!75] (-2.4, 0) -- (-2.4, 2.35);
+\draw[black!75, line width=0.55pt] (-2.4, 0.18) -- (-2.58, 0.18) -- (-2.58, 0);
+\fill[black!85] (-2.4, 0) circle (2.0pt);
+\node[below left, font=\scriptsize] at (-2.4, -0.06) {$F_k^+$};
+\node[left, font=\scriptsize] at (-2.48, 1.10) {$\tilde\rho_{\mathrm{out}(k)}$};
+
+\draw[line width=1.5pt, archorange, ->]
+  (2.05, -2.35) .. controls (1.55, -1.15) and (0.80, -0.42) .. (0.10, 0)
+  .. controls (-0.60, 0.42) and (-1.40, 1.15) .. (-1.90, 2.35);
+\fill[archorange] (0.10, 0) circle (2.2pt);
+\node[above right, archorange, font=\scriptsize\bfseries] at (0.16, 0.06) {$p_k$};
+\node[right, archorange, font=\scriptsize\bfseries] at (-1.78, 2.18) {$\tilde\beta$};
+
+\draw[archorange, line width=0.85pt, ->] (-0.43, 0.32) arc (149:180:0.62);
+\node[archorange, font=\scriptsize] at (-0.82, 0.22) {$\theta_k$};
+
+\draw[<->, emerald!80!black, line width=0.9pt] (0.10, -0.58) -- (2.6, -0.58);
+\node[font=\scriptsize, text=emerald!80!black, fill=collarblue!7, inner sep=1.2pt] at (1.88, -0.92) {$s_{\mathrm{in}(k)}^+$};
+\draw[<->, emerald!80!black, line width=0.9pt] (-2.4, -0.58) -- (0.10, -0.58);
+\node[font=\scriptsize, text=emerald!80!black, fill=collarblue!7, inner sep=1.2pt] at (-1.25, -0.92) {$s_{\mathrm{out}(k)}^-$};
+\draw[<->, emerald!75!black, line width=1.1pt] (-2.4, 0.92) -- (2.6, 0.92);
+\node[font=\scriptsize\bfseries, text=emerald!75!black, fill=collarblue!7, inner sep=1.5pt] at (0.65, 1.24) {$t_k(\beta) = s_{\mathrm{in}(k)}^+ + s_{\mathrm{out}(k)}^-$};
+
+\node[font=\scriptsize, text=black!80] at (0, -2.75)
+  {Exact inversion (Lemma~\ref{lem:collar-geom}): $|g_k(\beta) - t_k(\beta)| < 4e^{-d_\perp(\rho_{\mathrm{in}(k)})} + 4e^{-d_\perp(\rho_{\mathrm{out}(k)})} < 2\ell^2$, \quad $\cos\theta_k = \tanh(g_k/2)$.};
+\end{tikzpicture}%
+}
+\caption{Collar crossing geometry in a lift around a pinching cuff $\tilde\alpha$ of length $\ell \le \ell_0(S)$ inside the sub-collar $C_*(\tilde\alpha)$ of half-width $w_*(\ell)$ (Appendix~\ref{app:pants}). Turning counterclockwise (left) from $\tilde\beta$ onto $\tilde\alpha$ at $p_k$ gives the acute crossing angle $\theta_k$ ($\cos\theta_k > 0$ under positive left shear $t_k > 0$). The signed foot-to-crossing displacements $s_{\mathrm{in}(k)}^+ := \operatorname{dist}_{\tilde\alpha}^{\mathrm{signed}}(F_k^-, p_k)$ and $s_{\mathrm{out}(k)}^- := \operatorname{dist}_{\tilde\alpha}^{\mathrm{signed}}(p_k, F_k^+)$ sum identically to the exact arclength collar shear $t_k(\beta)$, which matches $g_k(\beta) = 2\artanh(\cos\theta_k)$ within $2\ell^2$.}
+\label{fig:collar-shear}
+\end{figure}
+
+\begin{lemma}[Collar crossing geometry and visual-angle damping]\label{lem:collar-geom}
+There exist constants $C_4(S), C_5(S), C_6(S), C_6'(S) > 0$ depending only on $S$ such that for every $z = (\ell, \theta; X) \in \mathcal{U}_{\mathcal{P}'}(\ell_0(S))$ ($\ell_0(S) \le 1/10$) and every crossing curve $\beta \in \mathcal{S}(S)$ ($q = i(\alpha, \beta) \ge 1$):
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=2em,itemsep=3pt]
+  \item \emph{(Multiplicative arc bounds and exact shear inversion.)} For every essential simple orthogeodesic arc $\rho \subset z^\circ$ joining $\alpha_\pm$ to $\alpha_\pm$,
+  \[
+    \big|\widetilde{h}_z(\rho) - h_X(\rho)\big| \;\le\; C_4(S)\,\ell^2\,h_X(\rho),
+    \qquad
+    \left|\ell\frac{\partial}{\partial\ell_\alpha}\Big|_{\theta, X}\widetilde{h}_z(\rho)\right| \;\le\; C_5(S)\,\ell^2\,\widetilde{h}_z(\rho).
+  \]
+  At every crossing $k \in \{1, \dots, q\}$,
+  \begin{gather*}
+    \big|g_k(\beta) - t_k(\beta)\big| \;<\; 4e^{-d_\perp(\rho_{\mathrm{in}(k)})} + 4e^{-d_\perp(\rho_{\mathrm{out}(k)})} \;<\; 2\ell^2, \\
+    \big|\cos\theta_k - \tanh(t_k(\beta)/2)\big| \;<\; 2\ell^2\sech^2\!\left(\frac{t_k(\beta)}{2}\right),
+  \end{gather*}
+  and $\ell_\beta(z) = \sum_{j=1}^q [d_\perp(\rho_j) + 2\log\cosh(u_j/2)] + O(q\ell^2) = \sum_{j=1}^q [2\log(2/\ell) + (1 + O_S(\ell^2))h_X(\rho_j) + 2\log\cosh(u_j/2)] + O(q\ell^2)$ (identically with $u_j = |g_j|$ or $|t_j|$).
+
+  \item \emph{(Variational derivatives and visual-angle damping.)} Uniformly over all simple arcs $\rho$ and all $z \in \mathcal{U}_{\mathcal{P}'}(\ell_0(S))$,
+  \[
+    \big|d_X\phi_z(\rho^\pm)(w_0)\big| \;\le\; C_6(S)\,\|w_0\|_{\Th, X}^{\Int}
+    \qquad\text{and}\qquad
+    \left|\ell\frac{\partial\phi_z(\rho^\pm)}{\partial\ell_\alpha}\Big|_{\theta, X}\right| \;\le\; C_6'(S)\,\ell^2.
+  \]
+  Consequently,
+  \begin{align*}
+    d\ell_\beta\big(\ell\partial_\ell|_{\theta_\alpha, X}\big)
+    &= \sum_{j=1}^q \Big[g_j\tanh(g_j/2) - 2 + \ell\partial_\ell|_{\theta_\alpha, X}\widetilde{h}_z(\rho_j)\Big] + O_S(q\ell^2) \\
+    &= \sum_{j=1}^q \Big[t_j\tanh(t_j/2) - 2 + \ell\partial_\ell|_{\theta_\alpha, X}\widetilde{h}_z(\rho_j)\Big] + O_S(q\ell^2),
+  \end{align*}
+  and
+  \[
+    d\ell_\beta(\widehat{w}_0) \;=\; \sum_{j=1}^q c_j\,d\big(d_\perp(\rho_j)\big)(\widehat{w}_0)
+    + \sum_{j=1}^q \tanh(g_j/2)\,\ell\Big(d_X\phi_z(\rho_{\mathrm{out}(j)}^-)(w_0) - d_X\phi_z(\rho_{\mathrm{in}(j)}^+)(w_0)\Big),
+  \]
+  where $c_j = 1 + \delta_j$ satisfies the exact two-sided bound
+  \[
+    \tanh\!\left(\frac{d_\perp(\rho_j)}{2}\right) \;<\; c_j \;<\; \coth\!\left(\frac{d_\perp(\rho_j)}{2}\right),
+    \qquad
+    |\delta_j| \;<\; \frac{2}{e^{d_\perp(\rho_j)} - 1} \;<\; \ell^2 e^{-\widetilde{h}_z(\rho_j)} \;\le\; \ell^2,
+  \]
+  and the second sum has magnitude at most $2C_6(S)\,q\ell\,\|w_0\|_{\Th, X}^{\Int}$.
+\end{enumerate}
+\end{lemma}
+
+\subsection{Uniform gap comparison and collar convexity}
+Set $\mathcal{S}_{\{1,2\}}(\alpha) := \{\beta \in \mathcal{S}(S) : i(\alpha, \beta) \in \{1, 2\}\}$. For every $\beta \in \mathcal{S}_{\{1,2\}}(\alpha)$ ($q = i(\alpha, \beta) \in \{1, 2\}$) and every $z = (\ell, \theta; X) \in \mathcal{U}_{\mathcal{P}'}(\ell_0(S))$ ($\ell_0(S) \le 1/10$):
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item Because $D_\alpha^n$ fixes $z^\circ = z \setminus \alpha$ (hence every $\phi_z(\rho_j^\pm)$) and shifts the gluing lift across $\tilde\alpha$ by exactly $+n\ell$, we have $t_k(D_\alpha^n(\beta)) = t_k(\beta) + n\ell$ identically for every $n \in \mathbb{Z}$. For $q = 2$, lifting the two disjoint crossing strands of $\beta$ in $[-1, 1] \times (\mathbb{R}/\ell\mathbb{Z})$ (reversing one strand leaves its counterclockwise crossing angle and signed shift $t_k$ unchanged) to arcs joining $0 \to t_1$ and $a \to a + t_2$ ($a \in [0, \ell)$, allowing $a = 0$ by slight topological perturbation and passage to the limit) forces $a + t_2 \in [t_1, t_1 + \ell]$ and hence the exact closed bound $|t_1(\beta) - t_2(\beta)| \le \ell$.
+  \item For any target shear $u \in \mathbb{R}$ with $|u| \ge 8\ell$, let $k = k(\beta, u) \in \mathbb{Z}$ be the unique integer placing $\min_{1 \le j \le q}(\sgn(u)\,t_j(D_\alpha^k(\beta))) \in [|u| + \ell, |u| + 2\ell)$, and put $\beta^{(u)} := D_\alpha^{k(\beta, u)}(\beta) \in \mathcal{S}_{\{1,2\}}(\alpha)$. Adding $|t_1 - t_2| \le \ell$ places all $q \in \{1, 2\}$ arclength shears in $\sgn(u)\,t_j(\beta^{(u)}) \in [|u| + \ell, |u| + 3\ell)$. By Lemma~\ref{lem:collar-geom}(1) ($|g_j - t_j| < 2\ell^2 \le \frac{1}{5}\ell$), all $q$ crossing-angle shears have sign $\sgn(u)$ and lie in $(|u| + \frac{1}{2}\ell, |u| + \frac{7}{2}\ell)$. Therefore the exact radial speed per crossing
+  \[
+    r_z(\beta^{(u)}) \;:=\; -\sgn(u)\,\frac{1}{q}\mathbf{v}_z(\beta^{(u)})(\ell_\alpha) \;=\; \frac{1}{q}\sum_{j=1}^q \tanh\!\left(\frac{\sgn(u)\,g_j(\beta^{(u)})}{2}\right)
+  \]
+  satisfies uniformly for all $|u| \ge 8\ell$:
+  \begin{equation}\label{eq:radial-speed}
+    \tanh\!\left(\frac{|u|}{2}\right) \;<\; \tanh\!\left(\frac{|u|}{2} + \frac{\ell}{4}\right) \;<\; r_z(\beta^{(u)}) \;<\; \tanh\!\left(\frac{|u|}{2} + \frac{7\ell}{4}\right) \;<\; \tanh\!\left(\frac{|u|}{2}\right) + 2\ell.
+  \end{equation}
+\end{itemize}
+
+Write $\bar{h}_z(\beta) := \frac{1}{q}\sum_{j=1}^q \widetilde{h}_z(\rho_j)$ and $\bar{h}_X(\beta) := \frac{1}{q}\sum_{j=1}^q h_X(\rho_j)$.
+
+\begin{lemma}[Uniform gap comparison---forward and angle-constrained reverse]\label{lem:gap-comp}
+There exist topological constants $M_*(S) > 0$, $C_7(S) > 0$, and $\ell_0(S) > 0$ depending only on $S$ such that for every pants decomposition $\mathcal{P}' \ni \alpha$ and every $z = (\ell, \theta; X) \in \mathcal{U}_{\mathcal{P}'}(\ell_0(S))$:
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=2em,itemsep=3pt]
+  \item \emph{(Uniform topological ceilings.)} For every $w_0$ with $\|w_0\|_{\Th, X}^{\Int} \le 1$,
+  \[
+    h_0(w_0) \;:=\; \inf_{\beta:\,i(\alpha,\beta)\ge 1}\!\Big(\bar{h}_X(\beta) - d_X\bar{h}(\beta)(w_0)\Big)
+    \;=\; \inf_{\beta \in \mathcal{S}_{\{1,2\}}(\alpha)}\!\Big(\bar{h}_X(\beta) - d_X\bar{h}(\beta)(w_0)\Big)
+    \;\le\; M_*(S);
+  \]
+  and for every $|u| \ge 8\ell$ and every $w_0$ with $\|w_0\|_{\Th, z^\circ} \le 1$,
+  \[
+    h_0^{(z,u)}(w_0) \;:=\; \inf_{\beta \in \mathcal{S}_{\{1,2\}}(\alpha)} \frac{\bar{h}_z(\beta) - \frac{1}{q}d\ell_{\beta^{(u)}}(\widehat{w}_0)}{r_z(\beta^{(u)})}
+    \;\in\; \left[-\frac{4C_6(S)\,\ell}{\tanh(|u|/2)},\;\; \frac{M_*(S)}{\tanh(|u|/2)}\right].
+  \]
+  \item \emph{(Forward gap comparison, $\ell = 0 \Rightarrow \ell > 0$.)} For every $w_0$ with $\|w_0\|_{\Th, X}^{\Int} < 1$, putting $\widetilde{w}_0 := (1 - 2C_7\ell)w_0$ and $\widetilde{h}_0 := (1 - 3C_7\ell)h_0(w_0) > 0$, every crossing curve $\beta \in \mathcal{S}(S)$ ($q = i(\alpha, \beta) \ge 1$) satisfies
+  \[
+    \sum_{j=1}^q \widetilde{h}_z(\rho_j) - d\ell_\beta(\widehat{\widetilde{w}}_0) \;\ge\; q\,\widetilde{h}_0 + \frac{1}{4}C_7\ell\sum_{j=1}^q \widetilde{h}_z(\rho_j).
+  \]
+  \item \emph{(Reverse gap comparison, $\ell > 0 \Rightarrow \ell = 0$, uniform in $u$.)} For every $|u| \ge 8\ell$ and every $w_0$ with $\|w_0\|_{\Th, z^\circ} < 1$, putting $\widetilde{w}_0 := (1 - 2C_7\ell)w_0$ (which has $\|\widetilde{w}_0\|_{\Th, X}^{\Int} \le 1 - \frac{3}{2}C_7\ell < 1$),
+  \[
+    h_0(\widetilde{w}_0) \;\ge\; (1 - 3C_7\ell)\,\tanh\!\left(\frac{|u|}{2}\right)\,h_0^{(z,u)}(w_0).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Every $q$-crossing simple curve $\beta$ decomposes into individual $\alpha_+ \to \alpha_-$ arcs (each closing to a $1$-crossing simple curve) and disjoint pairs $(\rho_k^+, \rho_k^-)$ (each gluing to a $2$-crossing simple curve), so the infimum over all crossing curves coincides with the infimum over $\mathcal{S}_{\{1,2\}}(\alpha)$. Testing the explicit $\mathcal{P}'$-pants crossing curve $\beta_* \in \mathcal{S}_{\{1,2\}}(\alpha)$ (all adjacent cuffs $\le B_1(S)$) gives $\bar{h}_X(\beta_*) \le 2\log(4\cosh(B_1/2))$ and $|d_X\bar{h}(\beta_*)(w_0)| \le 2C_*(S)$ (by the uniform cuff-length derivative bound $|dL_i(w_0)| \le C_*(S)\|w_0\|_{\Th, X}^{\Int}$ for cuffs $L_i \le B_1(S)$ proved in Appendix~\ref{app:pants}, Proof of Proposition~\ref{prop:bers-pants}, Step~4), hence $h_0(w_0) \le M_*(S)$; testing $\beta_*^{(u)}$ via Lemma~\ref{lem:collar-geom} and~\eqref{eq:radial-speed} gives $h_0^{(z,u)}(w_0) \le M_*(S)/\tanh(|u|/2)$. For the lower bound on $h_0^{(z,u)}(w_0)$, for every $\beta \in \mathcal{S}_{\{1,2\}}(\alpha)$ and $\|w_0\|_{\Th, z^\circ} \le 1$, Lemma~\ref{lem:simple-arc} and $0 < c_j < 1 + \ell^2 e^{-\widetilde{h}_z(\rho_j)}$ give $c_j d(d_\perp(\rho_j))(\widehat{w}_0) \le \widetilde{h}_z(\rho_j) + \ell^2\widetilde{h}_z(\rho_j)e^{-\widetilde{h}_z(\rho_j)} \le \widetilde{h}_z(\rho_j) + \ell^2/e$ (trivial if $d(d_\perp(\rho_j))(\widehat{w}_0) \le 0$); subtracting Lemma~\ref{lem:collar-geom}(2)'s footpoint error $\le 2C_6(1 + 2C_3^*\ell^2)\ell \le 3C_6\ell$ (Proposition~\ref{prop:bers-pants}) and dividing by $r_z(\beta^{(u)}) \ge \tanh(|u|/2)$ yields $h_0^{(z,u)}(w_0) \ge -4C_6\ell/\tanh(|u|/2)$.
+
+(2) Recall from Lemma~\ref{lem:simple-arc} that the hexagon length-derivative coefficients $\alpha_k^z := \partial\widetilde{h}_z(\rho_j)/\partial L_k^z$ are given by $\frac{1}{2}\sinh(L^z/2)/\sqrt{A_z^2 - \sinh^4(\ell/2)}$ in Case~A ($A_z := \cosh(L^z/2) + \cosh^2(\ell/2)$) and by
+\[
+  \alpha_k^z \;=\; \frac{\sinh(L_k^z/2)\big(\cosh(L_k^z/2) + \cosh(L_{3-k}^z/2)\cosh(\ell/2)\big)}{\sqrt{Q_z\big(Q_z + \sinh^2(\ell/2)\big)}}
+\]
+in Case~B, with $\ell = 0$ limits $\alpha_k^X$ equal to $\frac{1}{2}\tanh(L^X/4)$ and $\sinh(L_k^X/2)/(\cosh(L_1^X/2) + \cosh(L_2^X/2))$. By Proposition~\ref{prop:bers-pants}~(E1), $|\log(L_m^z/L_m^X)| \le C_3\ell^2$, so for every $L_m^X > 0$ (uniformly as $L_m^X \to 0^+$) the ratio $\sinh(L_m^z/2)/\sinh(L_m^X/2)$ equals $1 + O_S(\ell^2 + |L_m^z - L_m^X|)$; comparing the remaining hyperbolic-cosine factors directly yields a uniform multiplicative bound $|\alpha_k^z/\alpha_k^X - 1| \le C_B(S)(\ell^2 + \max_m |L_m^z - L_m^X|)$ whenever $\max_m |L_m^z - L_m^X| \le 1$. Put $C_B'(S) := 40 C_3(S) M_*(S) C_B(S) + 2$, set $C_7(S) := \max(32 C_6, 4\sqrt{C_B'(S)}, 16)$ and $\lambda := 2C_7\ell$, so $\|\widetilde{w}_0\|_{\Th, z^\circ} \le (1 - 2C_7\ell)(1 + C_3^*\ell^2) \le 1 - \frac{3}{2}C_7\ell$ for $\ell \le \ell_0(S)$ (Proposition~\ref{prop:bers-pants}), and set $H_{\mathrm{cut}}(\ell) := 8M_*(S)/(C_7\ell)$.
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item \emph{Long arc ($\widetilde{h}_z(\rho_j) \ge H_{\mathrm{cut}}(\ell)$):} By Lemma~\ref{lem:simple-arc} and $0 < c_j < 1 + \ell^2$, $c_j d(d_\perp(\rho_j))(\widehat{\widetilde{w}}_0) \le (1 + \ell^2)(1 - \frac{3}{2}C_7\ell)\widetilde{h}_z(\rho_j) \le (1 - C_7\ell)\widetilde{h}_z(\rho_j)$ (for both signs of $d(d_\perp(\rho_j))(\widehat{\widetilde{w}}_0)$), giving $\widetilde{h}_z(\rho_j) - c_j d(d_\perp(\rho_j))(\widehat{\widetilde{w}}_0) \ge C_7\ell\widetilde{h}_z(\rho_j) \ge 4M_*(S) + \frac{1}{2}C_7\ell\widetilde{h}_z(\rho_j)$.
+  \item \emph{Moderate arc ($\widetilde{h}_z(\rho_j) < H_{\mathrm{cut}}(\ell)$):} Here $h_X(\rho_j) \le 9M_*(S)/(C_7\ell)$ and $L_k^X \le 18M_*(S)/(C_7\ell)$, so (E1) gives $|L_k^z - L_k^X| \le (36 C_3 M_*(S)/C_7)\ell \ll 1$. By Proposition~\ref{prop:bers-pants}~(E3), $dL_k^z(\widehat{w}_0) = dL_k^X(w_0) + \Delta_k$ with $|\Delta_k| \le C_3''\ell^2 L_k^X$. Writing $\widetilde{\alpha}_k^z := c_j\alpha_k^z$,
+  \[
+    c_j\,d\big(d_\perp(\rho_j)\big)(\widehat{w}_0) \;=\; \sum_k \widetilde{\alpha}_k^z\,dL_k^X(w_0) + \sum_k c_j\alpha_k^z\Delta_k,
+  \]
+  where the multiplicative ratio bound above and $|c_j - 1| < \ell^2$ give $\widetilde{\alpha}_k^z = (1 + \widetilde{\eta}_k)\alpha_k^X$ with $|\widetilde{\eta}_k| \le (C_B'(S)/C_7)\ell =: \epsilon_* \le \frac{1}{4}C_7\ell$, and $|\sum_k c_j\alpha_k^z\Delta_k| \le 2C_3''\ell^2 h_X(\rho_j)$ (by Lemma~\ref{lem:simple-arc}). For every real $x = dL_k^X(w_0) \le L_k^X$ (positive or arbitrarily negative), $(1 + \widetilde{\eta}_k)x \le (1 - \epsilon_*)x + 2\epsilon_* L_k^X$ holds identically. Summing via $\sum_k \alpha_k^X L_k^X \le h_X(\rho_j)$ (Lemma~\ref{lem:simple-arc}), multiplying by $(1 - \lambda)$, and subtracting from $\widetilde{h}_z(\rho_j) \ge (1 - C_4\ell^2)h_X(\rho_j)$ yields
+  \[
+    \widetilde{h}_z(\rho_j) - c_j\,d\big(d_\perp(\rho_j)\big)(\widehat{\widetilde{w}}_0)
+    \;\ge\; (1 - 3C_7\ell)\big(h_X(\rho_j) - d_X h(\rho_j)(w_0)\big) + \frac{1}{2}C_7\ell\,\widetilde{h}_z(\rho_j).
+  \]
+\end{itemize}
+Decomposing $\beta$ into $q' \in \{1, 2\}$ simple crossing subcurves and subtracting Lemma~\ref{lem:collar-geom}(2)'s footpoint error $2C_6q\ell < \frac{1}{4}C_7\ell\sum\widetilde{h}_z(\rho_j)$ proves~(2).
+
+(3) By Proposition~\ref{prop:bers-pants}~(E3), $\|w_0\|_{\Th, X}^{\Int} \le (1 + 2C_3^*\ell^2)\|w_0\|_{\Th, z^\circ} < 1 + 2C_3^*\ell^2$, so $\|\widetilde{w}_0\|_{\Th, X}^{\Int} \le 1 - \frac{3}{2}C_7\ell < 1$. If $h_0^{(z,u)}(w_0) \le 0$, Lemma~\ref{lem:simple-arc} gives $h_0(\widetilde{w}_0) \ge \frac{3}{2}C_7\ell\,h_*(X) > 0 \ge (1 - 3C_7\ell)\tanh(|u|/2)\,h_0^{(z,u)}(w_0)$, where $h_*(X) := \inf_{\beta:\,i(\alpha,\beta)\ge 1} \bar{h}_X(\beta) \ge 2\log 2$.
+
+Assume now $h_0^{(z,u)}(w_0) > 0$, put $h_*^{(z,u)} := \tanh(|u|/2)\,h_0^{(z,u)}(w_0) \in (0, M_*(S)]$ (by~(1)), and fix any $\beta \in \mathcal{S}_{\{1,2\}}(\alpha)$ ($q \in \{1, 2\}$) with orthogeodesics $\rho_1, \dots, \rho_q$ (identical for $\beta$ and $\beta^{(u)}$). Since $r_z(\beta^{(u)}) \ge \tanh(|u|/2)$, Lemma~\ref{lem:collar-geom}(2) gives
+\[
+  \sum_{j=1}^q \Big(\widetilde{h}_z(\rho_j) - c_j d(d_\perp(\rho_j))(\widehat{w}_0)\Big)
+  \;\ge\; q\,r_z(\beta^{(u)})\,h_0^{(z,u)}(w_0) - 3C_6 q\ell
+  \;\ge\; q\,h_*^{(z,u)} - 3C_6 q\ell.
+\]
+If some arc $\rho_{j_0}$ has $h_X(\rho_{j_0}) \ge H_{\mathrm{cut}}(\ell) = 8M_*(S)/(C_7\ell)$, Lemma~\ref{lem:simple-arc} at $\ell = 0$ gives $h_X(\rho_j) - d_X h(\rho_j)(\widetilde{w}_0) > 0$ for all $j$ and $\ge \frac{3}{2}C_7\ell\,h_X(\rho_{j_0}) \ge 12M_*(S) > 2M_*(S) \ge q\,h_*^{(z,u)}$ for $j_0$. Otherwise all $q$ arcs satisfy $h_X(\rho_j) < H_{\mathrm{cut}}(\ell)$, and Proposition~\ref{prop:bers-pants}~(E3) gives $dL_k^X(w_0) = dL_k^z(\widehat{w}_0) + \Delta_k'$ with $|\Delta_k'| \le 2C_3''\ell^2 L_k^X$, whence
+\[
+  d_X h(\rho_j)(w_0) \;=\; \sum_k \left(\frac{\alpha_k^X}{c_j\alpha_k^z}\right)\!\big(c_j\alpha_k^z\,dL_k^z(\widehat{w}_0)\big) + \sum_k \alpha_k^X\Delta_k'.
+\]
+Here $\alpha_k^X/(c_j\alpha_k^z) = 1 + \widehat{\eta}_k$ with $|\widehat{\eta}_k| \le \epsilon_* \le \frac{1}{4}C_7\ell$. Because $\|w_0\|_{\Th, z^\circ} < 1$, every $y_k := dL_k^z(\widehat{w}_0) \le L_k^z$ satisfies $(1 + \widehat{\eta}_k)(c_j\alpha_k^z y_k) \le (1 - \epsilon_*)(c_j\alpha_k^z y_k) + 2\epsilon_* c_j\alpha_k^z L_k^z$. Summing via Lemma~\ref{lem:simple-arc} yields $d_X h(\rho_j)(w_0) \le (1 - \epsilon_*) c_j d(d_\perp(\rho_j))(\widehat{w}_0) + (3\epsilon_* + 2C_3''\ell^2)h_X(\rho_j)$. Setting $p := (1 - 2C_7\ell)(1 - \epsilon_*) \in [1 - 3C_7\ell, 1 - 2C_7\ell]$ and using $\widetilde{h}_z(\rho_j) \le (1 + C_4\ell^2)h_X(\rho_j)$ gives
+\[
+  h_X(\rho_j) - d_X h(\rho_j)(\widetilde{w}_0) \;\ge\; p\big(\widetilde{h}_z(\rho_j) - c_j d(d_\perp(\rho_j))(\widehat{w}_0)\big) + C_7\ell\,h_X(\rho_j).
+\]
+Summing over $j = 1, \dots, q$ (using $h_X(\rho_j) \ge 2\log 2$ and $C_7 \ge 32 C_6 \implies (2\log 2)C_7\ell > 44 C_6\ell \gg 3C_6\ell$ to absorb $-3C_6q\ell$) yields $\sum_{j=1}^q (h_X(\rho_j) - d_X h(\rho_j)(\widetilde{w}_0)) \ge q(1 - 3C_7\ell) h_*^{(z,u)}$. Dividing by $q$ and taking the infimum over $\beta \in \mathcal{S}_{\{1,2\}}(\alpha)$ proves~(3).
+\end{proof}
+
+\begin{lemma}[Elementary collar convexity and angle-optimization bounds]\label{lem:elem-collar}
+Set $c := 2 - 2\log 2 \approx 0.6137 > 0$.
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=2em,itemsep=2pt]
+  \item For every $u \ge 0$, $f(u) := 2\log\cosh(u/2) - u\tanh(u/2) + 2$ decreases strictly from $2$ to $c$, so $(M + c + u)\tanh(u/2) - 2 \le M + 2\log\cosh(u/2)$ for all $M > 0$ and $u \ge 0$.
+  \item For every $u \ge 0$, $1 + (2 - u/2)\tanh(u/2) < 1.995 < 2$.
+  \item For large $L > 0$, $\min_{u > 0} \frac{2L + 2\log\cosh(u/2)}{\tanh(u/2)} = 2L + \log L + 1 + O\big(\frac{\log L}{L}\big)$, attained uniquely at $u_{\mathrm{opt}} = \log(4L) + O\big(\frac{\log L}{L}\big)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $f'(u) = -\frac{u}{2}\sech^2(u/2) \le 0$, $f(u) \ge \lim_{u\to\infty} f(u) = c \ge c\tanh(u/2)$.
+
+(2) Put $h(u) := 1 + (2 - u/2)\tanh(u/2)$. For $u \ge 4$, $h(u) \le 1 < 1.995$. On $[0, 4]$, $2 - u/2 \ge 0$ is decreasing while $\tanh(u/2)$ is increasing. Using $\tanh(x) < x$ for $x > 0$, $e^{1.5} < 4.5 \implies \tanh(0.75) < 7/11$, $e^2 < 7.5 \implies \tanh(1) < 13/17$, and $e^{2.2} < 9.5 \implies \tanh(1.1) < 17/21$:
+on $[0, 1]$, $(2 - u/2)(u/2) \le 3/4 \implies h(u) \le 1.75$;
+on $[1, 1.5]$, $h(u) \le 1 + 1.5\tanh(0.75) < 1 + 1.5(7/11) < 1.955$;
+on $[1.5, 2]$, $h(u) \le 1 + 1.25\tanh(1) < 1 + 1.25(13/17) < 1.956$;
+on $[2, 2.2]$, $h(u) \le 1 + \tanh(1.1) < 1 + 17/21 < 1.810$;
+and on $[2.2, 4]$, $h(u) \le 1 + 0.9 = 1.90$. Thus $h(u) < 1.96 < 2$ for all $u \ge 0$.
+
+(3) Expanding $2\log\cosh(u/2) = u - 2\log 2 + 2e^{-u} + O(e^{-2u})$ and $\coth(u/2) = 1 + 2e^{-u} + O(e^{-2u})$ gives $2L + u - 2\log 2 + 4L e^{-u} + O((L+u)e^{-2u})$, whose unique minimum occurs at $e^u = 4L + O(\log L)$.
+\end{proof}
+
+\subsection{Moving-basepoint collar \texorpdfstring{$\ell^1$}{l1}-splitting and pointwise symplectic Fenchel duality}
+Throughout this subsection, for $z = (\ell, \theta; X) \in \mathcal{U}_{\mathcal{P}'}(\ell_0(S))$, we denote by $\|\cdot\|_{e,X}^{\Int}$ and $\|\cdot\|_{e,z^\circ}$ the $\wpform^{S \setminus \alpha}$-symplectic polars on $T_X\T(S \setminus \alpha)$ of the intrinsic and bordered Thurston norms $\|\cdot\|_{\Th, X}^{\Int}$ and $\|\cdot\|_{\Th, z^\circ}$, namely $\|U\|_{e,X}^{\Int} := \sup_{\|w_0\|_{\Th,X}^{\Int} \le 1} \wpform^{S\setminus\alpha}(w_0, U)$ and $\|U\|_{e,z^\circ} := \sup_{\|w_0\|_{\Th,z^\circ} \le 1} \wpform^{S\setminus\alpha}(w_0, U)$ (both equal to $0$ when $S \setminus \alpha$ is a pair of pants).
+
+\begin{theorem}[Bers-adapted moving-basepoint collar $\ell^1$-splitting]\label{thm:collar-split}
+There exist topological constants $\ell_0(S) > 0$ and $C_8(S) > 0$ such that for every pants decomposition $\mathcal{P}' \ni \alpha$, every $z = (\ell, \theta; X) \in \mathcal{U}_{\mathcal{P}'}(\ell_0(S))$ (uniformly even as cuffs in $\mathcal{P}' \setminus \{\alpha\}$ pinch to $0$), and every $v = (\dot\ell_\alpha, \dot\theta_\alpha; \dot X) \in T_z\T(S)$ in $\mathcal{P}'$-coordinates:
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=2em]
+  \item \emph{(Pure complementary lower bound, zero $\ell^2\dot\theta_\alpha$ term.)} $\|v\|_{e,z}^S \ge (1 - C_8(S)\ell^2)\|\dot X\|_{e,X}^{\Int}$.
+  \item \emph{(Full collar $\ell^1$-splitting.)} $\|v\|_{e,z}^S \ge (1 - C_8(S)\ell^2)\|\dot X\|_{e,X}^{\Int} + 2\log(2/\ell)|\dot\ell_\alpha| + \ell^2\dot\theta_\alpha$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Pick $w_1 \in T_X\T(S \setminus \alpha)$ with $\|w_1\|_{\Th, X}^{\Int} = 1$ realizing $\wpform^{S \setminus \alpha}(w_1, \dot X) = \|\dot X\|_{e,X}^{\Int}$, lift it to $\widehat{w}_1 = (0, 0; w_1)$, and set $C_8(S) := C_3^*(S) + C_3'(S) + C_5(S) + 3$.
+
+(1) Test $W_{\mathrm{mid}} := (1 - C_8\ell^2)\widehat{w}_1$: $d\log\ell_\alpha(W_{\mathrm{mid}}) = 0$; on $\beta \subset S \setminus \alpha$, Proposition~\ref{prop:bers-pants}~(E3) gives $d\log\ell_\beta(W_{\mathrm{mid}}) \le (1 - C_8\ell^2)(1 + C_3^*\ell^2) \le 1$; on every crossing curve $\beta$ ($q = i(\alpha, \beta) \ge 1$), Lemma~\ref{lem:simple-arc}, Proposition~\ref{prop:bers-pants}, and Lemma~\ref{lem:collar-geom}(2) ($c_j < 1 + \ell^2$) give $d\ell_\beta(W_{\mathrm{mid}}) \le \sum_{j=1}^q \widetilde{h}_z(\rho_j) + 2C_6q\ell < \ell_\beta(z)$ (since the unused $+2\log(2/\ell)$ collar length absorbs $2C_6\ell$). Thus $\|W_{\mathrm{mid}}\|_{\Th, z}^S \le 1$, and Wolpert--Thurston duality gives~(1).
+
+(2) Test $W_{\mathrm{split}} := (1 - C_8\ell^2)\widehat{w}_1 + \ell\partial_\ell|_{\theta_\alpha, X} \mp \frac{2\log(2/\ell)}{\ell}\partial_\theta|_{\ell_\alpha, X}$, where $\mp := -\sgn(\dot\ell_\alpha)$. On $\alpha$, $d\log\ell_\alpha(W_{\mathrm{split}}) = 1$; on $\beta \subset S \setminus \alpha$, Proposition~\ref{prop:bers-pants}~(E2)--(E3) give $d\log\ell_\beta(W_{\mathrm{split}}) \le (1 - C_8\ell^2)(1 + C_3^*\ell^2) + C_3'\ell^2 \le 1$; on every crossing curve $\beta$, Lemma~\ref{lem:simple-arc}, Proposition~\ref{prop:bers-pants}, Lemma~\ref{lem:collar-geom}(2), and Lemma~\ref{lem:elem-collar}(1) ($f(u_j) \ge c > 0.6137$) give
+\begin{align*}
+  d\ell_\beta(W_{\mathrm{split}})
+  &\le \Big((1 - C_8\ell^2)(1 + C_3^*\ell^2)(1 + \ell^2) + C_5\ell^2\Big)\sum_{j=1}^q \widetilde{h}_z(\rho_j) \\
+  &\quad + \sum_{j=1}^q \Big[2\log\frac{1}{\sinh(\ell/2)} + 2\log\cosh\frac{u_j}{2} - c\Big] + 2C_6q\ell + O_S(q\ell^2) \;<\; \ell_\beta(z)
+\end{align*}
+for $\ell \le \ell_0(S)$. Thus $\|W_{\mathrm{split}}\|_{\Th, z}^S \le 1$, and duality yields~(2).
+\end{proof}
+
+For $X \in \T(S \setminus \alpha)$ and $\beta \in \mathcal{S}(S)$ ($q = i(\alpha, \beta) \ge 1$), define $V_X(\beta) \in T_X\T(S \setminus \alpha)$ by $\wpform^{S \setminus \alpha}(w_0, V_X(\beta)) := d_X\bar{h}(\beta)(w_0)$, and for $z = (\ell, \theta; X) \in \mathcal{U}_{\mathcal{P}'}(\ell_0(S))$ put $V_z(\beta) := \frac{1}{q}\Pi_\alpha(\mathbf{v}_z(\beta))$ (where $\Pi_\alpha$ is the $\mathcal{P}'$-projection onto $T_X\T(S \setminus \alpha)$, so $\wpform^{S \setminus \alpha}(w_0, V_z(\beta)) = \frac{1}{q}d\ell_\beta(\widehat{w}_0)$). For $(V, s) \in T_X\T(S \setminus \alpha) \times (0, \infty)$ and $|u| \ge 8\ell$, define the limiting effective cost and the finite-$\ell$ angle-constrained effective cost:
+\begin{align*}
+  \Heff(X;\, V, s) &\;:=\; \inf\left\{ s\sum_{i=1}^m c_i\bar{h}_X(\beta_i) + \|U\|_{e,X}^{\Int} \;:\; \sum_{i=1}^m c_i = 1,\; c_i \ge 0,\; \beta_i \in \mathcal{S}_{\{1,2\}}(\alpha),\; \right. \\
+  &\qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad \left. s\sum_{i=1}^m c_i V_X(\beta_i) + U = V \right\}, \\
+  \Htilde^{(z,u)}(X;\, V, s) &\;:=\; \inf\left\{ s\sum_{i=1}^m c_i\frac{\bar{h}_z(\beta_i)}{r_z(\beta_i^{(u)})} + \|U\|_{e,z^\circ} \;:\; \sum_{i=1}^m c_i = 1,\; c_i \ge 0,\; \beta_i \in \mathcal{S}_{\{1,2\}}(\alpha),\; \right. \\
+  &\qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad \left. s\sum_{i=1}^m c_i\frac{V_z(\beta_i^{(u)})}{r_z(\beta_i^{(u)})} + U = V \right\},
+\end{align*}
+together with $\Heff(X; V, 0) := \|V\|_{e,X}^{\Int}$ and $\Htilde^{(z,u)}(X; V, 0) := \|V\|_{e, z^\circ}$. (By simple $\{1,2\}$-arc decomposition, restricting $\beta_i \in \mathcal{S}_{\{1,2\}}(\alpha)$ leaves $\Heff(X; V, s)$ unchanged.)
+
+Before stating Theorem~\ref{thm:fenchel}, we record a global bound on $\Heff(X; 0, 1)$ that uses only Lemma~\ref{lem:simple-arc} and~\eqref{eq:norm-comp}.
+
+\begin{lemma}[Global topological bound on $\Heff(X; 0, 1)$ and subadditivity]\label{lem:MS-bound}
+There exists $M_S < \infty$ depending only on $S$ such that for every $X \in \T(S \setminus \alpha)$,
+\[
+  \Heff(X; 0, 1) \;\le\; M_S,
+  \qquad\text{and}\qquad
+  \Heff(X; V, s_2) \;\le\; \Heff(X; V, s_1) + M_S(s_2 - s_1)
+\]
+for all $V \in T_X\T(S \setminus \alpha)$ and $0 \le s_1 \le s_2$.
+\end{lemma}
+
+\begin{proof}
+Choose a Bers pants decomposition $\mathcal{P}'$ of $(S \setminus \alpha, X)$ (all cuffs $L_i \le B(S)$) and let $\beta_{\mathcal{P}'} \in \mathcal{S}_{\{1,2\}}(\alpha)$ be a minimal crossing curve inside the $1$ or $2$ pairs of pants of $S \setminus \mathcal{P}'$ adjacent to $\alpha$ ($q \in \{1, 2\}$). By Lemma~\ref{lem:simple-arc}, $\bar{h}_X(\beta_{\mathcal{P}'}) \le 2\log(4\cosh(B(S)/2)) =: M_1(S)$ and $V_X(\beta_{\mathcal{P}'}) = \sum_i \frac{\partial\bar{h}_X}{\partial L_i}\partial_{\tau_i}$. Every cuff $\gamma_i$ appears in at most $2$ boundary slots of the adjacent pants: in Case~A ($q = 1$), $\partial\bar{h}_X/\partial L_1 = \frac{1}{2}\tanh(L_1/4) \le L_1/8 \le L_1/2$; in Case~B ($q = 2$), each slot contributes $\frac{1}{2}\sinh(L_i/2)/(\cosh(L_i/2) + \cosh(L'/2)) \le \frac{1}{2}\tanh(L_i/2) \le L_i/4$, so even when $\gamma_i$ is self-glued or shared across both pants, $0 \le \partial\bar{h}_X/\partial L_i \le L_i/2$. By Kerckhoff's cosine formula and the Collar Lemma, $\|-\partial_{\tau_i}\|_{\Th, X}^{\Int} \le 1/(2w(L_i))$, so~\eqref{eq:norm-comp} gives $\|-\partial_{\tau_i}\|_{e,X}^{\Int} \le C_2(S)/(2w(L_i))$ and $\|-V_X(\beta_{\mathcal{P}'})\|_{e,X}^{\Int} \le \sum_i C_2(S)L_i/(4w(L_i)) \le M_2(S)$ uniformly over $L_i \in (0, B(S)]$. Setting $U = -V_X(\beta_{\mathcal{P}'})$ gives $\Heff(X; 0, 1) \le M_1(S) + M_2(S) =: M_S$, and convexity plus positive $1$-homogeneity of $\Heff(X; \cdot, \cdot)$ yield subadditivity.
+\end{proof}
+
+\begin{theorem}[Pointwise symplectic Fenchel duality and primal upper bound]\label{thm:fenchel}
+There exist topological constants $\ell_0(S), C_S, C_S'', M_S > 0$ depending only on $S$ (with $C_S \ge \max(4C_7, 3C_7 + C_7 M_* + 1)$) such that:
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=2em,itemsep=3pt]
+  \item \emph{(Exact strong duality, continuity, monotonicity, and coercivity.)}
+  For every $X \in \T(S \setminus \alpha)$ and $(V, s) \in T_X\T(S \setminus \alpha) \times [0, \infty)$, $\Heff(X; V, s)$ is convex, continuous on $T_X\T(S \setminus \alpha) \times [0, \infty)$ (including at $s = 0$), positively $1$-homogeneous, nondecreasing in $s \ge 0$, coercive with $\Heff(X; V, s) \ge \max(\|V\|_{e,X}^{\Int}, (2\log 2)s)$, and jointly lower semicontinuous as $(X, V, s)$ varies over $T\T(S \setminus \alpha) \times [0, \infty)$, satisfying
+  \[
+    \Heff(X;\, V, s) \;=\; \sup_{\|w_0\|_{\Th, X}^{\Int} < 1}\Big[\wpform^{S \setminus \alpha}(w_0, V) + s\,h_0(w_0)\Big].
+  \]
+  For every $z = (\ell, \theta; X) \in \mathcal{U}_{\mathcal{P}'}(\ell_0(S))$, $|u| \ge 8\ell$, and $(V, s) \in T_X\T(S \setminus \alpha) \times [0, \infty)$, the function $\Htilde^{(z,u)}(X; V, s)$ is nonnegative, convex, positively $1$-homogeneous, satisfies the lower bound $\Htilde^{(z,u)}(X; V, s) \ge \max\big(s\log 2,\; \|V\|_{e, z^\circ} - 4C_6(S)\ell s/\tanh(|u|/2)\big)$, and obeys
+  \[
+    \Htilde^{(z,u)}(X;\, V, s) \;=\; \sup_{\|w_0\|_{\Th, z^\circ} < 1}\Big[\wpform^{S \setminus \alpha}(w_0, V) + s\,h_0^{(z,u)}(w_0)\Big].
+  \]
+
+  \item \emph{(Pointwise positive- and negative-twist bounds on $\mathcal{U}_{\mathcal{P}'}(\ell_0(S))$.)} Writing $L_0(\ell) := \log(2/\ell)$, for every $z = (\ell, \theta; X) \in \mathcal{U}_{\mathcal{P}'}(\ell_0(S))$ and $v = (\dot\ell_\alpha, \dot\theta_\alpha; \dot X) \in T_z\T(S)$:
+  \begin{align}
+    \|v\|_{e,z}^S &\ge \big(2L_0(\ell) + 2 - 2\log 2 - C_S\ell\big)|\dot\ell_\alpha| + (1 - C_S\ell)\,\Heff(X;\, \dot X, |\dot\ell_\alpha|) + \ell^2\dot\theta_\alpha, \label{eq:pos-twist}\\
+    \|v\|_{e,z}^S &\ge \big(2L_0(\ell) - C_S\ell\big)|\dot\ell_\alpha| + (1 - C_S\ell)\,\Heff(X;\, \dot X, |\dot\ell_\alpha|) - \frac{1}{2}L_0(\ell)\ell^2\dot\theta_\alpha. \label{eq:neg-twist}
+  \end{align}
+
+  \item \emph{(Pointwise second-order angle-sharpened bound.)} On $\mathcal{U}_{\mathcal{P}'}(\ell_0(S))$,
+  \begin{equation}\label{eq:second-order}
+    \|v\|_{e,z}^S \;\ge\; \left(2L_0(\ell) + \log L_0(\ell) + 1 - O\!\left(\frac{\log L_0(\ell)}{L_0(\ell)}\right)\right)|\dot\ell_\alpha| + (1 - C_S\ell)\,\Heff(X;\, \dot X, |\dot\ell_\alpha|).
+  \end{equation}
+
+  \item \emph{(Uniform angle-constrained primal upper bound.)} For every $z = (\ell, \theta; X) \in \mathcal{U}_{\mathcal{P}'}(\ell_0(S))$, every $|u| \ge 8\ell$, and every $(V, s) \in T_X\T(S \setminus \alpha) \times [0, \infty)$,
+  \begin{equation}\label{eq:primal-upper}
+    \Htilde^{(z,u)}(X;\, V, s) \;\le\; (1 + C_S\ell)\,\Heff(X;\, V, s) + 2M_S\left(\frac{1}{\tanh(|u|/2)} - 1\right)s + \frac{C_S''\,\ell}{\tanh(|u|/2)}\,s.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The infimal convolution $\Heff(X; V, 1) = (f \square g)(V)$ with continuous $f(Y) = \|Y\|_{e,X}^{\Int}$ and $g(W) := \inf\{\sum c_i\bar{h}_X(\beta_i) : \sum c_i = 1,\; c_i \ge 0,\; \beta_i \in \mathcal{S}_{\{1,2\}}(\alpha),\; \sum c_i V_X(\beta_i) = W\} \ge 2\log 2$ (having $\operatorname{dom}(g) \neq \emptyset$ and symplectic conjugate $-h_0$) satisfies Fenchel--Rockafellar strong duality~\cite[Theorem~16.4 and Corollary~31.2.1]{Rockafellar1970}: $\Heff(X; V, s) = \sup_{\|w_0\|_{\Th,X}^{\Int} \le 1}[\wpform^{S\setminus\alpha}(w_0, V) + s h_0(w_0)]$. For any $\|w_*\|_{\Th,X}^{\Int} \le 1$ and $r \in (0, 1)$, Lemma~\ref{lem:simple-arc} gives $h_0(r w_*) \ge r h_0(w_*) + (1 - r)h_*(X) > 0$; letting $r \to 1^-$ shows $\sup_{\|w_0\| < 1} = \sup_{\|w_0\| \le 1}$. Hence $s \mapsto \Heff(X; V, s)$ is nondecreasing with $\Heff \ge \max(\|V\|_e^{\Int}, (2\log 2)s)$, and continuity at $s = 0$ follows from $\|V_n\|_e^{\Int} \le \Heff(X; V_n, s_n) \le s_n\bar{h}_X(\beta_*) + \|V_n - s_n V_X(\beta_*)\|_e^{\Int}$.
+
+For joint lower semicontinuity on $T\T(S \setminus \alpha) \times [0, \infty)$: at $s_0 = 0$, $\Heff(X; V, s) \ge \|V\|_{e,X}^{\Int}$ and continuity of $(X, V) \mapsto \|V\|_{e,X}^{\Int}$ (\cite[\S4]{HOPP2024}) give $\liminf \Heff(X; V, s) \ge \|V_0\|_{e,X_0}^{\Int} = \Heff(X_0; V_0, 0)$. For $s_0 > 0$ and any $\eta > 0$, pick $w_0 \in T_{X_0}\T(S \setminus \alpha)$ with $\|w_0\|_{\Th, X_0}^{\Int} = 1 - 2\rho < 1$ ($\rho \in (0, 1/2]$) realizing $\wpform^{S\setminus\alpha}(w_0, V_0) + s_0 h_0(X_0; w_0) \ge \Heff(X_0; V_0, s_0) - \eta$. Extending $w_0$ as a constant-coordinate field in local Fenchel--Nielsen coordinates around $X_0$, continuity of $\|\cdot\|_{\Th}^{\Int}$ gives a compact neighborhood $W \ni X_0$ on which $\|w_0\|_{\Th, X}^{\Int} \le 1 - \rho$ identically. On $W$, Lemma~\ref{lem:simple-arc} gives $\bar{h}_X(\beta) - d_X\bar{h}(\beta)(w_0) \ge \rho\bar{h}_X(\beta)$ while Lemma~\ref{lem:gap-comp}(1) gives $h_0(X; w_0) \le M_*(S)$. Since $\bar{h}_X(\beta)$ and $d_X\bar{h}(\beta)$ depend on $\beta$ only modulo $\langle D_\alpha \rangle$, only orbits in the finite set $\mathcal{F} := \{[\beta] \in \mathcal{S}_{\{1,2\}}(\alpha)/\langle D_\alpha \rangle : \inf_{X \in W} \bar{h}_X(\beta) \le (M_*(S) + 1)/\rho\}$ can contribute to $h_0(X; w_0)$. Thus $X \mapsto h_0(X; w_0) = \min_{[\beta] \in \mathcal{F}}(\bar{h}_X(\beta) - d_X\bar{h}(\beta)(w_0))$ is continuous on $W$, giving $\Heff(X; V, s) \ge \wpform^{S\setminus\alpha}(w_0, V) + s h_0(X; w_0) \ge \Heff(X_0; V_0, s_0) - 2\eta$ near $(X_0, V_0, s_0)$.
+
+For $\Htilde^{(z,u)}(X; V, s)$ ($s > 0$; $s = 0$ is Wolpert--Thurston duality on $z^\circ$), the same infimal convolution $(f_z \square g_z)(V)$ (with $f_z(Y) = \|Y\|_{e, z^\circ}$ and $g_z$ defined analogously via $\bar{h}_z(\beta_i)/r_z(\beta_i^{(u)})$ and $V_z(\beta_i^{(u)})/r_z(\beta_i^{(u)})$, conjugate to $-h_0^{(z,u)}$) yields $\Htilde^{(z,u)}(X; V, s) = \sup_{\|w_0\|_{\Th, z^\circ} \le 1}[\wpform^{S\setminus\alpha}(w_0, V) + s h_0^{(z,u)}(w_0)]$ with no sign restriction on $h_0^{(z,u)}$. For any $\|w_*\|_{\Th, z^\circ} \le 1$ and $r \in (0, 1)$, Lemma~\ref{lem:gap-comp}(1) gives $h_0^{(z,u)}(w_*) \ge -4C_6\ell/\tanh(|u|/2) > -\infty$, while linearity of $d\ell_{\beta^{(u)}}$ gives $h_0^{(z,u)}(r w_*) \ge r\,h_0^{(z,u)}(w_*) + (1 - r)\frac{2\log 2}{1 + 2\ell}$; letting $r \to 1^-$ shows $\sup_{\|w_0\| < 1} = \sup_{\|w_0\| \le 1}$. Testing $w_0 = 0$ gives $\Htilde^{(z,u)} \ge s\log 2 \ge 0$, while testing $w_0 \in \overline{B_{\Th}(z^\circ)}$ realizing $\|V\|_{e, z^\circ}$ with Lemma~\ref{lem:gap-comp}(1) gives $\Htilde^{(z,u)} \ge \|V\|_{e, z^\circ} - \frac{4C_6\ell}{\tanh(|u|/2)} s$.
+
+(2) For~\eqref{eq:pos-twist}, when $\dot\ell_\alpha = 0$ this is Theorem~\ref{thm:collar-split}(2). For $|\dot\ell_\alpha| > 0$, pick $\|w_0\|_{\Th, X}^{\Int} < 1$ realizing $\Heff(X; \dot X, |\dot\ell_\alpha|)$ within $\varepsilon|\dot\ell_\alpha|$ (so $-\wpform^{S\setminus\alpha}(w_0, \dot X) \le (M_* + \varepsilon)|\dot\ell_\alpha|$ by Lemma~\ref{lem:gap-comp}(1)), put $\widetilde{w}_0 := (1 - 2C_7\ell)w_0$, $\widetilde{h}_0 := (1 - 3C_7\ell)h_0(w_0) > 0$, $L_1(\ell) := \log(1/\sinh(\ell/2)) + \frac{1}{2}\widetilde{h}_0$, and test $W_\pm^* := \widehat{\widetilde{w}}_0 + \ell\partial_\ell|_{\theta_\alpha, X} \mp \frac{2L_1(\ell) + c}{\ell}\partial_\theta|_{\ell_\alpha, X}$ ($\mp = -\sgn(\dot\ell_\alpha)$). On $\beta \subset S \setminus \alpha$, Proposition~\ref{prop:bers-pants}~(E2)--(E3) give $d\log\ell_\beta(W_\pm^*) \le 1$; on every crossing curve $\beta$, Lemma~\ref{lem:gap-comp}(2), Lemma~\ref{lem:collar-geom}(2), and Lemma~\ref{lem:elem-collar}(1) cancel $\pm q\widetilde{h}_0$ identically and use $+\frac{1}{4}C_7\ell\sum\widetilde{h}_z(\rho_j)$ to absorb $C_5\ell^2\sum\widetilde{h}_z + O_S(q\ell^2)$, giving $\|W_\pm^*\|_{\Th, z}^S \le 1$. Duality and letting $\varepsilon \to 0^+$ yield~\eqref{eq:pos-twist}.
+
+For~\eqref{eq:neg-twist}, test $W_{\mathrm{neg}}^* := \widehat{\widetilde{w}}_0 - \frac{1}{2}L_0(\ell)\ell\partial_\ell|_{\theta_\alpha, X} \mp \frac{2L_0(\ell) + \widetilde{h}_0}{\ell}\partial_\theta|_{\ell_\alpha, X}$ (when $\dot\ell_\alpha = 0$, test $(1 - C_S\ell)\widehat{w}_1 - \frac{1}{2}L_0(\ell)\ell\partial_\ell|_{\theta_\alpha, X}$, where $(1 - C_S\ell)(1 + C_3^*\ell^2)(1 + \ell^2) + \frac{1}{2}C_5L_0(\ell)\ell^2 < 1$ yields $(1 - C_S\ell)\|\dot X\|_e^{\Int} = (1 - C_S\ell)\Heff(X; \dot X, 0)$): on $\alpha$, $d\log\ell_\alpha(W_{\mathrm{neg}}^*) = -\frac{1}{2}L_0(\ell) < 1$; on $\beta \subset S \setminus \alpha$, Proposition~\ref{prop:bers-pants}~(E2)--(E3) give $d\log\ell_\beta(W_{\mathrm{neg}}^*) \le (1 - 2C_7\ell)(1 + C_3^*\ell^2) + \frac{1}{2}C_3' L_0(\ell)\ell^2 < 1$; on every crossing curve $\beta$ ($q = i(\alpha, \beta) \ge 1$), Lemma~\ref{lem:gap-comp}(2) and Lemma~\ref{lem:collar-geom}(2) cancel $\pm q\widetilde{h}_0$ identically and leave
+\begin{align*}
+  d\ell_\beta(W_{\mathrm{neg}}^*)
+  &\le q\,L_0(\ell)\max_{u \ge 0}\Big[1 + (2 - u/2)\tanh(u/2)\Big] \\
+  &\quad + \Big(1 + \tfrac{1}{2}C_5L_0(\ell)\ell^2 - \tfrac{1}{4}C_7\ell\Big)\sum_{j=1}^q \widetilde{h}_z(\rho_j) + O_S(q L_0(\ell)\ell^2) \;<\; \ell_\beta(z)
+\end{align*}
+by Lemma~\ref{lem:elem-collar}(2) ($1 + (2 - u/2)\tanh(u/2) < 1.995 < 2$). Thus $\|W_{\mathrm{neg}}^*\|_{\Th, z}^S \le 1$, proving~\eqref{eq:neg-twist}.
+
+(3) When $\dot\ell_\alpha = 0$ this is Theorem~\ref{thm:collar-split}(1); assume $|\dot\ell_\alpha| > 0$ and keep $w_0, \widetilde{w}_0, \widetilde{h}_0$ from~(2). Write $v = \mathbf{v}_z(\lambda)$ ($\|v\|_{e,z}^S = \ell_\lambda(z)$) and approximate $\lambda$ by finite weighted sums $\lambda_n = \lambda_n^\parallel + \lambda_n^\perp \to \lambda$ in $\ML(S)$ (splitting into curves disjoint from and crossing $\alpha$). By continuity of $\mu \mapsto (\mathbf{v}_z(\mu), \ell_\mu(z))$ and continuity of $\Heff(X; \cdot, \cdot)$ from~(1), it suffices to prove~\eqref{eq:second-order} for a finite sum $\lambda = \lambda^\parallel + \lambda^\perp$ and let $n \to \infty$. On $\lambda^\parallel$, $\|\widetilde{w}_0\|_{\Th, z^\circ} < 1$ gives $\ell_{\lambda^\parallel}(z) \ge \wpform^{S\setminus\alpha}(\widetilde{w}_0, \Pi_\alpha(\mathbf{v}_z(\lambda^\parallel)))$; on each crossing curve $\beta_i$, Lemma~\ref{lem:collar-geom}(1), Lemma~\ref{lem:gap-comp}(2), and Lemma~\ref{lem:elem-collar}(3) give
+\[
+  \ell_{\beta_i}(z) - \wpform^{S\setminus\alpha}\big(\widetilde{w}_0, \Pi_\alpha(\mathbf{v}_z(\beta_i))\big)
+  \;\ge\; \left(2L_0(\ell) + \widetilde{h}_0 + \log L_0(\ell) + 1 - O\!\left(\frac{\log L_0(\ell)}{L_0(\ell)}\right)\right)\big|\mathbf{v}_z(\beta_i)(\ell_\alpha)\big|.
+\]
+Summing over $\lambda$, using $-\wpform^{S\setminus\alpha}(w_0, \dot X) \le (M_* + \varepsilon)|\dot\ell_\alpha|$, and letting $\varepsilon \to 0^+$ proves~\eqref{eq:second-order}.
+
+(4) At $s = 0$, dualizing Proposition~\ref{prop:bers-pants}~(E3) gives $\Htilde^{(z,u)}(X; V, 0) = \|V\|_{e, z^\circ} \le (1 + 2C_3^*\ell^2)\|V\|_{e,X}^{\Int} \le (1 + C_S\ell)\Heff(X; V, 0)$. For $s > 0$, since $\Htilde^{(z,u)}(X; V, s) \ge 0$ (attained at $w_0 = 0$), restrict the dual supremum in~(1) to $\|w_0\|_{\Th, z^\circ} < 1$ satisfying $\wpform^{S\setminus\alpha}(w_0, V) + s\,h_0^{(z,u)}(w_0) \ge 0$, whence Lemma~\ref{lem:gap-comp}(1) forces $\wpform^{S\setminus\alpha}(w_0, V) \ge -s\,h_0^{(z,u)}(w_0) \ge -M_*(S)s/\tanh(|u|/2)$. Putting $\widetilde{w}_0 := (1 - 2C_7\ell)w_0$ ($\|\widetilde{w}_0\|_{\Th, X}^{\Int} < 1$), applying~(1) at rate $\widetilde{s} := s/\tanh(|u|/2)$ and Lemma~\ref{lem:gap-comp}(3) (canceling $\tanh(|u|/2)$ identically for both signs of $h_0^{(z,u)}(w_0)$) gives
+\begin{align*}
+  \Heff\!\left(X;\, V,\, \frac{s}{\tanh(|u|/2)}\right)
+  &\ge (1 - 2C_7\ell)\,\wpform^{S\setminus\alpha}(w_0, V) + (1 - 3C_7\ell)\,s\,h_0^{(z,u)}(w_0) \\
+  &\ge (1 - 3C_7\ell)\Big(\wpform^{S\setminus\alpha}(w_0, V) + s\,h_0^{(z,u)}(w_0)\Big) - \frac{C_7 M_*(S)\,\ell}{\tanh(|u|/2)}\,s.
+\end{align*}
+Taking the supremum over all such $w_0$, dividing by $1 - 3C_7\ell$ (with $(1 - 3C_7\ell)^{-1} \le 1 + 4C_7\ell \le 1 + C_S\ell$), and applying Lemma~\ref{lem:MS-bound} yields~\eqref{eq:primal-upper} with $C_S'' := 2 C_7(S) M_*(S)$.
+\end{proof}
+
+\section{Universal boundary repulsion via the hyperbolic-cosine arch}\label{sec:repulsion}
+
+We first record the constant-height lifting lemma that transports any low-height middle excursion to constant cuff length $\ell_\alpha \equiv \ell_{\min}$ with $O(\ell_*^2)$ length overhead and uniformly bounded twist drift.
+
+\begin{lemma}[Bers-chart partitioning, finite-height lifting, and twist bound]\label{lem:lift}
+Set $\varepsilon_1 := \varepsilon_{\mathrm{Margulis}}(S)/2$ and $\eta_0(S) := \min\big(\int_{B(S)}^{B_1(S)} w(\ell)\,d\ell,\; \int_{\varepsilon_1/2}^{\varepsilon_1} w(\ell)\,d\ell\big) > 0$. Let $\sigma : [0,1] \to \T(S)$ be any piecewise-$C^1$ path of length $\Len_e(\sigma) \le L + 1$ with $\max_t \ell_\alpha(\sigma(t)) \le \ell_* \le \ell_0(S)$ whose endpoints satisfy $\bar{d}_{\WP}(\sigma(0), \bar{p}), \bar{d}_{\WP}(\sigma(1), \bar{q}) < \zeta$ for fixed boundary points $\bar{p}, \bar{q} \in \overline{\mathcal{S}_\alpha}$ equipped with fixed charts $\mathcal{P}_0 \ni \alpha$ (cuffs $\le B_1(S)$ at $\bar{p}$ and $\sigma(0)$) and $\mathcal{P}_{\mathrm{end}} \ni \alpha$ (cuffs $\le B_1(S)$ at $\bar{q}$ and $\sigma(1)$), and let $\ell_{\min} \in (0, \ell_*]$. Then for any starting twist $\theta_{\mathrm{start}} \in \mathbb{R}$, there exists a piecewise-$C^1$ path $\widetilde{\sigma}$ at constant height $\ell_\alpha \equiv \ell_{\min}$ from $(\ell_{\min}, \theta_{\mathrm{start}}; \Pi_{\mathcal{P}_0}(\sigma(0)))_{\mathcal{P}_0}$ to $(\ell_{\min}, \theta_{\mathrm{end}}; \Pi_{\mathcal{P}_{\mathrm{end}}}(\sigma(1)))_{\mathcal{P}_{\mathrm{end}}}$ satisfying
+\[
+  \Len_e(\widetilde{\sigma}) \;\le\; \Len_e(\sigma) + C_9(S, L)\,\ell_*^2,
+  \qquad
+  \big|\theta_{\mathcal{P}_{\mathrm{end}}}(\widetilde{\sigma}(1)) - \theta_{\mathcal{P}_0}(\widetilde{\sigma}(0))\big| \;\le\; C_{10}(S, L, \bar{p}, \bar{q}),
+\]
+where $C_9(S, L)$ and $C_{10}(S, L, \bar{p}, \bar{q})$ are independent of $\ell_*, \ell_{\min}$, and $\zeta$.
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{lem:lift} (Step~1: constant-height lifting)]
+First, any piecewise-$C^1$ curve $Y : [a, b] \to \T(S \setminus \alpha)$ whose lift lies in a single chart $\mathcal{U}_{\mathcal{P}}(\ell_{\min})$ lifts horizontally from any starting twist $\theta_a$ within any tolerance $\varepsilon > 0$. Indeed, since $B_e(z^\circ) = \operatorname{conv}\{\Pi_{\mathcal{P}}(\mathbf{v}_z(\gamma))/\ell_\gamma(z) : \gamma \subset S \setminus \alpha\}$, at every $s_0$ on a $C^1$ piece with $\dot Y(s_0) \neq 0$, pick a finite nonnegative combination $\sum c_a^0 \gamma_a$ ($\gamma_a \subset S \setminus \alpha$) realizing $\dot Y(s_0)$ within $\varepsilon/2$ of $\|\dot Y(s_0)\|_{e, z^\circ}$ and adjoin a positively spanning $0$-sum frame weighted by $\eta \ll \varepsilon$; similarly, any point $s_0$ with $\dot Y(s_0) = 0$ is covered on a small neighborhood by a positively spanning $0$-sum frame of total cost $< \varepsilon/2$. By smoothness and compactness of $[a,b]$, finitely many subintervals $[t_\nu, t_{\nu+1}]$ admit smooth positive weights $c_a(s) > 0$ with $\sum c_a(s)\Pi_{\mathcal{P}}(\mathbf{v}_{z(s)}(\gamma_a)) \equiv \dot Y(s)$ identically (as $\mathbf{v}_z(\gamma_a)$ depends only on $(\ell_{\min}, Y(s))$, independently of $\theta_{\mathcal{P}}$) and $\sum c_a(s)\ell_{\gamma_a}(z(s)) \le (1 + 2C_3^*\ell_{\min}^2)\|\dot Y(s)\|_{e, Y(s)}^{\Int} + \varepsilon$ (by dualizing Proposition~\ref{prop:bers-pants}~(E3)). Integrating $\dot\theta_{\mathcal{P}}(s) := \sum c_a(s)\dot\theta_{\mathcal{P}}(\mathbf{v}_{z(s)}(\gamma_a))$ yields a genuine piecewise-$C^1$ path $\widetilde{Y}(s) = (\ell_{\min}, \theta_{\mathcal{P}}(s); Y(s))_{\mathcal{P}}$ at exact constant height $\ell_\alpha \equiv \ell_{\min}$ whose velocity is everywhere a finite nonnegative combination of curves in $S \setminus \alpha$, of length at most $(1 + 2C_3^*\ell_{\min}^2)\Len_e^{\Int}(Y) + \varepsilon(b - a)$.
+
+Subdivide $[0,1]$ by $d_e$-arclength into $0 = s_0 < \dots < s_M = 1$ with $M \le 1 + \lceil (L+1)/\eta_0(S) \rceil$ and $\Len_e(\sigma|_{I_r}) \le \eta_0(S)$ on each $I_r = [s_r, s_{r+1}]$. Choose Bers pants decompositions $\mathcal{P}_r \ni \alpha$ at $\sigma(s_r)$ ($0 \le r \le M-1$, all cuffs $\le B(S)$); by~\eqref{eq:collar-lower}, $\sigma(I_r) \subset \mathcal{U}_{\mathcal{P}_r}(\ell_*)$. On each $I_r$, Theorem~\ref{thm:collar-split}(1) (with zero $\ell^2\dot\theta_\alpha$ term) gives $\Len_e(\sigma|_{I_r}) \ge (1 - C_8\ell_*^2)\Len_e^{\Int}(X_r|_{I_r})$ where $X_r := \Pi_{\mathcal{P}_r} \circ \sigma$, and lifting $X_r|_{I_r}$ horizontally inside $\mathcal{U}_{\mathcal{P}_r}(\ell_{\min})$ with $\varepsilon = \ell_*^2/(L+2)$ gives $\widetilde{\sigma}_r$ of length $\le (1 + 2C_3^*\ell_{\min}^2)\Len_e^{\Int}(X_r|_{I_r}) + \ell_*^2/(L+2)$.
+
+At each junction $s_{r+1}$, let $z_{\mathrm{arr}} := \widetilde{\sigma}_r(s_{r+1}) = (\ell_{\min}, \theta_{\mathrm{arr}}; X_r(s_{r+1}))_{\mathcal{P}_r}$ and $z_{r+1} := \sigma(s_{r+1})$. By Proposition~\ref{prop:bers-pants}~(E1) on $\mathcal{U}_{\mathcal{P}_r}(\ell_*)$, every curve $\gamma \subset S \setminus \alpha$ obeys $|\log(\ell_\gamma(z_{\mathrm{arr}})/\ell_\gamma(z_{r+1}))| \le 2C_3\ell_*^2$, so $z_{\mathrm{arr}} \in \mathcal{U}_{\mathcal{P}_{r+1}}(\ell_{\min})$. Setting $X'_{r+1} := \Pi_{\mathcal{P}_{r+1}}(z_{\mathrm{arr}})$ and chaining~(E1) across the chain $X'_{r+1} \leftrightarrow z_{\mathrm{arr}}^\circ \leftrightarrow X_r(s_{r+1}) \leftrightarrow z_{r+1}^\circ \leftrightarrow X_{r+1}(s_{r+1})$ gives
+\[
+  d_{\Th}^{\Int}\big(X'_{r+1}, X_{r+1}(s_{r+1})\big) \;\le\; 4C_3(S)\ell_*^2,
+  \qquad
+  d_e^{\Int}\big(X'_{r+1}, X_{r+1}(s_{r+1})\big) \;\le\; 4C_2(S)C_3(S)\ell_*^2
+\]
+by~\eqref{eq:norm-comp}. Lifting an intrinsic bridge from $X'_{r+1}$ to $X_{r+1}(s_{r+1})$ inside $\mathcal{U}_{\mathcal{P}_{r+1}}(\ell_{\min})$ connects $z_{\mathrm{arr}}$ continuously at constant height $\ell_\alpha \equiv \ell_{\min}$ to $(\ell_{\min}, \theta''_{\mathrm{arr}}; X_{r+1}(s_{r+1}))_{\mathcal{P}_{r+1}}$ at cost at most $6C_2(S)C_3(S)\ell_*^2$ (applying the same bridge once at $s_0 = 0$ from $\mathcal{P}_0$ and once at $s_M = 1$ into $\mathcal{P}_{\mathrm{end}}$ if needed). Summing gives $\Len_e(\widetilde{\sigma}) \le \Len_e(\sigma) + C_9(S, L)\ell_*^2$. The uniform twist bound $|\theta_{\mathcal{P}_{\mathrm{end}}}(\widetilde{\sigma}(1)) - \theta_{\mathcal{P}_0}(\widetilde{\sigma}(0))| \le C_{10}(S, L, \bar{p}, \bar{q})$ (Step~2) is proved in full in Appendix~\ref{app:footpoint}.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.94\textwidth}{!}{%
+\begin{tikzpicture}[>=Latex, font=\footnotesize]
+\definecolor{emerald}{RGB}{16,138,76}
+\definecolor{failred}{RGB}{190,45,45}
+
+\fill[black!7] (-7.20, -0.56) rectangle (6.60, 0);
+\draw[thick, black!75] (-7.20, 0) -- (6.60, 0);
+\node[above left, font=\scriptsize\bfseries, yshift=2pt] at (6.52, 0) {$\mathcal{S}_\alpha = \{\ell_\alpha = 0\}$};
+\draw[->, thick, black!65] (-6.95, 0) -- (-6.95, 4.95) node[above right, font=\scriptsize, xshift=-5pt] {cuff length $\ell_\alpha$};
+\node[font=\scriptsize, text=black!65] at (-0.20, -0.29) {boundary stratum $\mathcal{S}_\alpha \subset \partial\overline{\mathcal{T}(S)}$ (horizontal: twist coordinate $\theta_\alpha$)};
+
+\node[draw=emerald!70!black, fill=emerald!8, rounded corners=3pt, inner sep=4pt, font=\scriptsize\bfseries, text=emerald!75!black] at (0.05, 4.48)
+  {Arch (radial) $= 4\ell_* L_{0,\delta} - 2\ell_* + o(\ell_*)$ $\implies$ shortening $\mathrm{L}_e(\gamma_\zeta) - \mathrm{L}_e(\widehat{\gamma}_\delta) \ge 7.92\,\ell_* - o(\ell_*) > 0$};
+
+\draw[dotted, black!45, line width=0.7pt] (-6.95, 3.35) -- (6.48, 3.35);
+\node[left, font=\scriptsize] at (-6.95, 3.35) {$\ell_*$};
+\draw[dotted, emerald!70!black, line width=0.7pt] (-6.95, 0.90) -- (6.48, 0.90);
+\node[left, font=\scriptsize, text=emerald!75!black] at (-6.95, 0.90) {$\ell_{\min}$};
+
+\draw[line width=1.4pt, failred, dashed]
+  (-3.00, 3.35) .. controls (-2.80, 2.05) and (-2.44, 0.65) .. (-2.16, 0.04)
+  -- (2.16, 0.04)
+  .. controls (2.44, 0.65) and (2.80, 2.05) .. (3.00, 3.35);
+\fill[black!85] (-3.00, 3.35) circle (2.2pt) node[above, font=\scriptsize\bfseries, yshift=2pt] {$p_* = (\ell_*, \theta_1; X_1)$};
+\fill[black!85] (3.00, 3.35) circle (2.2pt) node[above, font=\scriptsize\bfseries, yshift=2pt] {$q_* = (\ell_*, \theta_2; X_2)$};
+\fill[failred] (-2.16, 0.04) circle (1.9pt) node[above right, font=\scriptsize, text=failred, xshift=1pt, yshift=1pt] {$\bar{p}'$};
+\fill[failred] (2.16, 0.04) circle (1.9pt) node[above left, font=\scriptsize, text=failred, xshift=-1pt, yshift=1pt] {$\bar{q}'$};
+
+\node[failred, font=\scriptsize, align=center, fill=white, inner sep=1.6pt] at (0.0, 2.70)
+  {Approximant $\gamma_\zeta$ to $\gamma$ (radial):\\
+   entry $+$ exit $\ge 4\ell_* L_{0,\delta} + 6\ell_* - o(\ell_*)$};
+
+\draw[line width=2.0pt, emerald!80!black, ->]
+  (-3.00, 3.35) .. controls (-3.58, 2.40) and (-3.84, 1.42) .. (-3.92, 0.90);
+\draw[line width=2.0pt, emerald!80!black]
+  (-3.92, 0.90) -- (3.92, 0.90);
+\draw[line width=2.0pt, emerald!80!black, -{Latex[length=6.5pt,width=4.6pt]}]
+  (-0.55, 0.90) -- (0.45, 0.90);
+\draw[line width=2.0pt, emerald!80!black, ->]
+  (3.92, 0.90) .. controls (3.84, 1.42) and (3.58, 2.40) .. (3.00, 3.35);
+
+\node[emerald!75!black, font=\scriptsize\bfseries, align=right, anchor=east] at (-3.88, 2.15)
+  {Stage~1\\$\tilde\ell_1(u)=\delta\cosh(u/2)$\\$\Delta\theta_1 < 0$};
+\node[emerald!75!black, font=\scriptsize\bfseries, align=center, fill=white, inner sep=2.0pt] at (0.0, 1.56)
+  {Stage~2: lifted middle ($\ell_\alpha \equiv \ell_{\min}$)\\$+$ low-cost left twist $\Delta\theta_{\mathrm{bot}} > 0$};
+\node[emerald!75!black, font=\scriptsize\bfseries, align=left, anchor=west] at (3.88, 2.15)
+  {Stage~3\\$\tilde\ell_2(u)=\delta\cosh(u/2)$\\$\Delta\theta_3 < 0$};
+\end{tikzpicture}%
+}
+\caption{The hyperbolic-cosine arch $\sigma_\delta \subset \mathcal{T}(S)$ of Theorem~\ref{thm:repulsion} (schematically showing the interior $\zeta$-approximants $\bar{p}', \bar{q}'$ at height $< \zeta$ near $\bar{p}, \bar{q} \in \mathcal{S}_\alpha$). Keeping the cuff length bounded below by $\ell_{\min} \approx \delta$ and choosing the crossing shear profile $u(\tilde\ell) = 2\operatorname{arccosh}(\tilde\ell/\delta)$ saves $8\ell_*$ in radial-collar cost over the approximant $\gamma_\zeta$ (with complementary $\Heff$ integrals canceling up to $0.08\,\ell_*$), while the negative twist shifts $\Delta\theta_1, \Delta\theta_3$ on the two arch legs force the residual twist $\Delta\theta_{\mathrm{bot}}$ at height $\ell_{\min}$ to be a positive (left) twist costing $O(\ell_{\min}^2 \Delta\theta_{\mathrm{bot}}) = o(\ell_*)$.}
+\label{fig:cosh-arch}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:repulsion}]
+Suppose for contradiction that $\gamma([0,L]) \cap \partial\overline{\T(S)} \neq \emptyset$, and choose $\alpha \in \mathcal{S}(S)$ such that $Z_\alpha := \{t \in [0,L] : \ell_\alpha(\gamma(t)) = 0\} \subset (0,L)$ is nonempty. Fix the topological constant
+\[
+  \eta_1 \;:=\; \min\!\left(\frac{1}{100\,C_S},\; \frac{\eta_0(S)}{4},\; \int_{\ell_0(S)/2}^{\ell_0(S)} w(\ell)\,d\ell,\; \frac{1}{100}\right) \;>\; 0.
+\]
+
+\smallskip\noindent\textbf{Step~0 (Finite $Z_\alpha$-gap reduction, interior approximation, and terminal bridge).}
+Inductively shrink $[t_{\mathrm{L}}, t_{\mathrm{R}}] \subset [0,L]$ (starting at $[0,L]$, maintaining $\ell_\alpha(\gamma(t_{\mathrm{L}})) > 0$, $\ell_\alpha(\gamma(t_{\mathrm{R}})) > 0$, and $Z_\alpha \cap (t_{\mathrm{L}}, t_{\mathrm{R}}) \neq \emptyset$): writing $a_1 := \min(Z_\alpha \cap [t_{\mathrm{L}}, t_{\mathrm{R}}])$ and $b_1 := \max(Z_\alpha \cap [t_{\mathrm{L}}, t_{\mathrm{R}}])$, if any $c \in (a_1, b_1)$ satisfies $\dist(c, Z_\alpha \cap [a_1, b_1]) \ge \eta_1/4$, then $\ell_\alpha(\gamma(c)) > 0$, and replacing $[t_{\mathrm{L}}, t_{\mathrm{R}}]$ by $[t_{\mathrm{L}}, c]$ decreases $b_1$ by at least $\eta_1/4$. In at most $\lfloor 4L/\eta_1 \rfloor$ steps we terminate with every $t \in [a_1, b_1]$ within distance $< \eta_1/4$ of $Z_\alpha \cap [a_1, b_1]$.
+
+Pick $\varepsilon_0 \in (0, \min(\ell_\alpha(\gamma(t_{\mathrm{L}})), \ell_\alpha(\gamma(t_{\mathrm{R}})), \ell_0(S)/2, \varepsilon_1/2))$ small enough that the last time $t_1 \in (t_{\mathrm{L}}, a_1)$ with $\ell_\alpha(\gamma(t_1)) = \varepsilon_0$ and the first time $t_2 \in (b_1, t_{\mathrm{R}})$ with $\ell_\alpha(\gamma(t_2)) = \varepsilon_0$ satisfy $a_1 - t_1 < \eta_1/2$ and $t_2 - b_1 < \eta_1/2$. Put $\bar{p} := \gamma(a_1)$, $\bar{q} := \gamma(b_1)$, and greedily choose a finite partition $a_1 = u_0 < u_1 < \dots < u_{K_1} = b_1$ with every $u_k \in Z_\alpha \cap [a_1, b_1]$ and $u_{k+1} - u_k \le 3\eta_1/4$ ($K_1 \le 1 + \lfloor 4L/\eta_1 \rfloor$). Fix Bers pants decompositions $\mathcal{P}_1 \ni \alpha$ at $\gamma(t_1)$ (containing any disjoint pinched curves $\sigma(\gamma(t_1)) \subset S \setminus \alpha$), $\mathcal{P}_2 \ni \alpha$ at $\gamma(t_2)$ (containing $\sigma(\gamma(t_2)) \subset S \setminus \alpha$), and $\mathcal{P}_{k+3} \ni \alpha$ at $\gamma(u_k)$ ($0 \le k < K_1$, containing $\sigma(\gamma(u_k)) \subset S \setminus \alpha$); even if $\gamma(t_1)$ or $\gamma(t_2)$ lies on a higher-codimension stratum disjoint from $\alpha$, $\theta_{\mathcal{P}_1}(\gamma(t_1))$ and $\theta_{\mathcal{P}_2}(\gamma(t_2))$ are well-defined finite real constants independent of $\delta$.
+
+Fix $\delta > 0$ arbitrarily small, and set
+\[
+  L_{0,\delta} := \log(2/\delta), \qquad
+  u_* := \log(4L_{0,\delta}), \qquad
+  s_* := \cosh(u_*/2) = \sqrt{L_{0,\delta}} + \frac{1}{4\sqrt{L_{0,\delta}}}, \qquad
+  \ell_* := s_*\delta,
+\]
+$u_{\min} := 2\sqrt{\delta}$, $\ell_{\min} := \delta\cosh(\sqrt{\delta}) = \delta + O(\delta^2)$, $\zeta_0 := \delta^{10}/(K_1 + 4)$, and $\zeta := \zeta_0/(10 C_1(S) + 10) \ll \delta^3$.
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item \emph{Interior approximants (all codimensions):} Choose interior points $p'_0, q'_0 \in \T(S)$ with exact $\ell_\alpha(p'_0) = \ell_\alpha(q'_0) = \varepsilon_0$, exact fixed twists $\theta_{\mathcal{P}_1}(p'_0) = \theta_{\mathcal{P}_1}(\gamma(t_1))$ and $\theta_{\mathcal{P}_2}(q'_0) = \theta_{\mathcal{P}_2}(\gamma(t_2))$, and $\bar{d}_{\WP}(p'_0, \gamma(t_1)), \bar{d}_{\WP}(q'_0, \gamma(t_2)) < \zeta$ (unpinching any curves in $\sigma(\gamma(t_1)), \sigma(\gamma(t_2))$ to tiny length while holding $\ell_\alpha \equiv \varepsilon_0$ and $\theta_\alpha$ fixed), together with interior points $\bar{p}'_k \in \T(S)$ ($0 \le k \le K_1$) with $\bar{d}_{\WP}(\bar{p}'_k, \gamma(u_k)) < \zeta$ and $\ell_\alpha(\bar{p}'_k) < \zeta$ (writing $\bar{p}' := \bar{p}'_0$, $\bar{q}' := \bar{p}'_{K_1}$). Join them by piecewise-linear (in chart Fenchel--Nielsen coordinates, so $\ell_\alpha(t)$ and its running minima have finitely many monotone and flat intervals) interior paths $\gamma_\zeta^{(1)} : [0,1] \to \T(S)$ ($p'_0 \to \bar{p}'$), $\sigma_k : [0,1] \to \T(S)$ ($\bar{p}'_k \to \bar{p}'_{k+1}$, $0 \le k < K_1$), and $\gamma_\zeta^{(2)} : [0,1] \to \T(S)$ ($\bar{q}' \to q'_0$), each within $+\zeta_0$ of the corresponding $\bar{d}_e$-distance; put $\gamma_\zeta^{\mathrm{mid}} := \sigma_0 * \dots * \sigma_{K_1 - 1}$ and $\gamma_\zeta := \gamma_\zeta^{(1)} * \gamma_\zeta^{\mathrm{mid}} * \gamma_\zeta^{(2)}$. By~\eqref{eq:coarse-comp} and the triangle inequality, each piece has length $< \eta_1 < \eta_0(S)$ (staying inside a single chart $\gamma_\zeta^{(1)} \subset \mathcal{U}_{\mathcal{P}_1}$, $\gamma_\zeta^{(2)} \subset \mathcal{U}_{\mathcal{P}_2}$, $\sigma_k \subset \mathcal{U}_{\mathcal{P}_{k+3}}$ and strictly inside $\{\ell_\alpha < \ell_0(S)\}$) and $\Len_e(\gamma_\zeta) \le \bar{d}_e(\gamma(t_1), \gamma(t_2)) + 2\delta^{10}$.
+
+  \item \emph{Uniform terminal bridge bound:} For any $X \in \T(S \setminus \alpha)$ in a Bers chart $\mathcal{P}' \ni \alpha$, any $\ell_a, \ell_b \in (0, \zeta]$, and any $\theta_a, \theta_b \in \mathbb{R}$, we have $d_e((\ell_a, \theta_a; X)_{\mathcal{P}'}, (\ell_b, \theta_b; X)_{\mathcal{P}'}) \le 10\zeta\log(2/\zeta)$ for small $\zeta$: apply Step~0.5 below with fixed tolerance $\varepsilon := \zeta$, constant $X(t) \equiv X$ ($\dot X \equiv 0$), and constant $u \equiv +2$ from $\ell_a$ down to $\ell' \to 0^+$ (by Theorem~\ref{thm:fenchel}(4) and Lemma~\ref{lem:MS-bound}, $\Htilde^{(z,2)}(X; 0, 1) \le 4M_S + 2$, so the cost per unit $d\ell$ is $\le 3\log(2/\ell) + 4M_S + 10$, integrating over $[0, \ell_a] \subset [0, \zeta]$ with $+2\zeta^2$ to $\bar{d}_e((\ell_a, \theta_a; X), (0; X)) \le 4\zeta\log(2/\zeta)$); symmetrically integrate Step~0.5 backward from $(\ell_b, \theta_b; X)$ to $\ell' \to 0^+$ with $u \equiv -2$ and $\varepsilon := \zeta$, and apply the triangle inequality through $(0; X)$.
+\end{itemize}
+
+\smallskip\noindent\textbf{Step~0.5 (Piecewise-$C^1$ mesh realization via $\Htilde^{(z,u)}$ at fixed tolerance $\varepsilon > 0$).}
+Given any piecewise-linear profile $(\tilde\ell(t), X(t)) \in \mathcal{U}_{\mathcal{P}'}$ on $[a,b]$ with $\tilde\ell \in [\ell_{\mathrm{lo}}, \ell_{\mathrm{hi}}] \subset (0, \ell_0(S)]$ monotone (say nonincreasing $\dot{\tilde\ell} \le 0$; nondecreasing $\dot{\tilde\ell} \ge 0$ is realized identically by integrating backward from $t = b$ using $-u$), continuous target shear $u(\tilde\ell) \ge 8\tilde\ell$, starting twist $\theta_{\mathrm{init}}$, and any fixed finite tolerance $\varepsilon > 0$, we construct a piecewise-$C^1$ path $\sigma : [a,b] \to \mathcal{U}_{\mathcal{P}'}$ as follows:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item On each flat subinterval ($\dot{\tilde\ell} \equiv 0$), run the Carath\'eodory-simplex horizontal lift from Lemma~\ref{lem:lift} ($\dot\ell_\alpha \equiv 0$, $\dot X_\sigma \equiv \dot X$, cost $\le (1 + 2C_3^*\tilde\ell^2)\|\dot X\|_e^{\Int} + \varepsilon$, twist drift $|\dot\theta_\alpha| \le C_3'(S)\|\dot\sigma\|_e$).
+  \item On each strictly monotone linear subinterval $[a', b']$ (constant $\dot{\tilde\ell} \equiv -s_0 < 0$, constant $\dot X \equiv V_0$), observe that by $D_\alpha$-invariance, $\Htilde^{(z,u)}$ and $\beta_i^{(u)}$ depend on $\theta$ only modulo~$1$ (up to exact $d_e$-isometry $D_\alpha^{\lfloor\theta\rfloor}$). Denote the lower semicontinuous (Theorem~\ref{thm:fenchel}(1)) right-hand side of~\eqref{eq:primal-upper} by
+  \[
+    \Psi(t) \;:=\; (1 + C_S\tilde\ell(t))\,\Heff(X(t); V_0, s_0) + 2M_S\left(\frac{1}{\tanh(u(t)/2)} - 1\right)s_0 + \frac{C_S''\tilde\ell(t)}{\tanh(u(t)/2)} s_0.
+  \]
+  At every $(t_0, \theta_0 \bmod 1) \in [a', b'] \times (\mathbb{R}/\mathbb{Z})$, pick a finite primal tuple $(c_i, \beta_i, U_0)$ realizing $\Htilde^{(z_0, u_0)}(X(t_0); V_0, s_0) \le \Psi(t_0)$ within $+\frac{1}{3}\varepsilon s_0$ (with all exact arclength shears $t_j(\beta_i^{(u_0)}, z_0) \in [u_0 + \tilde\ell_0, u_0 + 3\tilde\ell_0)$ and $\tanh(u_0/2) < r_{z_0}(\beta_i^{(u_0)}) < \tanh(u_0/2) + 2\tilde\ell_0$), set fixed normalized weights $w_i := c_i / r_{z_0}(\beta_i^{(u_0)})$, and pick a fixed finite positively spanning horizontal frame $\{\gamma_a\} \subset S \setminus \alpha$ realizing $U_0$ within $+\frac{1}{6}\varepsilon s_0$ with strictly positive weights (as in Lemma~\ref{lem:lift}). Because the smooth cost $\lambda(t)\sum w_i\bar{h}_{z(t)}(\beta_i) + \sum d_a(t,\theta)\ell_{\gamma_a}(z(t))$ is continuous in $(t,\theta)$ while $\Psi(t)$ is lower semicontinuous in $t$, compactness of $[a', b'] \times (\mathbb{R}/\mathbb{Z})$ yields a finite open cover $O_1, \dots, O_R$ (each $O_\nu$ connected of $\theta$-diameter $< \frac{1}{2}$, lifting to disjoint translates $O_\nu^{(K)} \subset [a', b'] \times \mathbb{R}$, $K \in \mathbb{Z}$), each carrying one fixed crossing tuple $(w_i^{(\nu)}, \beta_i^{(\nu)})$ and one fixed horizontal frame $\{\gamma_a^{(\nu)}\} \subset S \setminus \alpha$ (shifted by $D_\alpha^K$ on $O_\nu^{(K)}$), such that the smooth velocity
+  \[
+    \lambda(t) := \frac{s_0}{\sum_i w_i^{(\nu)} r_{z(t)}(\beta_i^{(\nu)})}, \qquad
+    U(t) := V_0 - \lambda(t)\sum_i w_i^{(\nu)} V_{z(t)}(\beta_i^{(\nu)}),
+  \]
+  \[
+    \dot\sigma(t) := \lambda(t)\sum_i \frac{w_i^{(\nu)}}{q_i}\mathbf{v}_{z(t)}(\beta_i^{(\nu)}) + \sum_a d_a^{(\nu)}(t,\theta)\,\mathbf{v}_{z(t)}(\gamma_a^{(\nu)})
+  \]
+  (where $d_a^{(\nu)}(t,\theta) > 0$ solve $\sum_a d_a^{(\nu)}\Pi_{\mathcal{P}'}(\mathbf{v}_z(\gamma_a^{(\nu)})) \equiv U(t)$ on $O_\nu^{(K)}$) keeps all exact arclength shears $t_j(\beta_i^{(\nu)}, z(t)) \in (u(t) + \frac{1}{2}\tilde\ell(t), u(t) + 4\tilde\ell(t))$, $\tanh(u(t)/2) \le r_{z(t)}(\beta_i^{(\nu)}) \le \tanh(u(t)/2) + 3\tilde\ell(t)$, and total exterior plus horizontal cost $\le \Psi(t) + \varepsilon s_0$ throughout $O_\nu^{(K)}$. Letting $\lambda_{\mathrm{Leb}} > 0$ be a Lebesgue number of $\{O_1, \dots, O_R\}$ and $M_\theta < \infty$ be the maximum of $|\dot\theta|$ across all $R$ tuples, taking a uniform mesh $\tau_0 < \dots < \tau_M$ of $[a', b']$ with step size $< \lambda_{\mathrm{Leb}}/(4(1 + M_\theta))$ and picking at each $\tau_m$ an index $\nu(m)$ and fixed integer lift $K_m \in \mathbb{Z}$ with $B((\tau_m, \theta(\tau_m)), \lambda_{\mathrm{Leb}}/2) \subset O_{\nu(m)}^{(K_m)}$ keeps $(t, \theta(t)) \in O_{\nu(m)}^{(K_m)}$ smoothly across all of $[\tau_m, \tau_{m+1}]$.
+\end{itemize}
+This constructs a single genuine piecewise-$C^1$ path $\sigma : [a,b] \to \mathcal{U}_{\mathcal{P}'}$ satisfying:
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=2em,itemsep=2pt]
+  \item \emph{Exact tracking:} $\ell_\alpha(\sigma(t)) \equiv \tilde\ell(t)$ and $X(\sigma(t)) \equiv X(t)$ identically on $[a,b]$.
+  \item \emph{Finite-$\varepsilon$ cost bound:} By Lemma~\ref{lem:collar-geom}(1), $2\log\cosh(t_j/2) \le 2\log\cosh(u/2) + 4\tilde\ell$, and~\eqref{eq:primal-upper} (with $C_S^* := C_S'' + C_4 + 4$),
+  \begin{align*}
+    \Len_e(\sigma) &\le \int_a^b \left[\frac{2\log(2/\tilde\ell) + 2\log\cosh(u/2) + C_S^*\tilde\ell}{\tanh(u/2)}|\dot{\tilde\ell}| + 2M_S\left(\frac{1}{\tanh(u/2)} - 1\right)|\dot{\tilde\ell}| \right. \\
+    &\qquad\qquad\qquad \left. + (1 + C_S\tilde\ell)\,\Heff(X; \dot X, |\dot{\tilde\ell}|)\right]dt + \varepsilon\int_a^b |\dot{\tilde\ell}|\,dt + \varepsilon(b - a).
+  \end{align*}
+  \item \emph{Arch twist integral:} For the hyperbolic-cosine profile $u(\tilde\ell) = 2\arcosh(\tilde\ell/\delta) \in [u_{\min}, u_*]$ (noting $u(\tilde\ell) \ge 8\tilde\ell$ throughout), computing $\dot\theta = \tilde\ell^{-2}\wpform^S(\tilde\ell\partial_{\tilde\ell}|_{\theta, X}, \dot\sigma)$ via Lemma~\ref{lem:collar-geom}(2) and Proposition~\ref{prop:bers-pants}~(E2) gives:
+  \begin{itemize}[leftmargin=1.5em]
+    \item main term $\int_{u_{\min}}^{u_*} \frac{u\tanh(u/2) - 2}{2\delta\cosh(u/2)}\,du = \frac{1}{\delta}\big[-\frac{u}{\cosh(u/2)}\big]_{u_{\min}}^{u_*} = -\frac{\log L_0(\ell_*) + 2\log 2}{\ell_*} + \frac{2}{\sqrt{\delta}\cosh(\sqrt{\delta})}$, with $\frac{2}{\sqrt{\delta}} = O(\sqrt{\delta L_{0,\delta}}/\ell_*) = o(1/\ell_*)$;
+    \item angle and radial-speed perturbation errors ($|t_j - u| \le 4\tilde\ell$ and $|r_z^{-1} - \tanh^{-1}(u/2)| \le 3\tilde\ell/\tanh^2(u/2)$) integrating against $|\dot{\tilde\ell}|\,dt = \frac{\delta}{2}\sinh(u/2)\,du$ to $O(\log(1/u_{\min}) + u_*^2) = O(L_{0,\delta}) = o(1/\ell_*)$;
+    \item exterior-length and horizontal-lift errors $\le (C_5 + C_3')(\int \Psi(t)\,dt + \varepsilon(\ell_* + 1)) = O_S(1) = o(1/\ell_*)$.
+  \end{itemize}
+  Hence
+  \begin{equation}\label{eq:arch-twist}
+    \Delta\theta_{\mathrm{arch}} \;=\; -\frac{\log L_0(\ell_*) + 2\log 2}{\ell_*} + o\!\left(\frac{1}{\ell_*}\right).
+  \end{equation}
+\end{enumerate}
+
+We now distinguish two exhaustive subcases.
+\begin{itemize}[leftmargin=2em,itemsep=3pt]
+  \item \emph{Subcase~(a): $\max_t \ell_\alpha(\gamma_\zeta^{\mathrm{mid}}(t)) \ge \ell_*$ along arbitrarily small $\delta \to 0^+$.} Let $k_0 \in \{0, \dots, K_1 - 1\}$ be the first index with $\max \ell_\alpha(\sigma_{k_0}) \ge \ell_*$, and set $t'_{\mathrm{up}} := \inf\{t \in [0,1] : \ell_\alpha(\sigma_{k_0}(t)) = \ell_*\}$ and $q_*^{\mathrm{sub}} := \sigma_{k_0}(t'_{\mathrm{up}})$. Then $\sigma_0 * \dots * \sigma_{k_0 - 1}$ stays in $\{\ell_\alpha < \ell_*\}$ (lifted by Lemma~\ref{lem:lift}), while $\sigma_{k_0}|_{[0, t'_{\mathrm{up}}]}$ lies in $\{\ell_\alpha \le \ell_*\} \cap \mathcal{U}_{\mathcal{P}_{k_0 + 3}}$ with length $< \eta_1$. Apply Step~1's spiral comparison on $\gamma_\zeta^{(1)}$ to obtain $\bar{\ell}(\ell_*) := \max_{[t^*(\ell_*), 1]} \ell_\alpha(\gamma_\zeta^{(1)}) \le \ell_*(1 + o(1))$. Because $D_\alpha^K \in \Mod^+(S)$ fixes $\bar{q} = \gamma(b_1)$ pointwise, applying $D_\alpha^K$ to Stage~3 and to $\sigma_{k_0}|_{[t'_{\mathrm{up}}, 1]} * \dots * \sigma_{K_1 - 1}$ preserves length identically, keeps $D_\alpha^K(\bar{q}')$ within $\bar{d}_e \le 2C_1\zeta \ll \delta^3$ of $\bar{q}'$ (via $\bar{q}$), and shifts the bottom twist discrepancy $\Delta\theta_{\mathrm{bot}}$ in Step~2 by $+K$. Choosing $K \in \mathbb{Z}$ so that $\Delta\theta_{\mathrm{bot}} \in [0, 1)$ (cost $\le \ell_{\min}^2 = O(\delta^2) = o(\ell_*)$), executing Step~2 between $p_* := \gamma_\zeta^{(1)}(t^*(\ell_*))$ and $D_\alpha^K(q_*^{\mathrm{sub}})$, and bridging $D_\alpha^K(\bar{q}') \to \bar{q}'$ at cost $\le 2C_1\zeta$ before continuing along $\gamma_\zeta^{(2)}$ to $q'_0$ yields the Step~3 contradiction.
+
+  \item \emph{Subcase~(b): $\max_t \ell_\alpha(\gamma_\zeta^{\mathrm{mid}}(t)) < \ell_*$ for all small $\delta > 0$ (including $a_1 = b_1$).} Set $t^*(r) := \inf\{t \in [0,1] : \ell_\alpha(\gamma_\zeta^{(1)}(t)) = r\}$ and $t^{**}(r) := \sup\{t \in [0,1] : \ell_\alpha(\gamma_\zeta^{(2)}(t)) = r\}$ for $r \in [\ell_*, \varepsilon_0]$, with $p_* := \gamma_\zeta^{(1)}(t^*(\ell_*)) = (\ell_*, \theta_1; X_1)_{\mathcal{P}_1}$ and $q_* := \gamma_\zeta^{(2)}(t^{**}(\ell_*)) = (\ell_*, \theta_2; X_2)_{\mathcal{P}_2}$.
+\end{itemize}
+
+\smallskip\noindent\textbf{Step~1 (Pointwise-canceled twist ceiling in Subcase~(b)).}
+On $\gamma_\zeta^{(1)} \subset \mathcal{U}_{\mathcal{P}_1}$, define the excess
+\begin{align*}
+  e^*(t) &\;:=\; \|\dot\gamma_\zeta^{(1)}(t)\|_e - \big(2L_0(\ell(t)) + 2 - 2\log 2 - C_S\ell(t)\big)|\dot\ell_\alpha(t)| \\
+  &\qquad - (1 - C_S\ell(t))\,\Heff\big(X(t); \dot X(t), |\dot\ell_\alpha(t)|\big),
+\end{align*}
+which is nonnegative by~\eqref{eq:second-order} (for small $\ell \le \ell_0(S)$) and satisfies $e^*(t) \ge \ell(t)^2\dot\theta_\alpha(t)$ by~\eqref{eq:pos-twist}, and set $S_1^*(r) := \int_{t^*(r)}^1 e^*(t)\,dt \ge 0$. By~\eqref{eq:second-order} (with $(1 - C_S\ell)\Heff$ canceling identically),
+\[
+  S_1^*(r) \;\ge\; r\log L_0(r) + (2\log 2 - 1)r - o(r).
+\]
+For the matching upper bound, apply Step~0.5 on $[t^*(r), 1] \subset [0,1]$ with fixed tolerance $\varepsilon := \delta^2$, $\tilde\ell(t) := \underline{\ell}(t) := \min_{s \in [t^*(r), t]} \ell_\alpha(\gamma_\zeta^{(1)}(s))$ (decreasing from $r$ to $\ell_1 := \underline{\ell}(1) < \zeta$, $|\dot{\underline{\ell}}| \le |\dot\ell_\alpha|$), and $u(\underline{\ell}) := u_{\mathrm{opt}}(\underline{\ell}) = \log(4L_0(\underline{\ell})) \ge 8\underline{\ell}$ to build $\sigma_{\mathrm{spiral}}$ ending at $(\ell_1, \theta_{\mathrm{end}}; X(\bar{p}'))_{\mathcal{P}_1}$ (the $\varepsilon$-error is $\le 2\delta^2 \ll \ell_* \le r$), then close to exact $\bar{p}'$ via Step~0's terminal bridge at cost $\le 10\zeta\log(2/\zeta) \ll r^2$. By Step~0.5(2), Lemma~\ref{lem:elem-collar}(3), and monotonicity of $\Heff$ in $s$,
+\[
+  \Len_e(\sigma_{\mathrm{spiral}}) + 10\zeta\log(2/\zeta) \;\le\; 2r L_0(r) + r\log L_0(r) + 3r + o(r) + \int_{t^*(r)}^1 (1 + C_S\underline{\ell})\,\Heff(X; \dot X, |\dot\ell_\alpha|)\,dt.
+\]
+Put $\bar{\ell}(r) := \max_{[t^*(r), 1]} \ell_\alpha(\gamma_\zeta^{(1)}) \ge r$. Because $\gamma_\zeta^{(1)}|_{[t^*(r), 1]}$ rises from $r$ to $\bar{\ell}(r)$ and then descends to $\ell_1 < \zeta$ (and $\int_0^x 2L_0(\ell)\,d\ell = 2x L_0(x) + 2x$ with $L_0$ decreasing), its radial variation satisfies $\int_{t^*(r)}^1 2L_0(\ell)|\dot\ell_\alpha|\,dt \ge \int_{\ell_1}^r 2L_0(\ell)\,d\ell + 2\int_r^{\bar{\ell}(r)} 2L_0(\ell)\,d\ell \ge 2r L_0(r) + 2r + 4(\bar{\ell}(r) - r)L_0(\bar{\ell}(r)) - o(r)$, while $\int_{t^*(r)}^1 2C_S\ell(t)\Heff\,dt \le 4C_S\bar{\ell}(r)\eta_1 \le 0.05\,\bar{\ell}(r)$ (as $\Len_e(\gamma_\zeta^{(1)}) < \eta_1 \le 1/(100 C_S)$ and $\Heff \le \|\dot\gamma_\zeta^{(1)}\|_e/(1 - C_S\ell)$). Comparing $\gamma_\zeta^{(1)}|_{[t^*(r), 1]}$ with $\sigma_{\mathrm{spiral}}$ via~\eqref{eq:second-order} gives $4(\bar{\ell}(r) - r)L_0(\bar{\ell}(r)) \le r\log L_0(r) + r + 0.05\,\bar{\ell}(r) + o(r)$; since $\bar{\ell}(r) < \ell_0(S) \le 1/10$ implies $4L_0(\bar{\ell}(r)) \ge 4\log(2/\ell_0(S)) > 11$, this first forces $\bar{\ell}(r) \le r\log L_0(r) \to 0$ (so $L_0(\bar{\ell}(r)) \sim L_0(r) \to \infty$) and then forces $\bar{\ell}(r) \le r(1 + o(1))$ (holding identically in Subcase~(a) as well), whence $\int_{t^*(r)}^1 2C_S\ell(t)\Heff\,dt \le 0.05\,r + o(r)$. Therefore
+\[
+  S_1^*(r) \;\le\; r\log L_0(r) + (2\log 2 - 1 + 0.05)r + o(r).
+\]
+Fix small $\eta > 0$ and a geometric mesh $r_k := (1 + \eta)^{-k}\varepsilon_0$ reaching $\ell_*$. On each interval $[t^*(r_{k-1}), t^*(r_k)]$, we have $\ell(t) \ge r_k$ everywhere (even if $\ell(t)$ is non-monotone), so $\int_{t^*(r_{k-1})}^{t^*(r_k)} \dot\theta_\alpha\,dt \le r_k^{-2}(S_1^*(r_{k-1}) - S_1^*(r_k))$ (and identically on $[t^{**}(r_k), t^{**}(r_{k-1})]$ along $\gamma_\zeta^{(2)}$). Summing by parts, letting $\eta \to 0^+$, and using fixed $\theta_{\mathcal{P}_2}(q'_0) - \theta_{\mathcal{P}_1}(p'_0) = O(1)$ independent of $\delta$, the bound on $S_1^*(r)$ gives $-S_1^*(\ell_*)/\ell_*^2 + 2\int_{\ell_*}^{\varepsilon_0} S_1^*(r)r^{-3}\,dr \le (\log L_0(\ell_*) + 2\log 2 - 0.90)/\ell_* + o(1/\ell_*)$ per leg, hence $(2\log L_0(\ell_*) + 4\log 2 - 1.80)/\ell_* + o(1/\ell_*)$ across both legs. On the negative-twist side,~\eqref{eq:neg-twist} gives $-\frac{1}{2}L_0(\ell)\ell^2\dot\theta_\alpha \le e^*(t) + (2 - 2\log 2)|\dot\ell_\alpha|$ with $(1 - C_S\ell)\Heff$ canceling identically; since $\ell \mapsto \ell^2 L_0(\ell)$ is increasing on $(0, \varepsilon_0]$ (so $\ell^2 L_0(\ell) \ge r_k^2 L_0(r_k)$ on $[t^*(r_{k-1}), t^*(r_k)]$) and the total radial variation $V(r) := \int_{t^*(r)}^1 |\dot\ell_\alpha|\,dt$ satisfies $V(r) = O(r)$ (from $\int_{t^*(r)}^1 2L_0(\ell)|\dot\ell_\alpha|\,dt \le 2r L_0(r) + o(r L_0(r))$ and $\bar{\ell}(r) \le r(1 + o(1))$), summing by parts yields $o(1/\ell_*)$ on the upper side as well. Combining both bounds yields
+\begin{equation}\label{eq:twist-ceiling}
+  -\frac{2\log L_0(\ell_*) + 4\log 2 - 1.8}{\ell_*} - o\!\left(\frac{1}{\ell_*}\right)
+  \;\le\; \theta_2 - \theta_1 \;\le\; o\!\left(\frac{1}{\ell_*}\right).
+\end{equation}
+
+\smallskip\noindent\textbf{Step~2 (The complementary-tracking hyperbolic-cosine arch $\sigma_\delta \subset \T(S)$).}
+On $\gamma_\zeta^{(1)}|_{[t^*(\ell_*), 1]}$ and $\gamma_\zeta^{(2)}|_{[0, t^{**}(\ell_*)]}$ (or $\sigma_{k_0}|_{[0, t'_{\mathrm{up}}]}$ in Subcase~(a)),~\eqref{eq:second-order} gives
+\[
+  \Len_e(\text{entry}) + \Len_e(\text{exit})
+  \;\ge\; 4\ell_* L_{0,\delta} + 6\ell_* - o(\ell_*)
+  + \int_{\text{entry}} (1 - C_S\ell)\Heff\,dt + \int_{\text{exit}} (1 - C_S\ell)\Heff\,dt.
+\]
+Build the interior replacement $\sigma_\delta \subset \T(S)$ staying in $\{\ell_\alpha \ge \ell_{\min}\}$ (Figure~\ref{fig:cosh-arch}):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \emph{Stage~1 (Descending arch in $\mathcal{U}_{\mathcal{P}_1}$):} Apply Step~0.5 on $[t^*(\ell_*), 1]$ with fixed tolerance $\varepsilon := \delta^2$, $\tilde\ell_1(t) := \ell_{\min} + \frac{\ell_* - \ell_{\min}}{\ell_* - \underline{\ell}(1)}(\underline{\ell}(t) - \underline{\ell}(1)) \in [\ell_{\min}, \ell_*]$ ($|\dot{\tilde\ell}_1| < |\dot{\underline{\ell}}| \le |\dot\ell_\alpha|$), and $u(\tilde\ell_1) = 2\arcosh(\tilde\ell_1/\delta) \in [u_{\min}, u_*]$, starting at exact $p_*$. Since $2\log(2/\tilde\ell_1) + 2\log\cosh(u/2) = 2L_{0,\delta}$, Step~0.5(1)--(3) gives exact arrival at $(\ell_{\min}, \theta_1 + \Delta\theta_1; X(\bar{p}'))_{\mathcal{P}_1}$ with
+  \begin{gather*}
+    \Len_e(\text{Stage~1}) \;\le\; 2\delta L_{0,\delta}\sinh\!\left(\frac{u_*}{2}\right) + \int_{\text{entry}} (1 + C_S\tilde\ell_1)\Heff\,dt + o(\ell_*), \\
+    \Delta\theta_1 \;=\; -\frac{\log L_0(\ell_*) + 2\log 2}{\ell_*} + o\!\left(\frac{1}{\ell_*}\right).
+  \end{gather*}
+
+  \item \emph{Stage~3 (Ascending arch in $\mathcal{U}_{\mathcal{P}_2}$, or $\mathcal{U}_{\mathcal{P}_{k_0 + 3}}$ in Subcase~(a)):} Define
+  \[
+    \underline{\ell}_2(t) \;:=\; \min_{s \in [t, t^{**}(\ell_*)]} \ell_\alpha\big(\gamma_\zeta^{(2)}(s)\big),
+    \qquad
+    \tilde\ell_2(t) \;:=\; \ell_{\min} + \frac{\ell_* - \ell_{\min}}{\ell_* - \underline{\ell}_2(0)}\big(\underline{\ell}_2(t) - \underline{\ell}_2(0)\big) \;\in\; [\ell_{\min}, \ell_*]
+  \]
+  (replacing $\gamma_\zeta^{(2)}$, $t^{**}(\ell_*)$, $X(\bar{q}')$, and $q_*$ by $\sigma_{k_0}$, $t'_{\mathrm{up}}$, $X(\bar{p}'_{k_0})$, and $q_*^{\mathrm{sub}}$ in Subcase~(a)), and apply Step~0.5 backward from exact terminal point $q_*$ (respectively $q_*^{\mathrm{sub}}$) with $-u(\tilde\ell_2)$ and $\varepsilon := \delta^2$, obtaining a forward left-earthquake path from $(\ell_{\min}, \theta_2 - \Delta\theta_3; X(\bar{q}'))$ (respectively $(\ell_{\min}, \theta_{\mathcal{P}_{k_0+3}}(q_*^{\mathrm{sub}}) - \Delta\theta_3; X(\bar{p}'_{k_0}))$) to exact $q_*$ (respectively $q_*^{\mathrm{sub}}$) with
+  \begin{gather*}
+    \Len_e(\text{Stage~3}) \;\le\; 2\delta L_{0,\delta}\sinh\!\left(\frac{u_*}{2}\right) + \int_{\text{exit}} (1 + C_S\tilde\ell_2)\Heff\,dt + o(\ell_*), \\
+    \Delta\theta_3 \;=\; -\frac{\log L_0(\ell_*) + 2\log 2}{\ell_*} + o\!\left(\frac{1}{\ell_*}\right).
+  \end{gather*}
+
+  \item \emph{Stage~2 (Lifted middle and low-cost bottom left twist at $\ell_{\min}$):} Lift $\gamma_\zeta^{\mathrm{mid}}$ (or $\sigma_0 * \dots * \sigma_{k_0 - 1}$ in Subcase~(a)) to constant height $\ell_\alpha \equiv \ell_{\min}$ by Lemma~\ref{lem:lift} (cost $\le \Len_e(\text{mid}) + C_9(S, L)\ell_*^2$, twist shift $\le C_{10}(S, L, \bar{p}, \bar{q}) = o(1/\ell_*)$). Close the residual twist at height $\ell_{\min}$: in Subcase~(a), $D_\alpha^K$ sets $\Delta\theta_{\mathrm{bot}} \in [0, 1)$ (cost $\le \ell_{\min}^2 = o(\ell_*)$); in Subcase~(b),~\eqref{eq:arch-twist} and~\eqref{eq:twist-ceiling} force
+  \[
+    \Delta\theta_{\mathrm{bot}} \;=\; (\theta_2 - \theta_1) - (\Delta\theta_1 + \Delta\theta_3) + O(1) \;\ge\; +\frac{1.8}{\ell_*} - o\!\left(\frac{1}{\ell_*}\right) \;>\; 0,
+  \]
+  with $\Delta\theta_{\mathrm{bot}} = O(\log L_0(\ell_*)/\ell_*)$---a \emph{left} twist along $\alpha$ of cost $\ell_{\min}^2 \Delta\theta_{\mathrm{bot}} = O(\delta\log L_{0,\delta}/\sqrt{L_{0,\delta}}) = o(\ell_*)$.
+\end{enumerate}
+
+\smallskip\noindent\textbf{Step~3 (Strict shortening contradiction in every codimension).}
+Since both entry and exit legs have length $< \eta_1 \le 1/(100 C_S)$ and $\max(\ell, \tilde\ell) \le \ell_*(1 + o(1))$ on both legs (in both Subcases~(a) and~(b)), subtracting the $\Heff$ integrals leaves at most $8 C_S\ell_*\eta_1 + o(\ell_*) \le 0.08\,\ell_* + o(\ell_*)$. Using $4\delta L_{0,\delta}\sinh(u_*/2) = 4\ell_* L_{0,\delta} - 2\ell_* + o(\ell_*)$ (and in Subcase~(a) choosing the bridge $D_\alpha^K(\bar{q}') \to \bar{q}'$ inside $\T(S)$ of length at most $2C_1\zeta + \delta^{10} = o(\ell_*)$) yields an interior replacement $\widehat{\gamma}_\delta \subset \T(S)$ from $p'_0$ to $q'_0$ satisfying
+\[
+  \Len_e(\widehat{\gamma}_\delta) - \Len_e(\gamma_\zeta)
+  \;\le\; \big(4\ell_* L_{0,\delta} - 2\ell_*\big) - \big(4\ell_* L_{0,\delta} + 6\ell_*\big) + 0.08\,\ell_* + o(\ell_*)
+  \;=\; -7.92\,\ell_* + o(\ell_*) \;<\; 0.
+\]
+Finally, by the triangle inequality along $\gamma(t_1) \to p'_0 \xrightarrow{\widehat{\gamma}_\delta} q'_0 \to \gamma(t_2)$ (adding $2C_1\zeta + 2\delta^{10} = O(\delta^{10}) = o(\ell_*)$),
+\[
+  \bar{d}_e\big(\gamma(t_1), \gamma(t_2)\big) \;\le\; \bar{d}_e\big(\gamma(t_1), \gamma(t_2)\big) - 7.92\,\ell_* + o(\ell_*) \;<\; \bar{d}_e\big(\gamma(t_1), \gamma(t_2)\big)
+\]
+for all sufficiently small $\delta > 0$, contradicting $\bar{d}_e$-minimality of $\gamma$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:convexity}]
+Combine Theorem~\ref{thm:existence}, Theorem~\ref{thm:repulsion}, and Corollary~\ref{cor:interior-reduction}.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+Theorems~\ref{thm:convexity} and~\ref{thm:conv-sym} establish two foundational global properties of Thurston's earthquake metric on every finite-type Teichm\"uller space $\T(S_{g,n})$: geodesic convexity despite metric incompleteness and non-local-compactness of $\partial\overline{\T(S)}$, and uniform moving-basepoint convergence-symmetry on both $\T(S)$ and $\overline{\T(S)}$. Viewed alongside our companion paper~\cite[Theorem~1.1]{Goel2026B}---which proves that the left and right earthquake metrics $d_e$ and $d_e^\#$ are \emph{not} bi-Lipschitz equivalent on any $\T(S_{g,n})$---this reveals a sharp geometric contrast: the bi-Lipschitz route to geodesic convexity noted in the remark following~\cite[Question~1.36]{HOPP2024} fails by an unbounded $\log(2/\varepsilon)$ factor near every pinching stratum, yet the hyperbolic-cosine arch still repels all minimizing geodesics from $\partial\overline{\T(S)}$ by a uniform first-order shortening of at least $7.92\,\ell_*$.
+
+Several natural questions remain open. First, while Theorem~\ref{thm:convexity} guarantees existence of a minimizing $d_e$-geodesic between every pair of points in $\T(S)$, uniqueness and higher regularity of $d_e$-geodesics remain largely open. By~\cite[Corollary~6.2]{HOPP2024}, the unit tangent sphere of $\|\cdot\|_{e,x}$ is strictly convex if and only if $S = S_{1,1}$ or $S = S_{0,4}$ (for higher-complexity surfaces, disjoint curves generate flat faces on the unit sphere, just as for the Thurston metric), and~\cite[Proposition~8.7]{HOPP2024} shows that every earthquake-metric geodesic on $\T(S_{1,1})$ and $\T(S_{0,4})$ is $C^1$; in particular, Theorem~\ref{thm:convexity} automatically yields $C^1$ minimizing geodesics on $S_{1,1}$ and $S_{0,4}$. Motivated by this strict convexity in the one-complex-dimensional cases---and by the analogy with Weil--Petersson geodesics---it is natural to ask whether uniqueness holds there:
+
+\begin{conjecture}\label{conj:uniqueness}
+For $S = S_{1,1}$ and $S = S_{0,4}$, every pair of points $x, y \in \T(S)$ is joined by a unique $d_e$-minimizing geodesic.
+\end{conjecture}
+
+By contrast, for surfaces with $3g - 3 + n \ge 2$, the non-strict convexity of the unit spheres of $\|\cdot\|_e$ and the $\ell^1$-splitting across disjoint pinching curves (Theorem~\ref{thm:collar-split}) strongly suggest that minimizing $d_e$-geodesics are generally non-unique, as in Thurston's stretch metric. Second, it would be interesting to know whether the hyperbolic-cosine arch repulsion mechanism extends to the Finsler symmetrizations $D^{(1)}$ and $D^{(\infty)}$ of $d_e$ highlighted in~\cite[Definitions~10.22 and~10.24]{HOPP2024} and~\cite{SOP2025}---the path metrics of the symmetrized norms $\|v\|^{(1)} := \frac{1}{2}(\|v\|_e + \|-v\|_e)$ and $\|v\|^{(\infty)} := \max(\|v\|_e, \|-v\|_e)$---or to their metric symmetrizations (in contrast to the conformal horocyclic analogue~\cite{MOP2024}, which coincides with the classical Teichm\"uller metric).
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+
+\appendix
+
+\section{Uniform pants comparison and visual-angle damping}\label{app:pants}
+
+In this appendix we give the complete proofs of Proposition~\ref{prop:bers-pants} and Lemma~\ref{lem:collar-geom}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:bers-pants}]
+\emph{Step~1 (Sub-collar truncation and real-analytic core deformation).}
+For $L \in (0, B_1(S)]$, remove the sub-collar $C_*(\gamma)$ of half-width $w_*(L) := \arsinh\big(\frac{1}{2\sinh(L/2)}\big) < w(L)$ (uniform margin $w(L) - w_*(L) \ge w(B_1) - w_*(B_1) > 0$; outer geodesic curvature $\kappa(L) = (1 + 4\sinh^2(L/2))^{-1/2}$ and circumference $L\cosh w_*(L) \ge 1$ are real-analytic in $L^2$ on $[0, B_1^2]$). Every pair of pants not adjacent to $\alpha$ is identical in $z^\circ$ and $X$; each of the $1$ or $2$ pants adjacent to $\alpha$ has Type~I $(\ell, L_2, L_3)$ or Type~II $(\ell, \ell, L_3)$ with $L_2, L_3 \in [0, B_1]$. By reflection symmetry across the three seams, the two seam footpoints on every cuff $\gamma_i \in \mathcal{P}' \setminus \{\alpha\}$ are exact antipodal points, so there is zero Fenchel--Nielsen twist shift as $\ell$ varies. In Type~I, $\cosh d_{23}(\ell) = \frac{\cosh(\ell/2) + \cosh(L_2/2)\cosh(L_3/2)}{\sinh(L_2/2)\sinh(L_3/2)}$ satisfies $(\cosh d_{23}(\ell) - \cosh d_{23}(0))/\cosh d_{23}(0) \le \sinh^2(\ell/4)$ uniformly in $L_2, L_3 \ge 0$, and dividing $e^{d_{23}}$ by $e^{w_*(L_2) + w_*(L_3)}$ cancels $\sinh(L_2/2)\sinh(L_3/2)$ identically:
+\[
+  e^{\Delta_{23}^*(\ell, L_2, L_3)} \;=\;
+  \frac{4\big(A + \sqrt{A^2 - \sinh^2(L_2/2)\sinh^2(L_3/2)}\big)}{\big(1 + \sqrt{1 + 4\sinh^2(L_2/2)}\big)\big(1 + \sqrt{1 + 4\sinh^2(L_3/2)}\big)},
+\]
+where $A := \cosh(\ell/2) + \cosh(L_2/2)\cosh(L_3/2)$.
+Thus every truncated seam length $\Delta_{ij}^* \ge c_*(B_1) > 0$ (and identically in Type~II) is real-analytic in $(\ell^2, L_2^2, L_3^2)$ on the compact cube $[0, \ell_0^2] \times [0, B_1^2]^2$. Consequently, the compact core $K_*(\ell, L_2, L_3) := P \setminus \bigcup C_*(\gamma_i)$ admits a $C^\infty$ family of diffeomorphisms $\psi_{\ell, L_2, L_3} : K_*(0, L_2, L_3) \xrightarrow{\sim} K_*(\ell, L_2, L_3)$ ($\psi_0 = \mathrm{id}$, exact isometry on $\partial C_*(\gamma_2), \partial C_*(\gamma_3)$), extending by $\mathrm{id}$ everywhere else to a global diffeomorphism $\Phi_{\ell, X} : X_* := X \setminus C_*(\alpha) \xrightarrow{\sim} z^\circ_* := z^\circ \setminus C_*(\alpha)$ whose pullback metric $g_\ell := \Phi_{\ell, X}^* g_{z^\circ}$ depends $C^\infty$-smoothly on $(\ell^2, L_2^2, L_3^2)$ on $[0, \ell_0^2] \times [0, B_1^2]^2$.
+
+\smallskip\noindent\emph{Step~2 (Proof of~(E1) and~(E2)).}
+By Taylor's theorem in $s = \ell^2$ on $[0, \ell_0^2] \times [0, B_1^2]^2$, $e^{-2C_3\ell^2} g_X \le g_\ell \le e^{2C_3\ell^2} g_X$ and $|\partial_{\ell^2} g_\ell(v,v)| \le \frac{1}{2}C_3' g_\ell(v,v)$ everywhere on $X_*$. Every geodesic $\beta \subset S \setminus \alpha$ ($\beta \neq \alpha$) stays outside $C(\alpha) \supset C_*(\alpha)$ by the Collar Lemma; comparing $\beta$ with $\Phi_{\ell, X}^{\pm 1}(\beta)$ yields~(E1), and first variation along $\tilde\beta_\ell := \Phi_{\ell, X}^{-1}(\beta_\ell)$ gives $|2\ell^2\partial_{\ell^2}\ell_\beta(z)| \le C_3'\ell^2\ell_\beta(z)$, proving~(E2).
+
+\smallskip\noindent\emph{Step~3 (Curvature-to-angle stability).}
+For $\beta \notin \mathcal{P}'$, $\tilde\beta_\ell$ has $g_X$-geodesic curvature $|\kappa(s)| \le \epsilon := C_\kappa(S)\ell^2$ (vanishing inside every $C_*(\gamma_i)$). Lifting $\beta_0, \tilde\beta_\ell$ to $\mathbb{H}^2$ in Fermi coordinates $(u, r)$ around $\beta_0$ with angle $\phi(s)$ to $\{r = \text{const}\}$, $y(s) := \sinh r(s)$ satisfies the exact linear ODE $y''(s) - y(s) = \kappa(s)\cosh r(s)\cos\phi(s)$, whose bounded Green's-function solution satisfies $|y(s)|, |y'(s)| \le \epsilon/\sqrt{1 - \epsilon^2} \le 2\epsilon$. By Clairaut's relation, at every crossing $p \in \beta \cap \gamma_i$, $|\cos\theta_p(z) - \cos\theta_p(X)| \le 3\epsilon = O_S(\ell^2)$, and $\beta_0, \tilde\beta_\ell$ cross $\partial C_*(\gamma_i)$ uniformly transversely ($\sin\psi_* \ge c_{\mathrm{trans}}(B_1) > 0$), giving angular winding shift $|\Delta\theta_\ell - \Delta\theta_0| = O_S(\ell^2)$ across $C_*(\gamma_i)$ uniformly in $L_i \in (0, B_1]$.
+
+\smallskip\noindent\emph{Step~4 (Local $\Tw(\mathcal{P}' \setminus \{\alpha\})$ twist normalization and Fenchel--Nielsen bounds).}
+Fix $z = (\ell, \theta; X) \in \mathcal{U}_{\mathcal{P}'}(\ell_0)$ and $w_0 \in T_X\T(S \setminus \alpha)$. Put $n_i := \lfloor \tau_i(X)/L_i(X) \rfloor \in \mathbb{Z}$ ($1 \le i \le N' = 3g - 4 + n$) and $g_X := \prod_{i=1}^{N'} D_{\gamma_i}^{-n_i} \in \Tw(\mathcal{P}' \setminus \{\alpha\})$. Set
+\begin{gather*}
+  z' := g_X(z) = (\ell, \theta; X'), \qquad X' := g_X(X), \\
+  w_0' := (dg_X)_X(w_0), \qquad \widehat{w}_0' := (dg_X)_z(\widehat{w}_0) = (0, 0; w_0').
+\end{gather*}
+Because every $\gamma_i \in \mathcal{P}' \setminus \{\alpha\}$ is disjoint from $\alpha$, $g_X$ acts as an exact hyperbolic isometry $z \xrightarrow{\sim} z'$ and $X \xrightarrow{\sim} X'$ preserving $\ell_\alpha$, $\theta_\alpha$, every cuff length $L_i(X') = L_i(X) \in (0, B_1(S)]$, $\|w_0'\|_{\Th, X'}^{\Int} = \|w_0\|_{\Th, X}^{\Int}$, and every inequality in~(E1)--(E3) (via $\beta \mapsto g_X(\beta)$), while normalizing every complementary twist into $\tau_i' := \tau_i(X') = \tau_i(X) - n_i L_i(X) \in [0, L_i)$.
+
+Write $w_0' = \sum_{i=1}^{N'} (\dot L_i'\partial_{L_i} + \dot\tau_i'\partial_{\tau_i})$. First, $\dot L_i' \le L_i\|w_0'\|_{\Th, X'}^{\Int}$, while Kerckhoff's cosine formula and the Collar Lemma give $\|-\mathbf{v}_{\gamma_i}(X')\|_{\Th, X'}^{\Int} \le 1/(2w(L_i))$, so~\eqref{eq:norm-comp} and duality give $-\dot L_i' = \wpform^{S\setminus\alpha}(w_0', -\mathbf{v}_{\gamma_i}(X')) \le \frac{C_2(S)}{2w(L_i)}\|w_0'\|_{\Th, X'}^{\Int}$; hence $|\dot L_i'| \le C_*(S)\|w_0'\|_{\Th, X'}^{\Int}$ uniformly on $(0, B_1(S)]$.
+
+For $\dot\tau_i'$, inside the $1$ or $2$ pairs of pants of $S \setminus \mathcal{P}'$ adjacent to $\gamma_i$, choose minimal-crossing simple closed curves $\eta_i^\pm$ ($q_i \in \{1, 2\}$):
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item \emph{Shear calibration ($q_i = 1$ vs.~$q_i = 2$):} For $q_i = 1$ (one-holed torus), the single arc is the $\mathcal{P}'$-seam with local phase $\phi_i \in \{0, \frac{1}{2}\}$ and $t_\pm = \tau_i' + (m_\pm + \phi_i)L_i$. For $q_i = 2$ (pants $P_1, P_2$), the two arcs are the self-orthogeodesics $\rho_a \subset P_a$ from $\gamma_i$ to itself, whose feet on $\gamma_i$ lie by reflection symmetry at $\pm d_a$ with $\sinh d_a / \sinh(L_i/2 - d_a) = \cosh(L(c_{a,1})/2)/\cosh(L(c_{a,2})/2)$, giving $d_a \in (0, L_i/2)$, $\partial d_a/\partial L_i = \frac{\coth(L_i/2 - d_a)}{2(\coth d_a + \coth(L_i/2 - d_a))} \in (0, \frac{1}{2})$, and exact arclength shears $t_{\pm, 1} = \tau_i' + m_\pm L_i + (d_2 - d_1)$, $t_{\pm, 2} = \tau_i' + m_\pm L_i - (d_2 - d_1)$ (differing by $2|d_2 - d_1| < L_i$, with $|\partial(d_2 - d_1)/\partial L_i| < \frac{1}{2}$). Choosing $m_\pm \in \mathbb{Z}$ so $\min_k t_{+, k} \in [1, 1 + L_i)$ and $\max_k t_{-, k} \in (-1 - L_i, -1]$ places all $q_i$ exact arclength shears in $t_{+, k} \in [1, 1 + 2L_i)$ and $t_{-, k} \in (-1 - 2L_i, -1]$.
+  \item \emph{Length-derivative control and bound on $\dot\tau_i'$:} For $L_i \le \varepsilon_*(B_1) \le \frac{1}{8}$, $|g_{\pm, k} - t_{\pm, k}| \le 2L_i^2$, so $\pm\cos\theta_{\pm, k} = \tanh(|g_{\pm, k}|/2) > 0.45$ and $\ell_{\eta_i^\pm}(X') \le 2q_i w(L_i) + C(B_1)$. For $j \neq i$, $|\partial\ell_{\eta_i^\pm}/\partial L_j| \le 3$; for $\gamma_i$ itself, since $\tau_i' \in [0, L_i)$, each crossing satisfies $|L_i\frac{\partial t_{\pm, k}}{\partial L_i}|_{\tau_i'} - (t_{\pm, k} - \tau_i')| < L_i$, so for $L_i \le \varepsilon_*(B_1) \le \frac{1}{8}$ both signs satisfy $(L_i\frac{\partial t_{\pm, k}}{\partial L_i}|_{\tau_i'})\tanh(t_{\pm, k}/2) - 2 + O_{B_1}(L_i^2) \le (1 + 4L_i)\tanh((1 + 2L_i)/2) - 2 + O_{B_1}(L_i^2) < -1 < 0$, yielding $\partial\ell_{\eta_i^\pm}/\partial L_i|_{\tau_i'} \in [-C(B_1)/L_i, 0]$ (whence $\dot L_i'\partial\ell_{\eta_i^\pm}/\partial L_i|_{\tau_i'} \ge -C(B_1)\|w_0'\|_{\Th, X'}^{\Int}$ for both signs of $\dot L_i'$), while for $L_i \in (\varepsilon_*(B_1), B_1(S)]$ compactness gives $|\partial\ell_{\eta_i^\pm}/\partial L_i|_{\tau_i'}| \le C'(B_1)$. Testing $d\ell_{\eta_i^\pm}(w_0') \le \ell_{\eta_i^\pm}(X')\|w_0'\|_{\Th, X'}^{\Int}$ yields $|\dot\tau_i'| \le C_{**}(S)w(L_i)\|w_0'\|_{\Th, X'}^{\Int}$.
+\end{itemize}
+
+\smallskip\noindent\emph{Step~5 (Proof of~(E3) and one-sided Thurston-norm bootstrap).}
+The case $\beta \in \mathcal{P}' \setminus \{\alpha\}$ is trivial. For $\beta \notin \mathcal{P}'$, work at $(z', w_0')$ (replacing $\beta$ by $g_X(\beta)$):
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item \emph{Twist sum:} By the Collar Lemma ($\sum_i 2w(L_i)i(\beta, \gamma_i) \le \ell_\beta(X')$),
+  \[
+    \sum_i |\dot\tau_i'|\,|\partial_{\tau_i}\ell_\beta(z') - \partial_{\tau_i}\ell_\beta(X')|
+    \;\le\; \sum_i C_{**}w(L_i)\|w_0'\| \cdot O_S(\ell^2) i(\beta, \gamma_i)
+    \;\le\; C_{\mathrm{tw}}(S)\ell^2\ell_\beta(X')\|w_0'\|_{\Th, X'}^{\Int}.
+  \]
+  \item \emph{Length sum:} Varying $L_i$ (holding $\tau_j'$ fixed) via radial scaling on $C_*(\gamma_i)$ and the real-analytic core diffeomorphism on adjacent $K_*$: across $C_*(\gamma_i)$, the exact identity $\cosh(d_{\mathrm{col}}/2) = \cosh w_*(L_i)\cosh(L_i\Delta\theta/2)$ (where $\Delta\theta$ is the normalized angular winding across $C_*(\gamma_i)$ from Step~3, with $\Delta\theta - \tau_i'/L_i$ replacing $\Delta\theta$ in $\partial_{L_i}|_{\tau_i'}$ and $\tau_i'/L_i \in [0,1)$) yields
+  \[
+    \frac{\partial d_{\mathrm{col}}}{\partial L_i}\Big|_{\tau_i'} \;=\; \coth\!\left(\frac{d_{\mathrm{col}}}{2}\right)\left[\left(\Delta\theta - \frac{\tau_i'}{L_i}\right)\tanh\!\left(\frac{L_i\Delta\theta}{2}\right) - \frac{\coth(L_i/2)}{1 + 4\sinh^2(L_i/2)}\right],
+  \]
+  whose $\Delta\theta$-derivative is uniformly bounded by $C_{\mathrm{col}}(B_1)$ for all $L_i \in (0, B_1]$ and $\Delta\theta \in \mathbb{R}$, so $|\Delta\theta_\ell - \Delta\theta_0| = O_S(\ell^2)$ gives $O_S(\ell^2)$ per crossing; on each compact core $K_*$, $\partial_{L_i} = 2L_i\partial_{L_i^2}$ gives $\|\partial_{L_i}(g_\ell - g_X)\|_{C^0(K_*)} = O_S(\ell^2)$ and $\|\partial_{L_i} g_X\|_{C^1(K_*)} = O_S(1)$, contributing $O_S(\ell^2)$ per core unit length. Summing against $|\dot L_i'| \le C_*(S)\|w_0'\|_{\Th, X'}^{\Int}$ proves $|d\ell_\beta(z)(\widehat{w}_0) - d\ell_\beta(X)(w_0)| \le C_3''(S)\ell^2\ell_\beta(X)\|w_0\|_{\Th, X}^{\Int}$.
+\end{itemize}
+Finally, set $M_X := \|w_0\|_{\Th, X}^{\Int}$ and $M_z := \|w_0\|_{\Th, z^\circ}$. For any $\beta \subset S \setminus \alpha$ ($\beta \neq \alpha$), if $d\ell_\beta(z)(\widehat{w}_0) \le 0$ then $d\log\ell_\beta(z)(\widehat{w}_0) \le 0 \le (1 + C_3^*\ell^2)M_X$; if $d\ell_\beta(z)(\widehat{w}_0) > 0$, then $0 < d\ell_\beta(z)(\widehat{w}_0) \le (1 + C_3''\ell^2)\ell_\beta(X)M_X$, and dividing by $\ell_\beta(z) \ge e^{-C_3\ell^2}\ell_\beta(X)$ gives $d\log\ell_\beta(z)(\widehat{w}_0) \le e^{C_3\ell^2}(1 + C_3''\ell^2)M_X \le (1 + C_3^*\ell^2)M_X$ (using $e^x(1 + y) \le 1 + 2(x+y)$ for $x, y \ge 0$, $x + y \le \frac{1}{4}$), yielding $M_z \le (1 + C_3^*\ell^2)M_X$. Conversely (trivial if $M_X = 0$), for every $\beta \subset S \setminus \alpha$ with $d\ell_\beta(X)(w_0) > 0$, $0 < d\ell_\beta(X)(w_0) \le \ell_\beta(z)M_z + C_3''\ell^2\ell_\beta(X)M_X$; dividing by $\ell_\beta(X)$ via~(E1) and taking $\sup_\beta$ gives $(1 - C_3''\ell^2)M_X \le e^{C_3\ell^2}M_z$, hence $M_X \le (1 + 2C_3^*\ell^2)M_z$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:collar-geom}]
+\emph{Part~1 (Multiplicative arc bounds and exact quadrilateral inversion).}
+In Case~A of Lemma~\ref{lem:simple-arc}, $\widetilde{h}_z(\rho) = F_A(\ell, L_z) := \log(A + \sqrt{A^2 - \sinh^4(\ell/2)})$ ($A = \cosh(L/2) + \cosh^2(\ell/2) \ge 2$) satisfies $0 \le \partial_L F_A \le \frac{1}{2}$ and $0 \le \partial_\ell F_A \le \ell$; in Case~B, $\widetilde{h}_z(\rho) = F_B(\ell, L_1^z, L_2^z) := 2\log(\sqrt{Q} + \sqrt{Q + \sinh^2(\ell/2)})$ satisfies $0 \le \partial_{L_1} F_B + \partial_{L_2} F_B < 1$ and $0 \le \partial_\ell F_B \le 2\ell$. Applying Proposition~\ref{prop:bers-pants}~(E1)--(E2) directly yields both multiplicative bounds (using $h_X(\rho) > \max(L_X/2, 2\log 2)$ in Case~A and $> \max(L_1^X, L_2^X, 4\log 2)$ in Case~B).
+
+Cut $\beta$ along $\alpha$ into arcs $\beta_1, \dots, \beta_q$; at each crossing $p_k \in \beta \cap \alpha$, the signed displacements $s_{\mathrm{in}(k)}^+ := \dist_{\tilde\alpha}^{\mathrm{signed}}(F_k^-, P_k)$ and $s_{\mathrm{out}(k)}^- := \dist_{\tilde\alpha}^{\mathrm{signed}}(P_k, F_k^+)$ satisfy $s_{\mathrm{in}(k)}^+ + s_{\mathrm{out}(k)}^- = t_k(\beta)$ identically. For any arc $\beta_j$ with perpendicular length $d_j := d_\perp(\rho_j) = 2\log(1/\sinh(\ell/2)) + \widetilde{h}_z(\rho_j)$ ($e^{-d_j} = \sinh^2(\ell/2)e^{-\widetilde{h}_z(\rho_j)} < 0.07\,\ell^2$ and $\cosh d_j > 800$ for $\ell \le 1/10$) and arbitrary endpoint shifts $x, y \in \mathbb{R}$, set $t := \tanh x\tanh y \in (-1, 1)$ and $q_0 := \sech x\sech y \in (0, 1]$ ($|t| \le 1 - q_0$ by AM--GM). In $\mathbb{R}^{2,1}$, $\cosh\ell_j = (\cosh d_j - t)\cosh x\cosh y$ and the crossing angle $\theta$ at the $x$-end satisfies $\cos\theta = A(x,y)B(x,y)$ where $A(x,y) := \frac{\tanh x - \tanh y/\cosh d_j}{1 - \tanh x\tanh y/\cosh d_j}$ ($|A| < 1$) and $B(x,y) := \coth\ell_j$:
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2em,itemsep=2pt]
+  \item Since $|A(x,y) - \tanh x| = \frac{|\tanh y|}{\cosh d_j - t}\sech^2 x < \frac{1}{\cosh d_j - 1}\sech^2 x$ and $0 < B(x,y) - 1 = \frac{2}{e^{2\ell_j} - 1} < \sech^2\ell_j \le \frac{1}{(\cosh d_j - 1)^2}\sech^2 x$, we have $|\cos\theta - \tanh x| < 3e^{-d_j}\sech^2 x$ for all $x, y \in \mathbb{R}$. Putting $x_0 := g/2 = \artanh(\cos\theta)$ and $\varepsilon_d := 3e^{-d_j} < 0.0021$, $\sinh(x_0 - x) = \cosh x_0\cosh x(\tanh x_0 - \tanh x)$ and $\cosh x_0/\cosh x \le e^{|x_0 - x|}$ give $\frac{1}{2}(1 - e^{-2|x_0 - x|}) < \varepsilon_d \implies |x_0 - x| < -\frac{1}{2}\log(1 - 2\varepsilon_d) < 4e^{-d_j} < \ell^2$. Applying this to both ends meeting at $p_k$ and adding via $s_{\mathrm{in}(k)}^+ + s_{\mathrm{out}(k)}^- = t_k(\beta)$ yields $|g_k(\beta) - t_k(\beta)| < 4e^{-d_\perp(\rho_{\mathrm{in}(k)})} + 4e^{-d_\perp(\rho_{\mathrm{out}(k)})} < 2\ell^2$, whence $|\cos\theta_k - \tanh(t_k/2)| < 2\ell^2\sech^2(t_k/2)$ and $|\ell_j - (d_j + \log\cosh x + \log\cosh y)| \le 2\ell^2$.
+  \item Exact differentiation $d\ell_j = c_j\,d(d_j) - \cos\theta_j^-\,ds_j^- + \cos\theta_j^+\,ds_j^+$ with $c_j := \frac{\sinh d_j\cosh x\cosh y}{\sinh\ell_j}$ obeys $c_j^2 = \frac{\sinh^2 d_j}{(\cosh d_j - t)^2 - q_0^2}$. Since $|t| \le 1 - q_0$ and $q_0 > 0$, $(\cosh d_j - 1)^2 < (\cosh d_j - t)^2 - q_0^2 < (\cosh d_j + 1)^2$, giving $\tanh(d_j/2) < c_j < \coth(d_j/2)$ identically for all $x, y \in \mathbb{R}$ and $d_j > 0$, whence $|c_j - 1| < 2/(e^{d_j} - 1) < \ell^2 e^{-\widetilde{h}_z(\rho_j)} \le \ell^2$.
+\end{enumerate}
+Pairing $s_{\mathrm{in}(k)}^+ + s_{\mathrm{out}(k)}^- = t_k(\beta)$ at each crossing $p_k$ yields~(1) and both derivative formulas of~(2).
+
+\smallskip\noindent\emph{Part~2 (Visual-angle damping).}
+Apply the local normalization $g_X \in \Tw(\mathcal{P}' \setminus \{\alpha\})$ from Proposition~\ref{prop:bers-pants} Step~4 to replace $(z, X, w_0, \rho)$ by $(z', X', w_0', g_X(\rho))$ with $\tau_i' \in [0, L_i)$ for all $i = 1, \dots, N'$. Because every $\gamma_i \in \mathcal{P}' \setminus \{\alpha\}$ is disjoint from $\alpha$, $g_X$ fixes $O_\pm \in \alpha_\pm$ pointwise and preserves $\phi_z(\rho^\pm)$, $d_X\phi_z(\rho^\pm)(w_0)$, and $\ell\partial_\ell|_{\theta, X}\phi_z(\rho^\pm)$ identically. Center the lift of $g_X(\rho)$ in $\mathbb{H}^2$ as in Appendix~\ref{app:footpoint}~(Item~1), with $\tilde\alpha_+ = \{|z| = R\}$ ($R = e^{w_*(\ell)}$) and $\tilde\rho$ running downward along $i\mathbb{R}_{>0}$ from $p_0 = iR$ through $i \in \partial C_*(\tilde\alpha_+)$ to $p_1 = ir' \in \tilde\alpha_\pm$; by the finite-boundary footpoint identity $|\delta\phi_z(\rho^+)| \le |\delta u_- + \delta u_+|$ and exact $(a_m + b_m)x$ cancellation at $\pm r'$ (Appendix~\ref{app:footpoint}, Items~1--2), every crossing shift along $\tilde\rho$ is controlled uniformly by the vertical-ray bound at $x_0 = 0$ (exact as $r' \to 0$). Follow $\tilde\rho$ through its sequence of lifted cuff crossings $\tilde\gamma_{i_k}$ (entry distance $t_k \ge (k-1)\Delta_0(S)$ where $\Delta_0(S) := 2w_*(B_1) + c_*(B_1) > 0$, cuff crossing distance $s_k > t_k$, height $y_k = e^{-s_k}$, crossing angle $\psi_k$, and crossing shear $u_k := 2\artanh(\cos\psi_k)$):
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2em,itemsep=2pt]
+  \item \emph{Collar twist $\dot\tau_{i_k}'$ at $\tilde\gamma_{i_k}$ (endpoints $a_k < b_k$, radius $R_k$):} The unit-speed translation field $X_{a_k, b_k}(x) = (x - a_k)(b_k - x)/(b_k - a_k)$ evaluates at $x_0$ (using $(x_0 - a_k)(b_k - x_0) = y_k^2 = y_k R_k\sin\psi_k$) to $\frac{1}{2}e^{-s_k}\sin\psi_k$. Since $e^{-s_k} \le C(B_1)L_{i_k}e^{-t_k}$ and $|\dot\tau_{i_k}'| \le C_{**}w(L_{i_k})\|w_0'\|$, each crossing shifts $x_0$ by $\le \kappa_1(S)e^{-t_k}\|w_0'\|$.
+  \item \emph{Collar length $\dot L_{i_k}'$ across $C_*(\tilde\gamma_{i_k})$:} Here the perpendicular shift rate obeys $|2w_*'(L_{i_k})\dot L_{i_k}'| \le (C(B_1)/L_{i_k})|\dot L_{i_k}'|$; multiplying by its seam-to-crossing Killing amplification $\cosh(u_k/2)$ and $y_k = e^{-s_k} \le C(B_1)L_{i_k}e^{-t_k}\sech(u_k/2)$ cancels both $L_{i_k}$ and $\cosh(u_k/2)$ identically, contributing at most $\kappa_2(S)e^{-t_k}\|w_0'\|$. Across the symmetric sub-collar $C_*(\tilde\gamma_{i_k})$ of half-width $w_*(L_{i_k})$, the exact collar arclength shift $s_{\mathrm{col}}$ between entry and exit on $\partial C_*(\tilde\gamma_{i_k})$ obeys
+  \[
+    \sinh(|s_{\mathrm{col}}|/2) \;=\; \tanh\big(w_*(L_{i_k})\big)\sinh(|u_k|/2)
+  \]
+  (with sign matching $\cot\psi_k$), hence the closed bound $|s_{\mathrm{col}}| \le |u_k|$ for all $L_{i_k} \in (0, B_1(S)]$ and all $u_k \in \mathbb{R}$ (strict for $u_k \neq 0$, equality $0 = 0$ at $u_k = 0$). Writing $s_{\mathrm{col}} = \tau_{i_k}' + (m_k + \varphi_k)L_{i_k}$ with $\tau_{i_k}' \in [0, L_{i_k})$ and local seam phase $\varphi_k \in [0, 1)$, the winding shift satisfies
+  \[
+    |m_k\dot L_{i_k}'| \cdot \frac{1}{2}e^{-s_k}\sin\psi_k
+    \;\le\; \frac{|u_k| + 2L_{i_k}}{L_{i_k}}|\dot L_{i_k}'| \cdot C(B_1)L_{i_k}e^{-t_k}\sech^2\!\left(\frac{u_k}{2}\right)
+    \;\le\; \kappa_3(S)e^{-t_k}\|w_0'\|,
+  \]
+  valid including at $u_k = 0$ and canceling both $1/L_{i_k}$ and $|u_k|$ uniformly.
+  \item \emph{Compact cores $K_*(P_k)$:} The relative frame speed at distance $t_k$ is $O_S(1)\|w_0'\|$ under $\widehat{w}_0'$ and $O_S(\ell^2)$ under $\ell\partial_\ell|_{\theta, X'}$, shifting the visual endpoint at distance $t_k$ by $O_S(e^{-t_k})\|w_0'\|$ and $O_S(\ell^2 e^{-t_k})$, respectively.
+\end{enumerate}
+Summing the geometric series $\sum_{k \ge 1} e^{-(k-1)\Delta_0(S)} < \infty$ proves both footpoint derivative bounds uniformly.
+\end{proof}
+
+\section{Finite-boundary footpoint variation and sub-collar crossing counts}\label{app:footpoint}
+
+We complete the proof of Lemma~\ref{lem:lift} (Step~2: direct earthquake-norm twist bound).
+
+\begin{proof}[Proof of Lemma~\ref{lem:lift} (Step~2)]
+Track the single global real-valued coordinate $\theta_{\mathcal{P}_0}$ along all of $\widetilde{\sigma}$. For every $z \in \mathcal{U}_{\mathcal{P}_r}(\ell_{\min})$ and every simple closed geodesic $\beta \subset S \setminus \alpha$,
+\[
+  \dot\theta_{\mathcal{P}_0}(\mathbf{v}_z(\beta)) \;=\; \dot\theta_{\mathcal{P}_r}(\mathbf{v}_z(\beta)) + d\phi_{\mathrm{rel}}^+(\mathbf{v}_z(\beta)) - d\phi_{\mathrm{rel}}^-(\mathbf{v}_z(\beta)),
+\]
+where $\phi_{\mathrm{rel}}^\pm := \phi_z(\rho_{\mathcal{P}_0}^\pm) - \phi_z(\rho_{\mathcal{P}_r}^\pm)$ is the relative normalized coordinate on $\alpha_\pm$ between the orthogeodesic seam footpoints of $\mathcal{P}_0$ and $\mathcal{P}_r$. By Proposition~\ref{prop:bers-pants}~(E2), $|\dot\theta_{\mathcal{P}_r}(\mathbf{v}_z(\beta))| = \ell_{\min}^{-2}|\ell_\alpha\partial_{\ell_\alpha}|_{\theta_{\mathcal{P}_r}, X_r}\ell_\beta| \le C_3'(S)\ell_\beta(z)$.
+
+To prove $|d\phi_z(\rho^\pm)(\mathbf{v}_z(\beta))| \le C_{\mathrm{tw}}'(S)\ell_\beta(z)$ for every essential simple orthogeodesic arc $\rho \subset z^\circ$ joining $\alpha_+$ to a boundary cuff or puncture $\gamma'$ (working in a common source frame holding $\tilde\alpha_+$ fixed for both $\rho = \rho_{\mathcal{P}_0}^\pm$ and $\rho = \rho_{\mathcal{P}_r}^\pm$ before taking their difference $\phi_{\mathrm{rel}}^\pm$, yielding $|d\phi_{\mathrm{rel}}^\pm(\mathbf{v}_z(\beta))| \le 2C_{\mathrm{tw}}'(S)\ell_\beta(z)$), lift $z^\circ$ to $\mathbb{H}^2$ with $\tilde\alpha_+ = \{|z| = R\}$ ($R := e^{w_*(\ell)} = \frac{2}{\ell}(1 + O(\ell^2))$, so $\partial C_*(\tilde\alpha_+)$ passes horizontally through $i$) and $\tilde\rho$ running downward along $i\mathbb{R}_{>0}$ from $p_0 = iR \in \tilde\alpha_+$ through $i \in \partial C_*(\tilde\alpha_+)$ to $p_1 = i r' \in \tilde\gamma' = \{|z| = r'\}$, where $D := d_\perp(\rho) = \log(R/r') > w_*(\ell)$ and $s_{\mathrm{end}}^* := \log(1/r') = D - w_*(\ell) > 0$ (the cusp case follows directly as $r' \to 0$, $D = s_{\mathrm{end}}^* = \infty$).
+
+\smallskip\noindent\emph{1. Exact finite-boundary footpoint identity.}
+Holding $\tilde\alpha_+ = \{|z| = R\}$ fixed, let $\tilde\gamma'$ deform infinitesimally to endpoints $(u_-, u_+) = (-r' + \delta u_-, r' + \delta u_+)$ (center $m = (u_- + u_+)/2$, radius $a = (u_+ - u_-)/2$). The common perpendicular (center $c \in \mathbb{R}$, radius $\rho_0$) satisfies $c^2 = R^2 + \rho_0^2$ and $(c - m)^2 = a^2 + \rho_0^2$, so $c = (R^2 - a^2 + m^2)/(2m)$, meeting $\{|z| = R\}$ at $x_{\mathrm{int}} = R^2/c = 2R^2 m / (R^2 - a^2 + m^2)$. Differentiating at $m = 0, a = r'$ gives $\delta s_{p_0} = \delta x_{\mathrm{int}}/R = (\delta u_- + \delta u_+)/(R(1 - e^{-2D}))$ and hence
+\[
+  \delta\phi_z(\rho^+) \;=\; \frac{\delta s_{p_0}}{\ell} \;=\; \frac{1 + O(\ell^2)}{2(1 - e^{-2D})}(\delta u_- + \delta u_+),
+  \qquad\text{so}\quad |\delta\phi_z(\rho^+)| \;\le\; |\delta u_- + \delta u_+|
+\]
+(since $1 - e^{-2D} \ge 3/4$).
+
+\smallskip\noindent\emph{2. Exact telescoping evaluation under $\mathbf{v}_z(\beta)$.}
+Let $\mathbf{V}_m(x) = \pm\frac{(x - a_m)(b_m - x)}{b_m - a_m}$ be the unit-speed Killing field of any lift $\tilde\beta_m$ of $\beta$ acting on its moving side, and let $I_m(q) \in \{0, 1\}$ denote the moving-side indicator ($0$ on the side of $\tilde\beta_m$ containing $\tilde\alpha_+$, $1$ on the opposite side). Define the incoming-seam indicator $I_m(p_1^-) := \lim_{y \downarrow r'} I_m(iy) = \mathbf{1}_{\tilde\rho^\circ}(m) \in \{0, 1\}$ on the open seam $\tilde\rho^\circ := \tilde\rho \setminus \{p_0, p_1\}$ (so $I_m(p_1^-) = 0$ whenever $p_1 \in \tilde\beta_m$, since $\tilde\beta_m$ is disjoint from $\tilde\alpha_+$ and hence avoids $\tilde\rho^\circ$) and the outgoing endpoint jumps $\Delta_\pm(m) := I_m(\pm r') - I_m(p_1^-) \in \{-1, 0, +1\}$. The exact moving-side contribution of every lift $\tilde\beta_m$ to $\delta u_- + \delta u_+$ telescopes identically to
+\[
+  \delta u_-(m) + \delta u_+(m) \;=\; I_m(p_1^-)\,\big(\mathbf{V}_m(-r') + \mathbf{V}_m(+r')\big) + \Delta_+(m)\,\mathbf{V}_m(+r') + \Delta_-(m)\,\mathbf{V}_m(-r').
+\]
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item \emph{Seam term ($I_m(p_1^-) = 1 \iff \tilde\beta_m \cap \tilde\rho^\circ$ at $i y_m = i e^{-s_m^*}$, $0 < s_m^* < s_{\mathrm{end}}^*$, angle $\psi_m$):} Regardless of whether $\tilde\beta_m$ also meets $\tilde\gamma'_\pm$, $-a_m b_m = y_m^2 > (r')^2$ and $b_m - a_m = 2y_m/\sin\psi_m$, so $(a_m + b_m)x$ cancels identically at $x = \pm r'$: $|\mathbf{V}_m(-r') + \mathbf{V}_m(+r')| = \frac{y_m^2 - (r')^2}{y_m}\sin\psi_m < e^{-s_m^*}\sin\psi_m$.
+  \item \emph{Target-half terms ($\Delta_\pm(m) \neq 0 \implies \tilde\beta_m \cap \tilde\gamma'_\pm$ at distance $d_m \ge 0$ from $p_1$ and angle $\psi_m$, with $|\Delta_\pm(m)| = 1$; for a corner lift $p_1 \in \tilde\beta_m$, strictly the unique outgoing half-ray entering the moving side has $\Delta_\pm(m) = +1$ at $d_m = 0$ while the other has $\Delta_\mp(m) = 0$; vacuous if $\gamma'$ is a puncture, $\gamma' = \alpha_\pm$, or $\beta = \gamma'$):} Pulling back by $T(z) := \frac{z + r'}{r' - z}$ ($\tilde\gamma' \mapsto i\mathbb{R}_{>0}$, $p_1 \mapsto i$, $+r' \mapsto \infty$, $dz/dw = 2r'/(w+1)^2$, $B_m - A_m = 2e^{d_m}/\sin\psi_m$) gives $|\mathbf{V}_m(+r')| = \lim_{w\to\infty}\frac{w^2 + O(w)}{B_m - A_m}\frac{2r'}{(w+1)^2} = r' e^{-d_m}\sin\psi_m = e^{-(s_{\mathrm{end}}^* + d_m)}\sin\psi_m$ on $\tilde\gamma'_+$, and symmetrically $|\mathbf{V}_m(-r')| = e^{-(s_{\mathrm{end}}^* + d_m)}\sin\psi_m$ on $\tilde\gamma'_-$.
+\end{itemize}
+By the triangle inequality,
+\[
+  |\delta\phi_z(\rho^+)| \;\le\; \sum_{\tilde\beta_m \cap \tilde\rho} e^{-s_m^*}\sin\psi_m
+  + \sum_{\tilde\beta_m \cap \tilde\gamma'_+} e^{-(s_{\mathrm{end}}^* + d_m)}\sin\psi_m
+  + \sum_{\tilde\beta_m \cap \tilde\gamma'_-} e^{-(s_{\mathrm{end}}^* + d_m)}\sin\psi_m.
+\]
+
+\smallskip\noindent\emph{3. Uniform core and sub-collar counting bounds.}
+For any geodesic ray $\tilde\eta(s)$ ($s \ge 0$) in $z^\circ$ (applied to $\tilde\rho$ and $\tilde\gamma'_\pm$):
+\begin{enumerate}[label=\textnormal{(\Alph*)},leftmargin=2em,itemsep=2pt]
+  \item \emph{Compact cores $\bigcup_P K_*(P)$:} Partition $\tilde\eta([0, \infty))$ into unit-arclength intervals $I_n = \tilde\eta([n, n+1])$ ($n \ge 0$). Every point of $\bigcup_P K_*(P)$ has injectivity radius $\ge r_0(B_1) := \min(\frac{1}{2}, w(B_1) - w_*(B_1)) > 0$; subdividing $I_n \cap \bigcup_P K_*(P)$ into $\lceil 2/r_0 \rceil$ subarcs of length $\le r_0/2$ (each inside an embedded $r_0$-ball where consecutive crossings of $\beta$ are separated along $\beta$ by $\ge r_0/2$, and any $\beta$ meeting $\bigcup_P K_*(P)$ satisfies $\ell_\beta(z) \ge 2w_1(S)$) yields $\le C_{\mathrm{core}}(B_1)\ell_\beta(z)$ crossings in $I_n$, summing over $n \ge 0$ to $\le 2C_{\mathrm{core}}(B_1)\ell_\beta(z)$.
+  \item \emph{Lifted sub-collars $C_*(\tilde\gamma_{i_k})$ of $\mathcal{P}_r$ ($k \ge 1$, cuff length $L := L_{i_k} \in (0, B_1]$):} By strict convexity and mutual separation $\ge \Delta_*(B_1) := 2(w(B_1) - w_*(B_1)) > 0$, $\tilde\eta$ meets each $C_*(\tilde\gamma_{i_k})$ in a single segment $B_k$ with entry time $t_k \ge (k-1)\Delta_*(B_1)$. If $\beta = \gamma_{i_k}$, $B_k$ crosses $\tilde\gamma_{i_k}$ at most once at $s_m \ge t_k + w_*(L)$, contributing $e^{-s_m} \le K_0(B_1)e^{-t_k}L = K_0(B_1)e^{-t_k}\ell_\beta(z)$. If $\beta \neq \gamma_{i_k}$, $\beta \cap C_*(\gamma_{i_k})$ splits into $M \le \ell_\beta(z)/\Delta_*(B_1)$ simple geodesic arcs $\beta_1, \dots, \beta_M$. Partition $C_*(\tilde\gamma_{i_k})$ into the bottom core $A_{\mathrm{core}} := \{|r| \le 2\}$ and outer shells $A_n := \{|r| \in [r_n, r_n + 1]\}$ with $r_n := w_*(L) - n - 1 \ge 1$ ($0 \le n \le \lfloor w_*(L) \rfloor - 2$; vacuous if $w_*(L) \le 2$):
+  \begin{itemize}[leftmargin=1.5em]
+    \item \emph{Outer shells ($r_n \ge 1$):} Along each of the at most $2$ monotone branches of $B_k \cap A_n$, either $B_k$ is non-crossing ($\sinh r(s) = \sinh r_{\min}\cosh(s - s_{\min})$, giving $\cosh(\Delta s) \le \frac{\sinh(r_n + 1)}{\sinh r_n} \le 2\cosh 1 \implies \Delta s \le \arcosh(2\cosh 1) < 1.80 < 2$) or $B_k$ crosses $\tilde\gamma_{i_k}$ ($\sinh r(s) = \sin\theta_\rho\sinh(s - s_0)$, giving $e^{\Delta s} < 2\cosh 1 < e^2 \implies \Delta s < 2$). Hence $B_k \cap A_n$ projects orthogonally onto at most $2$ intervals in $\tilde\gamma_{i_k}$ each of length $\le 2/\cosh r_n$, while $\widetilde{\beta_a} \cap A_n$ (length $\ell_{a,n}$) projects onto at most $2$ intervals of total length $\le \ell_{a,n}/\cosh r_n$. Thus at most $4 + (8 + 2\ell_{a,n})/(L\cosh r_n)$ deck translates $T^m(\widetilde{\beta_a})$ hit $B_k \cap A_n$, each with $s_m - t_k \ge w_*(L) - (r_n + 1) = n$ and $e^{r_n - w_*(L)} \asymp L\cosh r_n$ (as $e^{-w_*(L)} \asymp L$), giving $e^{-s_m} \le K_2(B_1)e^{-t_k}\min(e^{-n}, L\cosh r_n)$.
+    \item \emph{Bottom core $A_{\mathrm{core}} = \{|r| \le 2\}$:} Subdivide $B_k \cap A_{\mathrm{core}}$ into unit-arclength segments $J_\nu$ ($\nu \ge \nu_0$, $t_k + \nu_0 \ge t_k + w_*(L) - 2$, so $e^{-s_m} \le e^2 K_0(B_1)e^{-t_k}L e^{-(\nu - \nu_0)}$). Each $J_\nu$ meets at most $2 + (1 + \ell_{a,\mathrm{core}})/L$ translates of $\widetilde{\beta_a}$; multiplying by $e^{-s_m}$ and summing over $\nu \ge \nu_0$ cancels $L$ identically and gives $\le 2e^2 K_0(B_1)e^{-t_k}(2B_1 + 1 + \ell_{a,\mathrm{core}})$.
+  \end{itemize}
+  Since each arc $\beta_a$ meets at most $2 + \frac{1}{2}\ell(\beta_a)$ outer shells, summing over $n$, $A_{\mathrm{core}}$, $a = 1, \dots, M$, and $k \ge 1$ bounds the seam sum on $\tilde\rho$ by $O_S(1)\ell_\beta(z)$.
+  \item \emph{Target-half sums along $\tilde\gamma'_+, \tilde\gamma'_-$ with prefactor $e^{-s_{\mathrm{end}}^*}$:} If $\gamma' \in \mathcal{P}_r \setminus \{\alpha\}$ (length $L \in (0, B_1]$), then $s_{\mathrm{end}}^* \ge w_*(L) \implies e^{-s_{\mathrm{end}}^*} \le K_0(B_1)L$; subdividing both rays $\tilde\gamma'_+, \tilde\gamma'_-$ into unit segments $J_\nu$ ($\nu \ge 0$, each meeting $\beta$ at most $i(\beta, \gamma')(1/L + 1)$ times) cancels $L$ identically and sums to $\le 4K_0(B_1)(1 + B_1)i(\beta, \gamma') \le \frac{2K_0(B_1)(1 + B_1)}{w(B_1)}\ell_\beta(z)$. If $\gamma' \notin \mathcal{P}_r$, compact-core crossings obey~(A) via $e^{-(s_{\mathrm{end}}^* + d_m)} \le e^{-d_m}$; if $p_1$ lies inside an initial lifted sub-collar $C_*(\tilde\gamma_{i_0})$ of $\mathcal{P}_r$ (entered by $\tilde\rho$ at distance $t_0 \ge 0$), then $s_{\mathrm{end}}^* + d \ge t_0 + w_*(L_0) - |r(q)|$ throughout $\tilde\gamma'_\pm \cap C_*(\tilde\gamma_{i_0})$, obeying~(B) identically, while all subsequent lifted sub-collars entered after exiting $C_*(\tilde\gamma_{i_0})$ obey~(B) with $e^{-(s_{\mathrm{end}}^* + d_m)} \le e^{-d_m}$.
+\end{enumerate}
+
+Combining the seam and target-half sums yields $|d\phi_z(\rho^\pm)(\mathbf{v}_z(\beta))| \le C_{\mathrm{tw}}'(S)\ell_\beta(z)$ for both $\rho_{\mathcal{P}_0}^\pm$ and $\rho_{\mathcal{P}_r}^\pm$ in their common source frame, so $|\dot\theta_{\mathcal{P}_0}(\mathbf{v}_z(\beta))| \le (C_3'(S) + 4C_{\mathrm{tw}}'(S))\ell_\beta(z)$ uniformly. Because $\dot{\widetilde{\sigma}}(t)$ is everywhere a finite nonnegative combination $\sum c_a\mathbf{v}_z(\gamma_a)$ with $\sum c_a\ell_{\gamma_a}(z) \le \|\dot{\widetilde{\sigma}}(t)\|_e + \varepsilon$, integrating gives $|\theta_{\mathcal{P}_0}(\widetilde{\sigma}(1)) - \theta_{\mathcal{P}_0}(\widetilde{\sigma}(0))| \le C_S'''\,\Len_e(\widetilde{\sigma}) = O_{S, L}(1)$. Finally, at $\widetilde{\sigma}(1)$ (where $X(\widetilde{\sigma}(1)) \to \bar{q}$ in $\bar{d}_{\WP}$ and $\ell_{\min} \to 0$), the $D_\alpha$-invariant coordinate difference $\theta_{\mathcal{P}_{\mathrm{end}}} - \theta_{\mathcal{P}_0}$ stays uniformly bounded by $C(\bar{p}, \bar{q})$ independently of $\delta$ (even if $\bar{q}$ pinches disjoint curves $\alpha_2 \in \sigma(\bar{q}) \setminus \{\alpha\}$, since $\alpha_2$ is simple and disjoint from $\alpha$, so each lift $\tilde\alpha_2$ projects orthogonally onto $\tilde\alpha_\pm$ in an open interval of length $< \ell_\alpha$ avoiding its endpoints; hence the continuous real-valued lift $\phi_z(\rho^\pm)$ cannot wind around $\alpha$ under $D_{\alpha_2}^k$ and stays trapped within normalized diameter $< 1$). Combining completes the proof of Lemma~\ref{lem:lift}.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{Abikoff1977}
+W.~Abikoff, \emph{Degenerating families of Riemann surfaces}, Ann.\ of Math.\ (2) \textbf{105} (1977), no.~1, 29--44.
+
+\bibitem{BarbotFillastre2020}
+T.~Barbot and F.~Fillastre, \emph{Quasi-Fuchsian co-Minkowski manifolds}, in \emph{In the Tradition of Thurston} (K.~Ohshika and A.~Papadopoulos, eds.), Springer, Cham, 2020, pp.~645--703.
+
+\bibitem{Bers1985}
+L.~Bers, \emph{An inequality for Riemann surfaces}, in \emph{Differential Geometry and Complex Analysis}, Springer, Berlin, 1985, pp.~87--93.
+
+\bibitem{Buser2010}
+P.~Buser, \emph{Geometry and Spectra of Compact Riemann Surfaces}, Modern Birkh\"auser Classics, Birkh\"auser Boston, 2010 (reprint of the 1992 edition).
+
+\bibitem{Goel2026B}
+D.~Goel, \emph{Thurston's earthquake metric has unbounded asymmetry, and short earthquakes are geodesics}, companion preprint, December 2026.
+
+\bibitem{HOPP2024}
+Y.~Huang, K.~Ohshika, H.~Pan, and A.~Papadopoulos, \emph{The earthquake metric on Teichm\"uller space}, arXiv:2404.19515v1 (April 2024).
+
+\bibitem{Kerckhoff1983}
+S.~P.~Kerckhoff, \emph{The Nielsen realization problem}, Ann.\ of Math.\ (2) \textbf{117} (1983), no.~2, 235--265.
+
+\bibitem{Kerckhoff1985}
+S.~P.~Kerckhoff, \emph{Earthquakes are analytic}, Comment.\ Math.\ Helv.\ \textbf{60} (1985), no.~1, 17--30.
+
+\bibitem{Masur1976}
+H.~Masur, \emph{The extension of the Weil--Petersson metric to the boundary of Teichm\"uller space}, Duke Math.\ J.\ \textbf{43} (1976), no.~3, 623--634.
+
+\bibitem{MOP2024}
+H.~Miyachi, K.~Ohshika, and A.~Papadopoulos, \emph{The horocyclic metric on Teichm\"uller spaces}, Ann.\ Inst.\ Fourier (to appear), arXiv:2409.10082v2 (March 2026).
+
+\bibitem{Mondello2009}
+G.~Mondello, \emph{A criterion of convergence in the augmented Teichm\"uller space}, Bull.\ Lond.\ Math.\ Soc.\ \textbf{41} (2009), no.~4, 733--746.
+
+\bibitem{Rockafellar1970}
+R.~T.~Rockafellar, \emph{Convex Analysis}, Princeton Mathematical Series, vol.~28, Princeton University Press, Princeton, NJ, 1970.
+
+\bibitem{SOP2025}
+\.{I}.~Sa\u{g}lam, K.~Ohshika, and A.~Papadopoulos, \emph{On families of Finsler metrics}, arXiv:2506.03749v1 (June 2025).
+
+\bibitem{SOPE2026}
+\.{I}.~Sa\u{g}lam, K.~Ohshika, A.~Papadopoulos, and S.~Eyido\u{g}an, \emph{Convergence-symmetric metric spaces}, arXiv:2606.16402v1 (June 2026).
+
+\bibitem{Thurston1998}
+W.~P.~Thurston, \emph{Minimal stretch maps between hyperbolic surfaces}, arXiv:math/9801039 (January 1998); published in \emph{Collected Works of William P.~Thurston}, Vol.~I, Amer.\ Math.\ Soc., Providence, RI, 2022, pp.~533--585.
+
+\bibitem{Wolpert1982}
+S.~Wolpert, \emph{The Fenchel--Nielsen deformation}, Ann.\ of Math.\ (2) \textbf{115} (1982), no.~3, 501--528.
+
+\bibitem{Wolpert1987}
+S.~Wolpert, \emph{Geodesic length functions and the Nielsen problem}, J.\ Differential Geom.\ \textbf{25} (1987), no.~2, 275--296.
+
+\bibitem{Wolpert2003}
+S.~Wolpert, \emph{Geometry of the Weil--Petersson completion of Teichm\"uller space}, in \emph{Surveys in Differential Geometry}, Vol.~VIII (Boston, MA, 2002), Int.\ Press, Somerville, MA, 2003, pp.~357--393.
+
+\end{thebibliography}
+
+\end{document}
