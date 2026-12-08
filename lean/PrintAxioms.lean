@@ -1,0 +1,27 @@
+/-
+Copyright (c) 2026 Dave Goel.
+Licensed under the Apache License, Version 2.0. See LICENSE and NOTICE.
+-/
+module
+
+public import RegistrySolution
+
+/-!
+# Public Verification of Headline Theorems and Foundational Principles
+-/
+
+#check @Earthquake079ARegistry.thm_simple_arc_derivative_inequality
+#check @Earthquake079ARegistry.thm_collar_convexity_and_angle_optimization
+#check @Earthquake079ARegistry.thm_quadrilateral_inversion_and_derivative
+#check @Earthquake079ARegistry.thm_cosh_arch_integrals_and_shortening
+#check @Earthquake079ARegistry.thm_asymmetric_metric_modulus_and_onesided
+#check @Earthquake079ARegistry.thm_slice_balls_and_quotient_metric
+#check @Earthquake079ARegistry.thm_fenchel_subadditivity_and_footpoint_cancellation
+
+#print axioms Earthquake079ARegistry.thm_simple_arc_derivative_inequality
+#print axioms Earthquake079ARegistry.thm_collar_convexity_and_angle_optimization
+#print axioms Earthquake079ARegistry.thm_quadrilateral_inversion_and_derivative
+#print axioms Earthquake079ARegistry.thm_cosh_arch_integrals_and_shortening
+#print axioms Earthquake079ARegistry.thm_asymmetric_metric_modulus_and_onesided
+#print axioms Earthquake079ARegistry.thm_slice_balls_and_quotient_metric
+#print axioms Earthquake079ARegistry.thm_fenchel_subadditivity_and_footpoint_cancellation

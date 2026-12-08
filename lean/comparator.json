@@ -1,0 +1,19 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "Earthquake079ARegistry.thm_simple_arc_derivative_inequality",
+    "Earthquake079ARegistry.thm_collar_convexity_and_angle_optimization",
+    "Earthquake079ARegistry.thm_quadrilateral_inversion_and_derivative",
+    "Earthquake079ARegistry.thm_cosh_arch_integrals_and_shortening",
+    "Earthquake079ARegistry.thm_asymmetric_metric_modulus_and_onesided",
+    "Earthquake079ARegistry.thm_slice_balls_and_quotient_metric",
+    "Earthquake079ARegistry.thm_fenchel_subadditivity_and_footpoint_cancellation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

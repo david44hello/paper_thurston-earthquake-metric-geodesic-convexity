@@ -1,0 +1,36 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Earthquake079A",
+  "theorem_names": [
+    "Earthquake079A.thm_1_1_convexity",
+    "Earthquake079A.thm_1_2_conv_sym",
+    "Earthquake079A.thm_1_3_existence",
+    "Earthquake079A.thm_1_4_repulsion",
+    "Earthquake079A.lem_2_1_simple_arc",
+    "Earthquake079A.lem_3_1_modulus",
+    "Earthquake079A.lem_3_2_slice",
+    "Earthquake079A.lem_3_3_hysteresis",
+    "Earthquake079A.lem_3_4_quotient_compact",
+    "Earthquake079A.lem_3_5_onesided",
+    "Earthquake079A.cor_3_6_interior_reduction",
+    "Earthquake079A.prop_4_1_bers_pants",
+    "Earthquake079A.lem_4_2_collar_geom",
+    "Earthquake079A.lem_4_3_gap_comp",
+    "Earthquake079A.lem_4_4_elem_collar",
+    "Earthquake079A.thm_4_5_collar_split",
+    "Earthquake079A.lem_4_6_MS_bound",
+    "Earthquake079A.thm_4_7_fenchel",
+    "Earthquake079A.lem_5_1_lift",
+    "Earthquake079A.equivariantAugSpace_nonempty",
+    "Earthquake079A.hysteresisCurveData_nonempty",
+    "Earthquake079A.bersPantsChartData_nonempty",
+    "Earthquake079A.symplecticPolarSystem_nonempty",
+    "Earthquake079A.archShorteningData_nonempty"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
