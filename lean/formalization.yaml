@@ -340,7 +340,18 @@ review:
   reviewers:
   - Google Gemini
   notes: >-
-    Pending final verification receipts after proving completes.
+    Independent cold verification on Lean 4.35.0 passed all gates with zero errors, zero warnings,
+    zero set_option or maxHeartbeats overrides, zero custom axioms, zero native_decide, and zero
+    sorry outside the two challenge scaffolds: cold scripts/check.sh (3m14s, 2819 jobs, 3.15 GB
+    peak RSS, AUDIT.md match); 31-declaration axiom probe (24 Earthquake079A + 7
+    Earthquake079ARegistry, strictly propext, Classical.choice, Quot.sound); whole-library
+    kernel_replay.sh 6/6 export checkers (42778 records, 274/274 safe names, 0 skipped, SHA-256
+    101632a878e31c14d2746cd51339f562521ed6d9101499a2465899555af4d953: leanchecker,
+    leanchecker-paranoid, lean4lean 42775, nanoda 44694, con-leche 42778, con-ron 42778) plus
+    standalone nanoda 0.4.32 (44694 declarations, 0 errors) = 7/7; and 7/7 sandboxed lake
+    comparator runs (RegistryChallenge vs RegistrySolution standard, external nanoda 0.4.32,
+    paranoid 42603/42606, and mutated-definition negative control exit 1; plus full 24-declaration
+    Challenge vs Earthquake079A standard, external nanoda 0.4.32, and paranoid 42687/42690).
 alignment:
   namespace: Earthquake079ARegistry
   statements:

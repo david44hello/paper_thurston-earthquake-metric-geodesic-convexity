@@ -33,4 +33,10 @@ A concise reader's map of the Lean 4 formalization of *Thurston's earthquake met
 
 All proofs inside `Earthquake079A/` and `RegistrySolution.lean` rely strictly on Mathlib and Lean's three standard foundational principles (`propext`, `Classical.choice`, `Quot.sound`). Mathlib `v4.35.0` does not yet formalize Teichmüller spaces of finite-type hyperbolic surfaces, Fenchel–Nielsen coordinates, measured geodesic laminations, mapping class groups, Weil–Petersson augmented Teichmüller space, Deligne–Mumford compactification, or Wolpert's symplectic form; accordingly, the paper's classical geometric bridges are documented transparently in [`AUDIT_NOTES.md`](AUDIT_NOTES.md) and [`formalization.yaml`](formalization.yaml).
 
+## 5. How This Release Was Checked
+
+- **Cold build & axiom audit:** `bash scripts/check.sh` on Lean `v4.35.0` (`2,819` jobs, `0` errors, `0` warnings, `AUDIT.md` exact match); `lake env lean PrintAxioms.lean` confirms all 7 flagship theorems depend strictly on `[propext, Classical.choice, Quot.sound]`, and a 31-declaration axiom probe (`24` `Earthquake079A.*` + `7` `Earthquake079ARegistry.*`) reports `31/31` standard-only with `0` errors.
+- **Independent whole-library kernel replay (`7/7`):** `scripts/kernel_replay.sh` (`42,778` exported records, `274/274` safe names, `0` skipped) accepted by `leanchecker --from-export`, `leanchecker-paranoid --from-export`, `lean4lean --import` (`42,775`), toolchain `nanoda` (`44,694`), `con-leche --verified` (`42,778`), `con-ron --verified` (`42,778`), plus standalone `nanoda 0.4.32` (`44,694` declarations, `0` errors).
+- **Sandboxed `lake comparator` (`7/7`):** Both the 7-theorem standalone pair (`RegistryChallenge` vs `RegistrySolution`, `lean/comparator.json`) and the full 24-declaration pair (`comparator/Challenge.lean` vs `Earthquake079A`, `comparator/comparator.json`) passed in standard mode, external `nanoda 0.4.32` mode, and `--paranoid` mode (all 6 kernels), alongside a mutated-definition negative control rejected with exit `1`.
+
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
